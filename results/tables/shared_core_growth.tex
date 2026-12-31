@@ -1,32 +1,39 @@
 \providecommand{\bndtok}[1]{\textcolor{black!50}{#1}}
 \begin{table}[htbp]
   \centering
-  \caption{Growth of the BPE\,$\cap$\,Unigram-LM shared core for the PubChem matched pair under each boundary policy, as the target vocabulary grows $V \in \{256, 512, 1024, 2048\}$. The core is strictly nested (no piece ever leaves), so each row lists only the pieces \emph{newly} shared at that $V$, and the cumulative core at a given $V$ is that row plus all above it. Cumulative core size grows $10 \to 50 \to 128 \to 311$ at overlap $J = 0.054,\, 0.076,\, 0.080,\, 0.090$ (NMB) and $13 \to 59 \to 158 \to 345$ at overlap $J = 0.071,\, 0.091,\, 0.100,\, 0.100$ (MB). Pieces also in the other boundary's shared core (\emph{boundary-robust}: shared under both) are \bndtok{grayed}, leaving the boundary-specific shared pieces plain; pieces are ordered by glyph count then alphabetically. Layers larger than 18 pieces are abridged to their first 14 and last 4 (the parenthetical gives the full layer size); complete lists are in the data deposit.}
+  \begin{threeparttable}
+  \caption{Growth of the BPE\,$\cap$\,Unigram-LM shared core for the PubChem matched pair across $V \in \{256, 512, 1024, 2048\}$.}
   \label{tab:shared-core-growth}
   \footnotesize
+  \renewcommand{\arraystretch}{1.08}
   \begin{tabular}{@{}l p{0.79\linewidth}@{}}
     \toprule
     Entered at & Newly shared pieces \\
     \midrule
-    \multicolumn{2}{@{}l}{\emph{no-merge-brackets (NMB)}} \\
+    \multicolumn{2}{@{}l}{\emph{No-merge-brackets (NMB)}} \\
     \addlinespace[2pt]
-    Core, $V\le256$ (10) & \bndtok{\texttt{C\#}}, \bndtok{\texttt{CCCC}}, \bndtok{\texttt{CCCN}}, \bndtok{\texttt{CCNC}}, \bndtok{\texttt{CCOC}}, \bndtok{\texttt{CCCCC}}, \bndtok{\texttt{CCOCC}}, \bndtok{\texttt{CCCCCCC}}, \bndtok{\texttt{CCCCCCCC}}, \bndtok{\texttt{CCCCCCCCCCCCCCCC}} \\
+    Core, $V\le256$ (58) & \bndtok{\texttt{-c}}, \bndtok{\texttt{-n}}, \texttt{2H}, \bndtok{\texttt{=C}}, \bndtok{\texttt{=N}}, \bndtok{\texttt{=O}}, \bndtok{\texttt{=S}}, \texttt{C@}, \texttt{C@@}, \texttt{N+}, \bndtok{\texttt{NC}}, \bndtok{\texttt{NS}}, \texttt{O-}, \bndtok{\texttt{O=}}, \textellipsis~(40 more), \bndtok{\texttt{ccncc}}, \bndtok{\texttt{CCCCCCC}}, \bndtok{\texttt{CCCCCCCC}}, \bndtok{\texttt{CCCCCCCCCCCCCCCC}} \\
     \addlinespace[3pt]
-    New at $V{=}512$ (40) & \bndtok{\texttt{OP}}, \bndtok{\texttt{COP}}, \bndtok{\texttt{N\#C}}, \bndtok{\texttt{O=P}}, \bndtok{\texttt{O=S}}, \texttt{SiH2}, \bndtok{\texttt{nnn}}, \bndtok{\texttt{noc}}, \bndtok{\texttt{C\#CC}}, \bndtok{\texttt{CCCS}}, \bndtok{\texttt{CCNS}}, \bndtok{\texttt{CCSC}}, \bndtok{\texttt{CN=C}}, \bndtok{\texttt{NCCN}}, \textellipsis~(22 more), \bndtok{\texttt{CCCCCCCCCCCC}}, \bndtok{\texttt{CCCCCCCCCCCCC}}, \bndtok{\texttt{CCCCCCCCCCCCCC}}, \bndtok{\texttt{CCCCCCCCCCCCCCC}} \\
+    New at $V{=}512$ (120) & \bndtok{\texttt{\#N}}, \texttt{3H}, \texttt{B-}, \texttt{Br-}, \texttt{CH}, \texttt{Cl-}, \texttt{H+}, \texttt{H-}, \texttt{HH}, \texttt{I-}, \texttt{K+}, \texttt{Li+}, \texttt{N-}, \bndtok{\texttt{N=}}, \textellipsis~(102 more), \bndtok{\texttt{CCCCCCCCCCCC}}, \bndtok{\texttt{CCCCCCCCCCCCC}}, \bndtok{\texttt{CCCCCCCCCCCCCC}}, \bndtok{\texttt{CCCCCCCCCCCCCCC}} \\
     \addlinespace[3pt]
-    New at $V{=}1024$ (78) & \texttt{Au+}, \texttt{Cu+}, \bndtok{\texttt{II}}, \bndtok{\texttt{PP}}, \texttt{18F}, \bndtok{\texttt{=NP}}, \texttt{AlH3}, \bndtok{\texttt{N=P}}, \texttt{SiH3}, \bndtok{\texttt{CCSS}}, \bndtok{\texttt{CSSC}}, \bndtok{\texttt{N=NN}}, \bndtok{\texttt{NN=C}}, \bndtok{\texttt{SCCN}}, \textellipsis~(60 more), \bndtok{\texttt{CCCCCCCCCCOC}}, \bndtok{\texttt{CCCCCCCCCCCCOC}}, \bndtok{\texttt{=C=C=C=C=C=C=C=C}}, \bndtok{\texttt{=S=S=S=S=S=S=S=S}} \\
+    New at $V{=}1024$ (171) & \bndtok{\texttt{=P}}, \texttt{Ag+}, \texttt{Au+}, \texttt{Cs+}, \texttt{Cu+}, \texttt{I+}, \bndtok{\texttt{II}}, \bndtok{\texttt{NP}}, \texttt{O+}, \texttt{P-}, \texttt{P@}, \texttt{P@@}, \bndtok{\texttt{PP}}, \texttt{Rb+}, \textellipsis~(153 more), \bndtok{\texttt{CCCCCCCCCCCCOC}}, \bndtok{\texttt{CCCCCCCCCCCCOc}}, \bndtok{\texttt{=C=C=C=C=C=C=C=C}}, \bndtok{\texttt{=S=S=S=S=S=S=S=S}} \\
     \addlinespace[3pt]
-    New at $V{=}2048$ (183) & \texttt{Al+}, \texttt{AlH}, \texttt{AsH}, \texttt{Hg+}, \bndtok{\texttt{PI}}, \texttt{Pd+}, \texttt{Ru+}, \texttt{Sn+}, \texttt{Zn+}, \bndtok{\texttt{op}}, \texttt{pH}, \texttt{AlH2}, \texttt{AsH2}, \bndtok{\texttt{B=B}}, \textellipsis~(165 more), \bndtok{\texttt{CCOCCOCCOCCOCCNC}}, \bndtok{\texttt{NCCCOCCOCCOCCCNC}}, \bndtok{\texttt{NCCOCCOCCOCCOCCC}}, \bndtok{\texttt{OCCOCCOCCOCCOCCO}} \\
+    New at $V{=}2048$ (307) & \texttt{Al+}, \texttt{AlH}, \texttt{AsH}, \texttt{BH}, \texttt{GeH}, \texttt{Hg+}, \bndtok{\texttt{Op}}, \texttt{PH}, \bndtok{\texttt{PI}}, \texttt{Pd+}, \texttt{Ru+}, \texttt{Sb-}, \texttt{Se-}, \texttt{SeH}, \textellipsis~(289 more), \bndtok{\texttt{CCOCCOCCOCCOCCNC}}, \bndtok{\texttt{NCCCOCCOCCOCCCNC}}, \bndtok{\texttt{NCCOCCOCCOCCOCCC}}, \bndtok{\texttt{OCCOCCOCCOCCOCCO}} \\
     \midrule
-    \multicolumn{2}{@{}l}{\emph{merge-brackets (MB)}} \\
+    \multicolumn{2}{@{}l}{\emph{Merge-brackets (MB)}} \\
     \addlinespace[2pt]
-    Core, $V\le256$ (13) & \bndtok{\texttt{C\#}}, \texttt{[Si}, \texttt{[C@}, \texttt{[C@@}, \bndtok{\texttt{CCCC}}, \bndtok{\texttt{CCCN}}, \bndtok{\texttt{CCNC}}, \bndtok{\texttt{CCOC}}, \bndtok{\texttt{CCCCC}}, \bndtok{\texttt{CCOCC}}, \texttt{ccccc}, \bndtok{\texttt{CCCCCCCC}}, \bndtok{\texttt{CCCCCCCCCCCCCCCC}} \\
+    Core, $V\le256$ (52) & \bndtok{\texttt{-c}}, \bndtok{\texttt{-n}}, \bndtok{\texttt{=C}}, \bndtok{\texttt{=N}}, \bndtok{\texttt{=O}}, \bndtok{\texttt{=S}}, \bndtok{\texttt{NC}}, \bndtok{\texttt{NS}}, \bndtok{\texttt{OC}}, \bndtok{\texttt{cc}}, \bndtok{\texttt{nc}}, \bndtok{\texttt{nn}}, \bndtok{\texttt{oc}}, \bndtok{\texttt{sc}}, \textellipsis~(34 more), \bndtok{\texttt{cccnc}}, \bndtok{\texttt{ccncc}}, \bndtok{\texttt{CCCCCCCC}}, \bndtok{\texttt{CCCCCCCCCCCCCCCC}} \\
     \addlinespace[3pt]
-    New at $V{=}512$ (46) & \bndtok{\texttt{OP}}, \texttt{[Ir}, \texttt{[K}, \texttt{[Li}, \texttt{[Na}, \texttt{[Pt}, \texttt{[Sn}, \texttt{[Y}, \bndtok{\texttt{COP}}, \bndtok{\texttt{N\#C}}, \bndtok{\texttt{O=P}}, \bndtok{\texttt{O=S}}, \texttt{[SiH}, \bndtok{\texttt{nnn}}, \textellipsis~(28 more), \bndtok{\texttt{CCCCCCCCCCCC}}, \bndtok{\texttt{CCCCCCCCCCCCC}}, \bndtok{\texttt{CCCCCCCCCCCCCC}}, \bndtok{\texttt{CCCCCCCCCCCCCCC}} \\
+    New at $V{=}512$ (112) & \bndtok{\texttt{\#N}}, \bndtok{\texttt{N=}}, \bndtok{\texttt{O=}}, \bndtok{\texttt{OB}}, \bndtok{\texttt{OP}}, \bndtok{\texttt{cs}}, \bndtok{\texttt{no}}, \bndtok{\texttt{on}}, \bndtok{\texttt{\%10}}, \bndtok{\texttt{\%11}}, \bndtok{\texttt{\%12}}, \bndtok{\texttt{=NC}}, \bndtok{\texttt{=NN}}, \bndtok{\texttt{=NO}}, \textellipsis~(94 more), \bndtok{\texttt{CCCCCCCCCCCC}}, \bndtok{\texttt{CCCCCCCCCCCCC}}, \bndtok{\texttt{CCCCCCCCCCCCCC}}, \bndtok{\texttt{CCCCCCCCCCCCCCC}} \\
     \addlinespace[3pt]
-    New at $V{=}1024$ (99) & \texttt{[Ag}, \texttt{[Al}, \texttt{[As}, \texttt{[Au}, \texttt{[Ba}, \texttt{[Bi}, \texttt{[Ca}, \texttt{[Co}, \texttt{[Cr}, \texttt{[Cs}, \texttt{[Cu}, \texttt{[Fe}, \texttt{[Ge}, \texttt{[Hf}, \textellipsis~(81 more), \bndtok{\texttt{OCCOCCOCCOC}}, \bndtok{\texttt{CCCCCCCCCCCCOC}}, \bndtok{\texttt{=C=C=C=C=C=C=C=C}}, \bndtok{\texttt{=S=S=S=S=S=S=S=S}} \\
+    New at $V{=}1024$ (195) & \texttt{-]}, \bndtok{\texttt{=P}}, \bndtok{\texttt{NP}}, \bndtok{\texttt{\#Cc}}, \bndtok{\texttt{\%13}}, \bndtok{\texttt{\%14}}, \bndtok{\texttt{\%15}}, \bndtok{\texttt{\%16}}, \bndtok{\texttt{\%17}}, \bndtok{\texttt{=NP}}, \bndtok{\texttt{=NS}}, \bndtok{\texttt{C=P}}, \bndtok{\texttt{CCP}}, \bndtok{\texttt{S=c}}, \textellipsis~(177 more), \bndtok{\texttt{CCCCCCCCCCCCOC}}, \bndtok{\texttt{CCCCCCCCCCCCOc}}, \bndtok{\texttt{=C=C=C=C=C=C=C=C}}, \bndtok{\texttt{=S=S=S=S=S=S=S=S}} \\
     \addlinespace[3pt]
-    New at $V{=}2048$ (187) & \bndtok{\texttt{II}}, \bndtok{\texttt{PI}}, \bndtok{\texttt{PP}}, \texttt{[Be}, \texttt{[Cd}, \texttt{[Ce}, \texttt{[Eu}, \texttt{[Ga}, \texttt{[Gd}, \texttt{[Hg}, \texttt{[In}, \texttt{[La}, \texttt{[Nb}, \texttt{[Nd}, \textellipsis~(169 more), \bndtok{\texttt{CCOCCOCCOCCOCCNC}}, \bndtok{\texttt{NCCCOCCOCCOCCCNC}}, \bndtok{\texttt{NCCOCCOCCOCCOCCC}}, \bndtok{\texttt{OCCOCCOCCOCCOCCO}} \\
+    New at $V{=}2048$ (340) & \bndtok{\texttt{II}}, \bndtok{\texttt{Op}}, \bndtok{\texttt{PI}}, \bndtok{\texttt{PP}}, \texttt{[2}, \bndtok{\texttt{op}}, \bndtok{\texttt{\%18}}, \bndtok{\texttt{\%19}}, \bndtok{\texttt{\%20}}, \bndtok{\texttt{\%21}}, \bndtok{\texttt{\%22}}, \bndtok{\texttt{\%23}}, \bndtok{\texttt{\%24}}, \bndtok{\texttt{\%25}}, \textellipsis~(322 more), \bndtok{\texttt{CCOCCOCCOCCOCCNC}}, \bndtok{\texttt{NCCCOCCOCCOCCCNC}}, \bndtok{\texttt{NCCOCCOCCOCCOCCC}}, \bndtok{\texttt{OCCOCCOCCOCCOCCO}} \\
     \bottomrule
   \end{tabular}
+  \begin{tablenotes}[flushleft]
+    \scriptsize\color{tblnote}\setlength{\itemsep}{1pt}
+    \item \emph{Notes.} Core is strictly nested: each row lists pieces newly shared at that $V$. Cumulative core size grows $58 \to 178 \to 349 \to 656$ at overlap $J = 0.420,\, 0.336,\, 0.252,\, 0.210$ (NMB) and $52 \to 164 \to 359 \to 699$ at overlap $J = 0.361,\, 0.301,\, 0.261,\, 0.227$ (MB). Cross-boundary shared pieces are \bndtok{grayed}; ordered by length then alphabetically; layers $>18$ show first 14 and last 4 (full lists in deposit).
+  \end{tablenotes}
+  \end{threeparttable}
 \end{table}

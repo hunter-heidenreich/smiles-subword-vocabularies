@@ -16,20 +16,20 @@
     "bootstrap_seed": 4279120666,
     "boundary": "mb",
     "cell_id": "pubchem__smirk_unigram_v1024_mb_seed_uncapped",
-    "entropy_per_glyph": 0.009865539409671597,
+    "entropy_per_glyph": 0.06998926954063317,
     "entropy_per_glyph_ci": [
-      0.00983017535743191,
-      0.009904738912772602
+      0.06991400590101526,
+      0.0700693473130788
     ],
     "entropy_per_molecule_ci": [
-      0.5251539180755771,
-      0.52935776220022
+      3.732999766091371,
+      3.746389046517532
     ],
-    "entropy_per_molecule_mean": 0.5271349306297913,
+    "entropy_per_molecule_mean": 3.739662598475145,
     "eval_split_sha": "7c52af1451b2e5c900acfc6d6f012489",
     "n_molecules": 999289,
     "n_resamples": 1000,
-    "total_entropy_nats": 526760.1376941135,
+    "total_entropy_nats": 3737003.698367629,
     "total_glyphs": 53393952,
     "training_corpus_sha": "d471aba7d34c2d2875e958d3df2abfcc",
     "verified_by_construction": false

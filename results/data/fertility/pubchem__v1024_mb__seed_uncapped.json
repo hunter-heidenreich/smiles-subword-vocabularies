@@ -21,20 +21,20 @@
     "cell_id": "pubchem__smirk_unigram_v1024_mb_seed_uncapped",
     "eval_split_sha": "7c52af1451b2e5c900acfc6d6f012489",
     "fertility_ci": [
-      47.20898058519607,
-      47.37422307260462
+      36.99929750052287,
+      37.12787491906746
     ],
-    "fertility_mean": 47.28878232423253,
+    "fertility_mean": 37.06121852637225,
     "glyphs_per_token_ci": [
-      1.1295967591111882,
-      1.1302287102843358
+      1.4412211593436905,
+      1.4422545746317084
     ],
-    "glyphs_per_token_mean": 1.1299073371035036,
+    "glyphs_per_token_mean": 1.4417211369566647,
     "n_molecules": 999289,
     "n_resamples": 1000,
-    "tokens_per_molecule_variance": 1855.5052132698547,
+    "tokens_per_molecule_variance": 1129.2985512265714,
     "total_glyphs": 53393952,
-    "total_tokens": 47255160,
+    "total_tokens": 37034868,
     "training_corpus_sha": "d471aba7d34c2d2875e958d3df2abfcc"
   },
   "unpaired_reason": "extras_single_arm_knob",

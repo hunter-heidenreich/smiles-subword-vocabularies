@@ -134,6 +134,57 @@
   annotation      = {NMT as classifier + autoregressor; D = $\frac{1}{2}\sum |p_i - 1/K|$ token-imbalance metric; F$_{95\%}\ge 100$ NMT BLEU-empirical heuristic. Largest V such that 95\% of merges have $\ge 100$ training occurrences.},
 }
 
+@inproceedings{tao2024scaling-vocab,
+  author    = {Tao, Chaofan and Liu, Qian and Dou, Longxu and Muennighoff, Niklas and Wan, Zhongwei and Luo, Ping and Lin, Min and Wong, Ngai},
+  title     = {Scaling Laws with Vocabulary: Larger Models Deserve Larger Vocabularies},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2024},
+  eprint    = {2407.13623},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CL},
+  url       = {https://arxiv.org/abs/2407.13623},
+  annotation      = {Empirical vocabulary scaling law in natural language: optimal vocabulary parameters scale as a power law with non-vocabulary parameters ($N_{\mathrm{v}} \propto N_{\mathrm{nv}}^{\gamma}$, $\gamma \approx 0.83\text{--}0.84$).},
+}
+
+@inproceedings{lopardo2026single,
+  author    = {Lopardo, Antonio and Salim, Luis Frentzen and Srivastava, Shikhar and Jiang, Kevin and Sharma, Mridul and Arnett, Catherine},
+  title     = {No Single Tokenizer Feature Reliably Predicts Downstream Language Model Performance},
+  booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2026},
+  pages     = {1968--2014},
+  year      = {2026},
+  address   = {Budapest, Hungary},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/2026.findings-emnlp.96},
+  eprint    = {2610.21679},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CL},
+  url       = {https://arxiv.org/abs/2610.21679},
+  annotation      = {Multi-metric empirical evaluation showing no single intrinsic tokenizer feature reliably predicts downstream LM performance.},
+}
+
+@inproceedings{yu2022rare-tokens,
+  author    = {Yu, Sangwon and Song, Jongyoon and Kim, Heeseung and Lee, Seong-min and Ryu, Woo-Jong and Yoon, Sungroh},
+  title     = {Rare Tokens Degenerate All Tokens: Improving Neural Text Generation via Adaptive Gradient Gating for Rare Token Embeddings},
+  booktitle = {Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  year      = {2022},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2022.acl-long.3},
+  url       = {https://aclanthology.org/2022.acl-long.3/},
+  annotation      = {Demonstrates that rare-token embeddings degenerate first and propagate degeneration to non-rare embeddings via repulsive softmax gradients.},
+}
+
+@inproceedings{chirkova2023codebpe,
+  author    = {Chirkova, Nadezhda and Troshin, Sergey},
+  title     = {{CodeBPE}: Investigating Subtokenization Options for Large Language Model Pretraining on Source Code},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2023},
+  eprint    = {2308.00683},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.SE},
+  url       = {https://openreview.net/forum?id=htL4UZ344nF},
+  annotation      = {Controlled subtokenization study on source code: BPE and Unigram-LM produce nearly identical sequence lengths (97.1 vs. 97.0) and agree on ~80\% of identifier segmentations.},
+}
+
 
 % -----------------------------------------------------------------------------
 % Subword tokenizer foundations
@@ -148,6 +199,18 @@
   doi       = {10.18653/v1/P16-1162},
   url       = {https://aclanthology.org/P16-1162},
   annotation      = {Origin of BPE in NLP. Open-vocabulary NMT (zero unknown tokens) via subword decomposition. Independent and joint BPE variants tested on WMT'15 EN-DE and EN-RU.},
+}
+
+@article{gage1994bpe,
+  author    = {Gage, Philip},
+  title     = {A New Algorithm for Data Compression},
+  journal   = {The C Users Journal},
+  volume    = {12},
+  number    = {2},
+  pages     = {23--38},
+  year      = {1994},
+  doi       = {10.5555/177910.177914},
+  annotation      = {Original byte-pair encoding (BPE) data-compression algorithm subsequently adapted to subword tokenization by Sennrich et al. (2016).},
 }
 
 @inproceedings{schuster2012jp-kr-voice-search,
@@ -259,7 +322,7 @@
   year         = {2026},
   howpublished = {GitHub release \texttt{vtc-2026-05-24}},
   url          = {https://github.com/hunter-heidenreich/smirk/releases/tag/vtc-2026-05-24},
-  note         = {Public, pinned fork of Smirk. The BPE and Unigram-LM arms share the \texttt{compute\_alphabet} / \texttt{tokenize\_words} glyph-id front-end; the Unigram arm bridges to HuggingFace's \texttt{UnigramTrainer} via a bijective Private-Use-Area glyph$\leftrightarrow$char map.},
+  note         = {Public, pinned fork of Smirk. BPE and Unigram-LM share the \texttt{compute\_alphabet} / \texttt{tokenize\_words} glyph-id front-end and native \texttt{UnigramModel} inference; v1 training bridged to HuggingFace's \texttt{UnigramTrainer} via a bijective Private-Use-Area glyph$\leftrightarrow$char map (retained behind a flag in v2 for diagnostic reproduction).},
 }
 
 % -----------------------------------------------------------------------------
@@ -352,7 +415,7 @@
 }
 
 @misc{neitemeier2025hierarchical-autoregressive,
-  author        = {Neitemeier, Pit and others},
+  author        = {Neitemeier, Pit and Deiseroth, Bj\"orn and Eichenberg, Constantin and Balles, Lukas},
   title         = {Hierarchical Autoregressive Transformers: Combining Byte- and Word-Level Processing for Robust, Adaptable Language Models},
   year          = {2025},
   eprint        = {2501.10322},
@@ -363,7 +426,7 @@
 }
 
 @misc{hwang2025dynamic-chunking-hnet,
-  author        = {Hwang, Sukjun and others},
+  author        = {Hwang, Sukjun and Wang, Brandon and Gu, Albert},
   title         = {Dynamic Chunking for End-to-End Hierarchical Sequence Modeling},
   year          = {2025},
   eprint        = {2507.07955},
@@ -389,6 +452,19 @@
   publisher = {American Chemical Society},
   doi       = {10.1021/ci00057a005},
   annotation      = {Origin paper for SMILES notation. Six encoding rules: atoms, bonds, branches, rings, disconnected parts, aromaticity (extended H\"uckel auto-detection).},
+}
+
+@article{oboyle2011openbabel,
+  author    = {O'Boyle, Noel M. and Banck, Michael and James, Craig A. and Morley, Chris and Vandermeersch, Tim and Hutchison, Geoffrey R.},
+  title     = {Open Babel: An open chemical toolbox},
+  journal   = {Journal of Cheminformatics},
+  volume    = {3},
+  number    = {1},
+  pages     = {33},
+  year      = {2011},
+  publisher = {BioMed Central},
+  doi       = {10.1186/1758-2946-3-33},
+  annotation      = {Open Babel chemical toolbox, used for the cross-toolkit canonical SMILES rewrite axis.},
 }
 
 @article{oboyle2012universal,
@@ -506,6 +582,17 @@
   archiveprefix = {arXiv},
   doi       = {10.48550/arxiv.2311.06708},
   annotation      = {Two-stage: T5 pre-trained on 23M ZINC SMILES (CompoundT5) with SentencePiece Unigram tokenizer, then fine-tuned on reaction data. No BPE comparison reported.},
+}
+
+@misc{wadell2025mist,
+  author        = {Wadell, Alexius and Bhutani, Anoushka and Azumah, Victor and Ellis-Mohr, Austin R. and Stier, Andrew J. and Hegazy, Kareem and Brace, Alexander and Zhao, Hancheng and Kelly, Celia and Nayak, Anuj K. and Chen, Yuhan and Simatos, Dimitrios and Lin, Hongyi and Emani, Murali and Vishwanath, Venkatram and Gering, Kevin and Alkan, Melisa and Gibbs, Tom and Wells, Jack and Qian, Wesley W. and Gerkin, Richard C. and Amorelli, Benjamin and Wiltschko, Alexander B. and Varshney, Lav R. and Ramsundar, Bharath and Duraisamy, Karthik and Mahoney, Michael W. and Ramanathan, Arvind and Viswanathan, Venkatasubramanian},
+  title         = {Foundation Models for Discovery and Exploration in Chemical Space},
+  year          = {2025},
+  eprint        = {2510.18900},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2510.18900},
+  annotation    = {MIST molecular foundation models; includes a 163M RoBERTa encoder ablation comparing Smirk against Smirk-GPE on MoleculeNet.},
 }
 
 @article{wadell2026smirk,
@@ -653,12 +740,13 @@
 }
 
 @misc{chithrananda2020chemberta,
-  title         = {ChemBERTa: Large-Scale Self-Supervised Pretraining for Molecular Property Prediction},
+  title         = {{ChemBERTa}: Large-Scale Self-Supervised Pretraining for Molecular Property Prediction},
   author        = {Chithrananda, Seyone and Grand, Gabriel and Ramsundar, Bharath},
   year          = {2020},
   eprint        = {2010.09885},
   archivePrefix = {arXiv},
   primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2010.09885},
   annotation          = {ChemBERTa: RoBERTa-style masked-language-model pretraining on PubChem SMILES for molecular property prediction; popularized DeepChem's general-purpose SMILES tokenizer for the bio/chem domain.},
 }
 
@@ -704,6 +792,7 @@
   eprint        = {2411.17669},
   archiveprefix = {arXiv},
   primaryclass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2411.17669},
   annotation    = {Applies the same overlap and fertility analyses to protein sequences. Independently reproduces the $\sim$0.80/0.47 cross-tokenizer reference scale as shared-token fractions, and reports the opposite fertility sign (Unigram-LM more compressive on proteins) vs.\ chemistry SMILES here. Confounded setting (large $V$, raw subword, no fixed base): evidence that fertility direction is not a portable constant, not a clean domain flip.},
 }
 
@@ -714,6 +803,7 @@
   eprint        = {2511.14365},
   archiveprefix = {arXiv},
   primaryclass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2511.14365},
   annotation    = {Vocabulary extension of general-purpose LLMs for chemistry (a different problem: large-$V$ scaling). Cited as motivation that tokenization design is consequential in chemistry; its related work names no BPE-vs-Unigram chemistry comparison.},
 }
 
@@ -741,4 +831,86 @@
   publisher     = {BioMed Central},
   doi           = {10.1186/s13321-025-01079-0},
   annotation    = {The AMORE framework; cited for its finding that all-explicit-hydrogen rewriting is the most disruptive (``catastrophic'') augmentation axis for chemical LLMs, the \texttt{H} rewrite axis here.},
+}
+
+% -----------------------------------------------------------------------------
+% Cross-community additions (v2)
+% -----------------------------------------------------------------------------
+
+@inproceedings{he2025zipf,
+  author        = {He, Yanjin and Zeng, Qingkai and Jiang, Meng},
+  title         = {Pre-trained Models Perform the Best When Token Distributions Follow {Zipf}'s Law},
+  booktitle     = {Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing},
+  pages         = {28009--28021},
+  year          = {2025},
+  address       = {Suzhou, China},
+  publisher     = {Association for Computational Linguistics},
+  doi           = {10.18653/v1/2025.emnlp-main.1421},
+  eprint        = {2507.22543},
+  archiveprefix = {arXiv},
+}
+
+@inproceedings{meister2026tokeval,
+  author        = {Meister, Clara},
+  title         = {{TokEval}: A Tokenizer Analysis Suite},
+  booktitle     = {Third Conference on Language Modeling},
+  year          = {2026},
+  doi           = {10.52202/087202-0535},
+  eprint        = {2608.18062},
+  archiveprefix = {arXiv},
+  url           = {https://openreview.net/forum?id=RpcJS02Wcb},
+}
+
+@inproceedings{uzan2024greed,
+  author        = {Uzan, Omri and Schmidt, Craig W. and Tanner, Chris and Pinter, Yuval},
+  title         = {Greed is All You Need: An Evaluation of Tokenizer Inference Methods},
+  booktitle     = {Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 2: Short Papers)},
+  pages         = {813--822},
+  year          = {2024},
+  address       = {Bangkok, Thailand},
+  publisher     = {Association for Computational Linguistics},
+  doi           = {10.18653/v1/2024.acl-short.73},
+  url           = {https://aclanthology.org/2024.acl-short.73/},
+}
+
+@inproceedings{goldman2024unpacking,
+  author        = {Goldman, Omer and Caciularu, Avi and Eyal, Matan and Cao, Kris and Szpektor, Idan and Tsarfaty, Reut},
+  title         = {Unpacking Tokenization: Evaluating Text Compression and its Correlation with Model Performance},
+  booktitle     = {Findings of the Association for Computational Linguistics: ACL 2024},
+  pages         = {2274--2286},
+  year          = {2024},
+  address       = {Bangkok, Thailand},
+  publisher     = {Association for Computational Linguistics},
+  doi           = {10.18653/v1/2024.findings-acl.134},
+  url           = {https://aclanthology.org/2024.findings-acl.134/},
+}
+
+@misc{zhang2026molgram,
+  author        = {Zhang, Xinni and Liu, Zijing and Cao, He and Li, Yu and King, Irwin},
+  title         = {Augmenting Molecular Language Models with Local $n$-gram Memory},
+  year          = {2026},
+  eprint        = {2606.12113},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2606.12113},
+}
+
+@inproceedings{marosi2026positional,
+  author        = {Marosi, M{\'a}rk and Antal, P{\'e}ter},
+  title         = {Positional Regularities in Canonical {SMILES}: Implications for Molecular Machine Learning},
+  booktitle     = {Proceedings of the PhD Minisymposium of the Department of Artificial Intelligence and Systems Engineering, Budapest University of Technology and Economics},
+  pages         = {21--26},
+  year          = {2026},
+  publisher     = {Budapest University of Technology and Economics},
+  doi           = {10.3311/minisy2026-005},
+}
+
+@misc{schaeffer2026tokenizer,
+  author        = {Schaeffer, Rylan and Koyejo, Sanmi},
+  title         = {Tokenizer Myths and Where To Find Them},
+  year          = {2026},
+  eprint        = {2611.04215},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2611.04215},
 }

@@ -1,9 +1,9 @@
 """Marginal cross-arm Jaccard across vocabulary-size steps.
 
-Quantifies whether the pieces each arm *adds* between consecutive ``V`` are
-themselves near-disjoint (the mechanism behind cross-arm overlap rising with
-``V``). For one ``(corpus, boundary)`` and a step ``v_lower -> v_upper`` the
-freshly-added multi-glyph pieces of an arm are
+Quantifies the cross-arm Jaccard on the pieces each arm *adds* between
+consecutive ``V`` (tracking whether newly added tail pieces converge or
+diverge as ``V`` grows). For one ``(corpus, boundary)`` and a step
+``v_lower -> v_upper`` the freshly-added multi-glyph pieces of an arm are
 
     fresh_arm = multi(arm, v_upper) \\ multi(arm, v_lower),
 

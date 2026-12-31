@@ -73,70 +73,70 @@
     "unigram": {
       "coconut": {
         "pubchem": {
-          "fertility": 47.77704,
+          "fertility": 40.44459,
           "oov_token_rate": 0.0,
-          "penalty_vs_native": 0.9378041226934257
+          "penalty_vs_native": 1.0369783732188664
         },
         "real_space": {
-          "fertility": 44.69076,
+          "fertility": 37.86039,
           "oov_token_rate": 0.0,
-          "penalty_vs_native": 0.9423463696248843
+          "penalty_vs_native": 1.11782864596127
         },
         "zinc22": {
-          "fertility": 43.17178,
+          "fertility": 35.66267,
           "oov_token_rate": 0.0,
-          "penalty_vs_native": 0.9601052836082308
+          "penalty_vs_native": 1.0830425977027356
         }
       },
       "pubchem": {
         "coconut": {
-          "fertility": 75.48809620983322,
+          "fertility": 57.828258917639374,
           "oov_token_rate": 0.0,
-          "penalty_vs_native": 1.0177108078405595
+          "penalty_vs_native": 0.957996420182741
         },
         "real_space": {
-          "fertility": 45.74886,
+          "fertility": 36.41829,
           "oov_token_rate": 0.0,
-          "penalty_vs_native": 0.9646573952977547
+          "penalty_vs_native": 1.0752506194184703
         },
         "zinc22": {
-          "fertility": 44.4092,
+          "fertility": 34.72086,
           "oov_token_rate": 0.0,
-          "penalty_vs_native": 0.987624498244331
+          "penalty_vs_native": 1.0544406913131577
         }
       },
       "real_space": {
         "coconut": {
-          "fertility": 79.74870078633037,
+          "fertility": 56.61276630479144,
           "oov_token_rate": 0.0,
-          "penalty_vs_native": 1.0751511665612672
+          "penalty_vs_native": 0.9378602861600082
         },
         "pubchem": {
-          "fertility": 53.54367,
+          "fertility": 37.81999,
           "oov_token_rate": 0.0,
-          "penalty_vs_native": 1.0509959275446177
+          "penalty_vs_native": 0.9696849864309118
         },
         "zinc22": {
-          "fertility": 45.51614,
+          "fertility": 33.14526,
           "oov_token_rate": 0.0,
-          "penalty_vs_native": 1.0122419437755852
+          "penalty_vs_native": 1.0065911635873752
         }
       },
       "zinc22": {
         "coconut": {
-          "fertility": 76.25078224906811,
+          "fertility": 57.02908606100182,
           "oov_token_rate": 0.0,
-          "penalty_vs_native": 1.0279931419314987
+          "penalty_vs_native": 0.944757136308461
         },
         "pubchem": {
-          "fertility": 51.01929,
+          "fertility": 38.01718,
           "oov_token_rate": 0.0,
-          "penalty_vs_native": 1.001445474623197
+          "penalty_vs_native": 0.974740836061605
         },
         "real_space": {
-          "fertility": 46.94599,
+          "fertility": 34.06922,
           "oov_token_rate": 0.0,
-          "penalty_vs_native": 0.9898999982310913
+          "penalty_vs_native": 1.0058942885045985
         }
       }
     }

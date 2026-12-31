@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+  \centering
+  \begin{threeparttable}
+  \caption{Backend diagnostic: v1 (HuggingFace \texttt{UnigramTrainer}) $\to$ v2 (exact-seeded C++ SentencePiece \texttt{0.2.3}).}
+  \label{tab:backend-erratum}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.10}
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}l r l c c c c c c c@{}}
+    \toprule
+    Corpus & $V$ & Bnd & $J$ & $J_{\mathrm{w}}$ & rel$|\Delta f|$ & $g/t^{\mathrm{UL}}$ & $\ell_{\mathrm{C{=}O}}^{\mathrm{UL}}$ & Nested & $|\Delta D|$ \\
+    \midrule
+    \multirow{2}{*}{PubChem} & \multirow{2}{*}{1024} & NMB & 0.080$\to$0.252 & 0.022$\to$0.567 & 34.0\%$\to$7.7\% & 1.05$\to$1.37 & 0.000$\to$1.000 & 0.970$\to$0.962 & 0.068$\to$0.035 \\
+     &  & MB & 0.100$\to$0.261 & 0.049$\to$0.569 & 32.1\%$\to$8.0\% & 1.13$\to$1.44 & 0.000$\to$1.000 & 0.963$\to$0.954 & 0.065$\to$0.037 \\
+    ZINC-22 & 1024 & NMB & 0.092$\to$0.330 & 0.008$\to$0.835 & 33.2\%$\to$2.4\% & 1.01$\to$1.39 & 0.000$\to$1.000 & 0.998$\to$0.996 & 0.067$\to$0.015 \\
+    \multirow{2}{*}{COCONUT} & 512 & NMB & 0.101$\to$0.227 & 0.043$\to$0.479 & 29.8\%$\to$10.1\% & 1.08$\to$1.31 & 0.000$\to$0.968 & 0.973$\to$0.960 & 0.052$\to$0.032 \\
+     & 1024 & NMB & 0.102$\to$0.204 & 0.043$\to$0.507 & 29.9\%$\to$9.5\% & 1.08$\to$1.32 & 0.000$\to$1.000 & 0.993$\to$0.989 & 0.038$\to$0.021 \\
+    REAL-Space & 1024 & NMB & 0.105$\to$0.344 & 0.002$\to$0.778 & 36.7\%$\to$3.5\% & 1.00$\to$1.41 & 0.000$\to$1.000 & 0.998$\to$0.994 & 0.071$\to$0.019 \\
+    \midrule
+    \rowcolor{tbltint}\multicolumn{1}{@{}>{\columncolor{tbltint}[0pt][\tabcolsep]}l}{PubChem} & 8192 & NMB & 0.083$\to$0.160 & 0.022$\to$0.640 & 34.2\%$\to$6.3\% & 1.05$\to$1.39 & --- & --- & \multicolumn{1}{>{\columncolor{tbltint}[\tabcolsep][0pt]}c@{}}{---} \\
+    \bottomrule
+  \end{tabular}
+  \begin{tablenotes}[flushleft]
+    \scriptsize\color{tblnote}\setlength{\itemsep}{1pt}
+    \item \emph{Notes.} Representative v1 vs.\ v2 cells (Nested $=$ zero-conflict fraction; --- $=$ not evaluated). Tinted row: $V{=}8192$ anchor; full $22$-cell table in deposit.
+  \end{tablenotes}
+  \end{threeparttable}
+\end{table}

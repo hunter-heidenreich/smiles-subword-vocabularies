@@ -7,14 +7,15 @@ bundle: no smirk, no ``artifacts/``.
 The view mirrors the paper's three contrasts (Heidenreich, "Where to cut, how
 deep") on one molecule at a time:
 
-* **Membership** - the two arms learn near-disjoint multi-glyph vocabularies
-  (cross-arm Jaccard is small).
-* **Granularity** - Unigram-LM emits more tokens and stays near-atomic; BPE packs
-  more glyphs per token.
-* **Compatibility** - the arms agree on *where* to cut but differ in *how deeply*:
-  the disagreement is nesting (Unigram cuts where BPE merges), not crossing, so
-  BPE's parse is a strict coarsening of Unigram-LM's on the large majority of
-  molecules. The nesting diagram draws exactly this.
+* **Membership** - type-level overlap ($J$) is moderate while token-weighted
+  overlap is high because both arms share the frequent chemical backbone and
+  diverge mainly in the tail.
+* **Granularity** - Unigram-LM emits slightly more tokens on average than BPE
+  (~2--12% gap across the grid); BPE packs more glyphs per token.
+* **Compatibility** - the arms agree on *where* to cut and differ mainly in
+  *how deeply*: disagreement is nesting (Unigram cuts where BPE merges), not
+  crossing, so BPE's parse is a strict coarsening of Unigram-LM's on the large
+  majority of molecules. The nesting diagram draws exactly this.
 """
 
 from __future__ import annotations
@@ -239,7 +240,7 @@ def render(c: Contrast) -> str:
   {_stat(str(c.agree), "shared cuts (agree where)")}
   {_stat(str(c.nest), "nesting cuts (Unigram deeper)")}
   {_stat(str(c.conflict), "conflicting cuts")}
-  {_stat(f"{c.jaccard:.1%}", "vocab Jaccard (near-disjoint)")}
+  {_stat(f"{c.jaccard:.1%}", "vocab Jaccard (type overlap)")}
 </div>
 <div class="compat">Is BPE a strict coarsening of Unigram-LM here? {coarse}.</div>
 """

@@ -1,61 +1,61 @@
 {
-  "agree_cut_rate": 0.6840566850403352,
-  "agree_merge_rate": 0.07098611875961337,
+  "agree_cut_rate": 0.6838484923291517,
+  "agree_merge_rate": 0.24065868997412265,
   "bootstrap_seed": 1089638223,
   "boundary": "nmb",
-  "boundary_jaccard": 0.7363255801162053,
+  "boundary_jaccard": 0.9005811791088344,
   "boundary_jaccard_ci": [
-    0.7357510351589525,
-    0.7368655982083027
+    0.9000086665389493,
+    0.9011544362491618
   ],
   "bpe_cell_id": "coconut__smirk_gpe_v512_nmb",
   "bpe_training_corpus_sha": "178da507a91243087b03cbd8e9c67409",
-  "conflict_rate": 0.0004384821611991624,
+  "conflict_rate": 0.0006466748723827017,
   "conflict_rate_ci": [
-    0.00040783006185938846,
-    0.0004747539652314365
+    0.0006094043332037513,
+    0.0006864169003066296
   ],
-  "conflict_share_of_disagreement": 0.0017900358430011712,
+  "conflict_share_of_disagreement": 0.008566044984313115,
   "corpus": "coconut",
   "cut_rate_by_class": {
-    "aromatic": 0.0028791350843175275,
+    "aromatic": 0.003255826572971213,
     "bracket": null,
-    "heteroatom": 0.19655521783181357,
-    "sat-C": 0.011079487700752186,
-    "unsat-C": 0.3302013422818792
+    "heteroatom": 0.0030233135148546694,
+    "sat-C": 0.009329155390969948,
+    "unsat-C": 0.015251061407461873
   },
   "cut_through_by_class": {
-    "aromatic": 98,
+    "aromatic": 240,
     "bracket": 0,
-    "heteroatom": 388,
-    "sat-C": 109,
-    "unsat-C": 492
+    "heteroatom": 658,
+    "sat-C": 131,
+    "unsat-C": 643
   },
   "emitted_by_class": {
-    "aromatic": 34038,
+    "aromatic": 73714,
     "bracket": 0,
-    "heteroatom": 1974,
-    "sat-C": 9838,
-    "unsat-C": 1490
+    "heteroatom": 217642,
+    "sat-C": 14042,
+    "unsat-C": 42161
   },
   "eval_split_sha": "146cff0ba752459c61ed0bb687b06d73",
   "extras_kind": null,
   "extras_label": null,
   "missing_arm": null,
-  "n_agree_cut": 1981271,
-  "n_agree_merge": 205601,
-  "n_conflict": 1270,
+  "n_agree_cut": 1980668,
+  "n_agree_merge": 697033,
+  "n_conflict": 1873,
   "n_length_mismatch": 0,
   "n_molecules": 36753,
-  "n_nest": 708213,
-  "n_nested_molecules": 35764,
+  "n_nest": 216781,
+  "n_nested_molecules": 35279,
   "n_positions": 2896355,
   "n_resamples": 1000,
-  "nest_rate": 0.24451871403885228,
-  "nested_molecule_fraction": 0.973090632057247,
+  "nest_rate": 0.07484614282434301,
+  "nested_molecule_fraction": 0.9598944303866351,
   "nested_molecule_fraction_ci": [
-    0.9714309035997062,
-    0.9745871085353577
+    0.9578537806437569,
+    0.9618262454765597
   ],
   "pair_key": "coconut__v512_nmb",
   "pair_status": "matched",

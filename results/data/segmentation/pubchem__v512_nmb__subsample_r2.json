@@ -24,8 +24,8 @@
     "verified_by_construction": true
   },
   "corpus": "pubchem",
-  "delta_entropy_per_glyph": 0.010688452506111687,
-  "delta_entropy_per_molecule": 0.571104775561031,
+  "delta_entropy_per_glyph": 0.07088093186048723,
+  "delta_entropy_per_molecule": 3.7873058479320054,
   "extras_kind": "subsample_redraw",
   "extras_label": "r2",
   "missing_arm": null,
@@ -38,20 +38,20 @@
     "bootstrap_seed": 1379246797,
     "boundary": "nmb",
     "cell_id": "pubchem__smirk_unigram_v512_nmb_subsample_r2",
-    "entropy_per_glyph": 0.010688452506111687,
+    "entropy_per_glyph": 0.07088093186048723,
     "entropy_per_glyph_ci": [
-      0.010649143192235026,
-      0.01072823807833059
+      0.07080569788134922,
+      0.07095802552037338
     ],
     "entropy_per_molecule_ci": [
-      0.5689475844193439,
-      0.5732769864640627
+      3.7805548125264936,
+      3.7948514830077045
     ],
-    "entropy_per_molecule_mean": 0.571104775561031,
+    "entropy_per_molecule_mean": 3.7873058479320054,
     "eval_split_sha": "7c52af1451b2e5c900acfc6d6f012489",
     "n_molecules": 999289,
     "n_resamples": 1000,
-    "total_entropy_nats": 570698.7200656071,
+    "total_entropy_nats": 3784613.073474126,
     "total_glyphs": 53393952,
     "training_corpus_sha": "a0855e8adcc618ca53061bf9dfe1bd7d",
     "verified_by_construction": false

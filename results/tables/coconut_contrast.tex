@@ -1,8 +1,10 @@
 \begin{table}[htbp]
   \centering
-  \caption{The COCONUT matched pair across $V$: each arm's multi-glyph vocabulary size, the three-way cross-algorithm split (shared / BPE-only / Unigram-LM-only), and the overlap $J$, under both boundary policies (UL denotes Unigram-LM).}
+  \begin{threeparttable}
+  \caption{Multi-glyph split and $J$, COCONUT across $V$.}
   \label{tab:coconut-contrast}
-  \small
+  \footnotesize
+  \renewcommand{\arraystretch}{1.08}
   \begin{tabular}{@{}r r r r r r r@{}}
     \toprule
     & \multicolumn{2}{c}{Multi-glyph vocab.} & \multicolumn{3}{c}{Cross-arm split} & \\
@@ -10,14 +12,19 @@
     $V$ & BPE & UL & Shared & BPE-only & UL-only & $J$ \\
     \midrule
     \multicolumn{7}{@{}l}{\emph{No-merge-brackets (NMB)}} \\
-    256 & 98 & 97 & 24 & 74 & 73 & 0.140 \\
-    512 & 355 & 353 & 65 & 290 & 288 & 0.101 \\
-    1024 & 867 & 640 & 139 & 728 & 501 & 0.102 \\
+    256 & 98 & 97 & 46 & 52 & 51 & 0.309 \\
+    512 & 355 & 353 & 131 & 224 & 222 & 0.227 \\
+    1024 & 867 & 865 & 294 & 573 & 571 & 0.204 \\
     \addlinespace[2pt]
     \multicolumn{7}{@{}l}{\emph{Merge-brackets (MB)}} \\
-    256 & 98 & 97 & 27 & 71 & 70 & 0.161 \\
-    512 & 355 & 353 & 83 & 272 & 270 & 0.133 \\
-    1024 & 867 & 769 & 174 & 693 & 595 & 0.119 \\
+    256 & 98 & 97 & 47 & 51 & 50 & 0.318 \\
+    512 & 355 & 353 & 138 & 217 & 215 & 0.242 \\
+    1024 & 867 & 865 & 306 & 561 & 559 & 0.215 \\
     \bottomrule
   \end{tabular}
+  \begin{tablenotes}[flushleft]
+    \scriptsize\color{tblnote}\setlength{\itemsep}{1pt}
+    \item \emph{Notes.} Each arm's multi-glyph vocabulary size, the three-way split (shared / BPE-only / Unigram-LM-only), and overlap $J$ (UL $=$ Unigram-LM).
+  \end{tablenotes}
+  \end{threeparttable}
 \end{table}

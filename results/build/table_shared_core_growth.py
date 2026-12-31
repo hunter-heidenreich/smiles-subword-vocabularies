@@ -33,8 +33,8 @@ VOCAB_SIZES = (256, 512, 1024, 2048)
 OUT = RESULTS_TABLES_DIR / "shared_core_growth.tex"
 
 BOUNDARIES = (
-    ("no-merge-brackets (NMB)", "nmb"),
-    ("merge-brackets (MB)", "mb"),
+    ("No-merge-brackets (NMB)", "nmb"),
+    ("Merge-brackets (MB)", "mb"),
 )
 
 

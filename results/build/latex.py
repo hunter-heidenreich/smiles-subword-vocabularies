@@ -20,7 +20,7 @@ separate write-up step.
 from __future__ import annotations
 
 import json
-from itertools import pairwise
+from itertools import groupby, pairwise
 from typing import TYPE_CHECKING, Protocol, TypeVar
 
 import extract
@@ -36,7 +36,6 @@ RESULTS_MANIFEST = RESULTS_TABLES_DIR / "_results_manifest.json"
 
 TABLE_FILES = {
     "seven_measurements": "seven_measurements.tex",
-    "delta_f": "delta_f.tex",
     "three_jaccards": "three_jaccards.tex",
     "realized_vocab": "realized_vocab.tex",
     "fertility": "fertility_detail.tex",
@@ -89,23 +88,22 @@ def _table_float(
     body: Sequence[str],
     note: str,
     fit_to_width: bool = False,
+    font_size: str = r"\footnotesize",
+    tabcolsep: str | None = None,
+    arraystretch: str = "1.08",
 ) -> str:
-    """Render one booktabs table float.
-
-    The ``note`` (column key, CI convention, units) is folded into the caption so
-    every table is self-contained, the convention this paper uses elsewhere. Body
-    type is uniform ``\\footnotesize``; ``fit_to_width`` wraps the tabular in a
-    width-clamped ``\\resizebox`` and is reserved for the few tables too wide to
-    fit otherwise (so type size stays constant across the rest).
-    """
-    full_caption = f"{caption} {note}" if note else caption
+    """Render one booktabs table float with optional threeparttable notes."""
     lines = [
         r"\begin{table}[htbp]",
         r"  \centering",
-        rf"  \caption{{{full_caption}}}",
+        r"  \begin{threeparttable}",
+        rf"  \caption{{{caption}}}",
         rf"  \label{{{label}}}",
-        r"  \footnotesize",
+        rf"  {font_size}",
+        rf"  \renewcommand{{\arraystretch}}{{{arraystretch}}}",
     ]
+    if tabcolsep is not None:
+        lines.append(rf"  \setlength{{\tabcolsep}}{{{tabcolsep}}}")
     if fit_to_width:
         lines.append(
             r"  \resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%"
@@ -123,39 +121,82 @@ def _table_float(
     ]
     if fit_to_width:
         lines.append(r"  }")
-    lines.append(r"\end{table}")
+    if note:
+        lines += [
+            r"  \begin{tablenotes}[flushleft]",
+            r"    \scriptsize\color{tblnote}\setlength{\itemsep}{1pt}",
+            rf"    \item \emph{{Notes.}} {note}",
+            r"  \end{tablenotes}",
+        ]
+    lines += [r"  \end{threeparttable}", r"\end{table}"]
     return "\n".join(lines) + "\n"
 
 
-class _HasCorpus(Protocol):
-    # Read-only member so frozen-dataclass rows (read-only fields) match.
+class _HasCorpusAndVocab(Protocol):
+    # Read-only members so frozen-dataclass rows match.
     @property
     def corpus(self) -> str: ...
 
+    @property
+    def vocab_size(self) -> int: ...
 
-_RowT = TypeVar("_RowT", bound=_HasCorpus)
+
+_RowT = TypeVar("_RowT", bound=_HasCorpusAndVocab)
 
 
-def _corpus_blocked_body(
-    rows: Sequence[_RowT], row_fn: Callable[[_RowT, str], str]
+def _corpus_vocab_multirow_body(
+    rows: Sequence[_RowT],
+    row_fn: Callable[[_RowT, str, str], str],
 ) -> list[str]:
-    """Build a per-condition table body grouped into per-corpus blocks.
-
-    The corpus label prints once per block and the blocks are ruled apart with
-    ``\\addlinespace``, so the cross-$V$/boundary trend within a corpus reads
-    down a column. ``row_fn(row, label)`` renders one row using ``label`` as its
-    corpus cell — the corpus name on a block's first row, empty on continuations.
-    Rows must already be in per-corpus order (the enumeration is).
-    """
+    """Group rows by corpus and consecutive ``vocab_size`` using ``\\multirow``."""
     body: list[str] = []
-    prev: str | None = None
-    for r in rows:
-        if prev is not None and r.corpus != prev:
+    for c_idx, (corpus, c_iter) in enumerate(groupby(rows, key=lambda r: r.corpus)):
+        if c_idx > 0:
             body.append(r"\addlinespace")
-        label = _corpus(r.corpus) if r.corpus != prev else ""
-        body.append(row_fn(r, label))
-        prev = r.corpus
+        c_rows = list(c_iter)
+        c_label = _corpus(corpus)
+        c_cell_first = (
+            rf"\multirow{{{len(c_rows)}}}{{*}}{{{c_label}}}"
+            if len(c_rows) > 1
+            else c_label
+        )
+        emitted_corpus = False
+        for vocab, v_iter in groupby(c_rows, key=lambda r: r.vocab_size):
+            v_rows = list(v_iter)
+            v_str = str(vocab)
+            v_cell_first = (
+                rf"\multirow{{{len(v_rows)}}}{{*}}{{{v_str}}}"
+                if len(v_rows) > 1
+                else v_str
+            )
+            for v_idx, r in enumerate(v_rows):
+                c_cell = c_cell_first if not emitted_corpus else ""
+                v_cell = v_cell_first if v_idx == 0 else ""
+                body.append(row_fn(r, c_cell, v_cell))
+                emitted_corpus = True
     return body
+
+
+def _tinted_span(ncols: int, content: str) -> str:
+    return (
+        rf"\rowcolor{{tbltint}}[0pt][0pt]"
+        rf"\multicolumn{{{ncols}}}{{@{{}}l@{{}}}}{{{content}}} \\"
+    )
+
+
+def _tinted_row(
+    cells: Sequence[str], *, first_align: str = "l", last_align: str = "r"
+) -> str:
+    first = (
+        r"\rowcolor{tbltint}"
+        rf"\multicolumn{{1}}{{@{{}}>{{\columncolor{{tbltint}}[0pt][\tabcolsep]}}"
+        rf"{first_align}}}{{{cells[0]}}}"
+    )
+    last = (
+        rf"\multicolumn{{1}}{{>{{\columncolor{{tbltint}}[\tabcolsep][0pt]}}"
+        rf"{last_align}@{{}}}}{{{cells[-1]}}}"
+    )
+    return " & ".join((first, *cells[1:-1], last)) + r" \\"
 
 
 # --------------------------------------------------------------------------- #
@@ -164,102 +205,50 @@ def _corpus_blocked_body(
 
 
 def render_seven_measurements(rows: Sequence[extract.MeasurementRow]) -> str:
-    """Render the seven cross-arm measurement scalars per matched cell.
+    """Render the cross-arm measurement scalars per matched cell.
 
-    Columns follow the manuscript's split: the three direct
-    contrasts ($J$, rel$|\\Delta f|$, $|\\Delta D|$) grouped under one spanning
-    header, the four mechanism diagnostics ($\\Delta c_{100}$, $\\Delta$abs,
-    $\\Delta$scaf, $\\Delta H_g$) under another, with the corpus label printed
-    once per block, matching the sibling per-condition tables.
+    Columns follow the manuscript's split: the four direct
+    contrasts ($J$, $J_{\\mathrm{w}}$, rel$|\\Delta f|$, $|\\Delta D|$) grouped
+    under one spanning header, the four mechanism diagnostics ($\\Delta c_{100}$,
+    $\\Delta$abs, $\\Delta$scaf, $\\Delta H_g$) under another, with ``\\multirow``
+    labels on both corpus and $V$.
     """
     header = (
-        r"& & & \multicolumn{3}{c}{Direct contrasts} & "
+        r"& & & \multicolumn{4}{c}{Direct contrasts} & "
         r"\multicolumn{4}{c}{Mechanism diagnostics} \\"
         "\n    "
-        r"\cmidrule(lr){4-6}\cmidrule(lr){7-10}"
+        r"\cmidrule(lr){4-7}\cmidrule(lr){8-11}"
         "\n    "
-        r"Corpus & $V$ & Bnd & $J$ & rel$|\Delta f|$ & $|\Delta D|$ & "
-        r"$\Delta c_{100}$ & $\Delta$abs & $\Delta$scaf & $\Delta H_g$"
+        r"Corpus & $V$ & Bnd & $J$ & $J_{\mathrm{w}}$ & rel$|\Delta f|$ & "
+        r"$|\Delta D|$ & $\Delta c_{100}$ & $\Delta$abs & $\Delta$scaf & "
+        r"$\Delta H_g$"
     )
 
-    rel_max = max(r.rel_fertility for r in rows)
-
-    def _row(r: extract.MeasurementRow, label: str) -> str:
-        rel = _pct(r.rel_fertility)
-        if r.rel_fertility == rel_max:
-            rel = rf"\textbf{{{rel}}}"
+    def _row(r: extract.MeasurementRow, corpus_cell: str, vocab_cell: str) -> str:
         return (
-            f"{label} & {r.vocab_size} & {r.boundary.upper()} & "
-            f"{_f(r.jaccard)} & {rel} & {_f(r.abs_delta_d)} & "
+            f"{corpus_cell} & {vocab_cell} & {r.boundary.upper()} & "
+            f"{_f(r.jaccard)} & {_f(r.weighted_jaccard)} & "
+            f"{_pct(r.rel_fertility)} & {_f(r.abs_delta_d)} & "
             f"{_sf(r.delta_f)} & {_sf(r.delta_absorbed)} & "
-            f"{_sf(r.delta_scaffold)} & {_sf(r.delta_entropy_per_glyph)} \\\\"
+            f"{_f(r.delta_scaffold)} & {_f(r.delta_entropy_per_glyph)} \\\\"
         )
 
-    body = _corpus_blocked_body(rows, _row)
+    body = _corpus_vocab_multirow_body(rows, _row)
     note = (
-        r"\emph{Direct contrasts:} $J$ vocabulary overlap (Jaccard), "
-        r"rel$|\Delta f|$ relative fertility gap, $|\Delta D|$ token-imbalance "
-        r"gap. \emph{Mechanism diagnostics:} $\Delta c_{100}$ dead-zone surplus "
-        r"(cross-arm clearance gap at the $F_{95\%,100}$ bar), $\Delta$abs "
-        r"whole-pretoken-absorption gap, $\Delta$scaf scaffold-fraction gap, "
-        r"$\Delta H_g$ segmentation-entropy gap per glyph. Two-sided "
-        r"$\Delta c_{100}$ and $\Delta$abs are signed BPE $-$ Unigram; one-sided "
-        r"$\Delta$scaf (BPE-only) and $\Delta H_g$ (Unigram-only) print the "
-        r"non-zero arm's magnitude. Bootstrap CIs for the held-out scalars are "
-        r"in the Appendix~\ref{app:tables} detail tables; the exact-set $J$ and "
-        r"$\Delta$scaf carry none. Largest rel$|\Delta f|$ in \textbf{bold}."
+        r"Direct contrasts: $J$ unweighted and $J_{\mathrm{w}}$ token-weighted "
+        r"Jaccard, $\mathrm{rel}|\Delta f|$ relative fertility gap, $|\Delta D|$ "
+        r"imbalance gap. Diagnostics: $\Delta c_{100}$ clearance gap and "
+        r"$\Delta$abs absorption gap (BPE $-$ UL); one-sided $\Delta$scaf (BPE) "
+        r"and $\Delta H_g$ (UL). Bootstrap CIs in Appendix~\ref{app:tables}."
     )
     return _table_float(
         caption="Cross-algorithm measurements per condition (point estimates).",
         label="tab:results-seven",
-        colspec="l r l r r r r r r r",
+        colspec="l r l r r r r r r r r",
         header=header,
         body=body,
         note=note,
-    )
-
-
-def render_delta_f(rows: Sequence[extract.DeltaFRow]) -> str:
-    """Render the Deadzone per-arm F95 clearance and cross-arm ΔF table.
-
-    A spanning header groups the two per-arm clearances under $c_{100}$ with the
-    derived $\\Delta c_{100}$ outside the span. The per-condition
-    embedding-tail-unsafe flag rides the $V$ cell as a superscript $\\dagger$
-    (the convention used elsewhere in this file), which frees the corpus column
-    to print once per block, matching the sibling per-condition tables.
-    """
-    header = (
-        r"& & & \multicolumn{2}{c}{$c_{100}$} & \\"
-        "\n    "
-        r"\cmidrule(lr){4-5}"
-        "\n    "
-        r"Corpus & $V$ & Bnd & BPE & UL & $\Delta c_{100}$"
-    )
-
-    def _row(r: extract.DeltaFRow, label: str) -> str:
-        v = r.vocab_size
-        vcell = rf"{v}$^{{\dagger}}$" if r.any_arm_unsafe else str(v)
-        return (
-            f"{label} & {vcell} & {r.boundary.upper()} & {_f(r.bpe_clearance)} & "
-            f"{_f(r.unigram_clearance)} & {_sf(r.headline_delta_f)} \\\\"
-        )
-
-    body = _corpus_blocked_body(rows, _row)
-    note = (
-        r"$c_{100}^{\mathrm{BPE}}$, $c_{100}^{\mathrm{UL}}$ (columns BPE, UL; "
-        r"UL $=$ Unigram-LM) are "
-        r"the fraction of each arm's vocabulary clearing the $F_{95\%,100}$ "
-        r"rare-token-tail bar; $\Delta c_{100}$ is their difference (BPE $-$ UL). "
-        r"$\dagger$ corpus too small to certify the tail at this $V$."
-    )
-    return _table_float(
-        caption="Dead-zone surplus: per-arm $F_{95\\%,100}$ clearance $c_{100}$ "
-        "and its cross-arm difference $\\Delta c_{100}$.",
-        label="tab:results-delta-f",
-        colspec="l r l r r r",
-        header=header,
-        body=body,
-        note=note,
+        tabcolsep="4.5pt",
     )
 
 
@@ -284,31 +273,22 @@ def render_three_jaccards(rows: Sequence[extract.JaccardRow]) -> str:
         r"$J_{\mathrm{w}}$ & $J_{\mathrm{w,struct}}$"
     )
 
-    j_extremes = {min(r.jaccard for r in rows), max(r.jaccard for r in rows)}
-
-    def _row(r: extract.JaccardRow, label: str) -> str:
-        jcell = _f(r.jaccard)
-        if r.jaccard in j_extremes:
-            jcell = rf"\textbf{{{jcell}}}"
+    def _row(r: extract.JaccardRow, corpus_cell: str, vocab_cell: str) -> str:
         return (
-            f"{label} & {r.vocab_size} & {r.boundary.upper()} & "
-            f"{jcell} & {_f(r.jaccard_struct)} & "
+            f"{corpus_cell} & {vocab_cell} & {r.boundary.upper()} & "
+            f"{_f(r.jaccard)} & {_f(r.jaccard_struct)} & "
             f"{_f(r.weighted_jaccard)} & {_f(r.weighted_jaccard_struct)} \\\\"
         )
 
-    body = _corpus_blocked_body(rows, _row)
+    body = _corpus_vocab_multirow_body(rows, _row)
     note = (
-        r"$J$ unweighted, $J_{\mathrm{struct}}$ structural-subword, "
-        r"$J_{\mathrm{w}}$ frequency-weighted, $J_{\mathrm{w,struct}}$ "
-        r"frequency-weighted over structural subwords only; all four are "
-        r"vocabulary Jaccards on matched arm pairs. $J$ and $J_{\mathrm{struct}}$ "
-        r"are exact set "
-        r"quantities; the molecule-resampled bootstrap CIs on $J_{\mathrm{w}}$ "
-        r"and $J_{\mathrm{w,struct}}$ span $\le 0.002$ in every condition and are "
-        r"deposited in full. The smallest and largest $J$ are in \textbf{bold}."
+        r"$J$, $J_{\mathrm{w}}$ unweighted and frequency-weighted Jaccard; "
+        r"$J_{\mathrm{struct}}$, $J_{\mathrm{w,struct}}$ drop bracket-internal "
+        r"pieces. $J$, $J_{\mathrm{struct}}$ are exact; $J_{\mathrm{w}}$, "
+        r"$J_{\mathrm{w,struct}}$ bootstrap CIs span $\le 0.002$ (in deposit)."
     )
     return _table_float(
-        caption="Cross-algorithm vocabulary overlap (Jaccard).",
+        caption="Cross-algorithm vocabulary overlap.",
         label="tab:results-jaccards",
         colspec="l r l r r r r",
         header=header,
@@ -317,7 +297,26 @@ def render_three_jaccards(rows: Sequence[extract.JaccardRow]) -> str:
     )
 
 
-def render_fertility(rows: Sequence[extract.FertilityRow]) -> str:
+def _load_atomic_baseline() -> dict[str, dict]:
+    path = RESULTS_TABLES_DIR.parent / "data" / "atomic_baseline.json"
+    if not path.is_file():
+        return {}
+    return json.loads(path.read_text()).get("corpora", {})
+
+
+def _load_realized_dist_map() -> dict[tuple[str, int, str], dict]:
+    path = RESULTS_TABLES_DIR.parent / "data" / "backend_erratum.json"
+    if not path.is_file():
+        return {}
+    rows = json.loads(path.read_text()).get("realized_vocab_distribution", [])
+    return {(r["corpus"], int(r["vocab_size"]), r["boundary"]): r for r in rows}
+
+
+def render_fertility(
+    rows: Sequence[extract.FertilityRow],
+    *,
+    atomic: dict[str, dict] | None = None,
+) -> str:
     """Render the per-condition absolute fertility + compression table (Fertility)."""
     header = (
         r"& & & \multicolumn{2}{c}{$f$} & \multicolumn{2}{c}{$\tfrac{g}{t}$} & & \\"
@@ -327,28 +326,68 @@ def render_fertility(rows: Sequence[extract.FertilityRow]) -> str:
         r"Corpus & $V$ & Bnd & BPE & UL & BPE & UL & $|\Delta f|$ & rel$|\Delta f|$"
     )
 
-    def _row(r: extract.FertilityRow, label: str) -> str:
-        fb = _mean_ci(r.bpe_fertility, r.bpe_fertility_ci, decimals=1)
-        fu = _mean_ci(r.unigram_fertility, r.unigram_fertility_ci, decimals=1)
-        gb = _mean_ci(r.bpe_glyphs_per_token, r.bpe_glyphs_per_token_ci, decimals=2)
+    def _row(r: extract.FertilityRow, corpus_cell: str, vocab_cell: str) -> str:
+        fb = _mean_ci(r.bpe_fertility, r.bpe_fertility_ci, decimals=1, compact=True)
+        fu = _mean_ci(
+            r.unigram_fertility, r.unigram_fertility_ci, decimals=1, compact=True
+        )
+        gb = _mean_ci(
+            r.bpe_glyphs_per_token,
+            r.bpe_glyphs_per_token_ci,
+            decimals=2,
+            compact=True,
+        )
         gu = _mean_ci(
-            r.unigram_glyphs_per_token, r.unigram_glyphs_per_token_ci, decimals=2
+            r.unigram_glyphs_per_token,
+            r.unigram_glyphs_per_token_ci,
+            decimals=2,
+            compact=True,
         )
         return (
-            f"{label} & {r.vocab_size} & {r.boundary.upper()} & "
+            f"{corpus_cell} & {vocab_cell} & {r.boundary.upper()} & "
             f"{fb} & {fu} & {gb} & {gu} & "
             f"{_f(abs(r.delta_fertility), 1)} & {_pct(r.rel_fertility)} \\\\"
         )
 
-    body = _corpus_blocked_body(rows, _row)
+    body = _corpus_vocab_multirow_body(rows, _row)
+    if atomic:
+        body.append(r"\midrule")
+        body.append(
+            _tinted_span(
+                9, r"\emph{0-merge atomic baseline ($V{=}165$, no learned pieces)}"
+            )
+        )
+        for corpus in ("pubchem", "zinc22", "coconut", "real_space"):
+            c = atomic.get(corpus)
+            if c is None:
+                continue
+            f = c["fertility"]
+            f_str = _mean_ci(
+                f["fertility_mean"],
+                tuple(f["fertility_ci"]),
+                decimals=1,
+                compact=True,
+            )
+            body.append(
+                _tinted_row(
+                    [
+                        _corpus(corpus),
+                        "165",
+                        "---",
+                        f_str,
+                        "---",
+                        "1.00",
+                        "---",
+                        "---",
+                        "---",
+                    ]
+                )
+            )
     note = (
-        r"Per matched pair. $f$ mean held-out tokens per "
-        r"molecule (95\% molecule-resampled bootstrap CI in brackets); "
-        r"$\tfrac{g}{t}$ glyphs per token (the compression ratio of "
-        r"\S\ref{ssec:measurements}, higher $=$ coarser); $|\Delta f|$ the "
-        r"absolute and rel$|\Delta f|$ the relative cross-arm fertility gap "
-        r"(Eq.~\ref{eq:fertility}). Unigram-LM (UL) segments to more tokens at a "
-        r"lower compression ratio than BPE in every condition."
+        r"$f$ held-out tokens/molecule (95\% bootstrap CI in brackets); "
+        r"$\tfrac{g}{t}$ glyphs/token (higher $=$ coarser); $|\Delta f|$, "
+        r"$\mathrm{rel}|\Delta f|$ cross-arm gaps (Eq.~\ref{eq:fertility}). "
+        r"Tinted bottom block: 0-merge atomic baseline ($g/t{=}1.00$)."
     )
     return _table_float(
         caption="Per-condition absolute fertility and compression ratio.",
@@ -357,11 +396,15 @@ def render_fertility(rows: Sequence[extract.FertilityRow]) -> str:
         header=header,
         body=body,
         note=note,
-        fit_to_width=True,
+        tabcolsep="3.2pt",
     )
 
 
-def render_nestedness(rows: Sequence[extract.NestednessRow]) -> str:
+def render_nestedness(
+    rows: Sequence[extract.NestednessRow],
+    *,
+    atomic: dict[str, dict] | None = None,
+) -> str:
     """Render the per-condition boundary-nestedness table (Nestedness)."""
     header = (
         r"& & & & & & & \multicolumn{3}{c}{Conflict $\mathrm{cut}^{c}$} \\"
@@ -372,31 +415,52 @@ def render_nestedness(rows: Sequence[extract.NestednessRow]) -> str:
         r"het & uns & sat"
     )
 
-    def _row(r: extract.NestednessRow, label: str) -> str:
+    def _row(r: extract.NestednessRow, corpus_cell: str, vocab_cell: str) -> str:
         return (
-            f"{label} & {r.vocab_size} & {r.boundary.upper()} & "
+            f"{corpus_cell} & {vocab_cell} & {r.boundary.upper()} & "
             f"{_f(r.boundary_jaccard)} & {_f(r.conflict_rate, 4)} & "
             f"{_f(r.nest_rate)} & {_f(r.nested_molecule_fraction)} & "
             f"{_f(r.cut_rate_heteroatom)} & {_f(r.cut_rate_unsat_c)} & "
             f"{_f(r.cut_rate_sat_c)} \\\\"
         )
 
-    body = _corpus_blocked_body(rows, _row)
+    body = _corpus_vocab_multirow_body(rows, _row)
+    if atomic:
+        body.append(r"\midrule")
+        body.append(
+            _tinted_span(
+                10, r"\emph{0-merge atomic control vs.\ BPE ($V{=}1024$, NMB)}"
+            )
+        )
+        for corpus in ("pubchem", "zinc22", "coconut", "real_space"):
+            c = atomic.get(corpus)
+            if c is None:
+                continue
+            n = c["nestedness_vs_bpe_v1024_nmb"]
+            body.append(
+                _tinted_row(
+                    [
+                        _corpus(corpus),
+                        "165",
+                        "NMB",
+                        _f(n["boundary_jaccard"]),
+                        _f(n["conflict_rate"], 4),
+                        _f(n["nest_rate"]),
+                        _f(n["nested_molecule_fraction"]),
+                        "---",
+                        "---",
+                        "---",
+                    ]
+                )
+            )
     note = (
-        r"Per matched pair (\S\ref{ssec:measurements}). Both "
-        r"arms cut the same glyph stream, so their boundaries are subsets of the "
-        r"same inter-glyph positions. $J_{\partial}$ the boundary Jaccard over "
-        r"\emph{cut} positions (agree-cut over agree-cut $+$ nest $+$ conflict); "
-        r"\emph{nest} the share of positions where Unigram-LM cuts and BPE merges "
-        r"(the fertility gap of Table~\ref{tab:results-fertility} read "
-        r"positionally) and \emph{conflict} the share where BPE cuts and "
-        r"Unigram-LM merges (genuine crossing), both over all positions; "
-        r"\emph{nested} the fraction of molecules with zero conflict, i.e.\ whose "
-        r"BPE parse is a strict coarsening of Unigram-LM's. $\mathrm{cut}^{c}$ "
-        r"localizes conflict: the fraction of multi-glyph Unigram-LM pieces of "
-        r"class $c$ (heteroatom, unsaturated carbon, saturated carbon) that BPE "
-        r"cuts through, with no entry for a class the corpus never emits. "
-        r"Conflict is near zero in every condition."
+        r"Inter-glyph cut alignment (\S\ref{ssec:measurements}): "
+        r"$J_{\partial}$ boundary Jaccard over cuts; \emph{nest} share where "
+        r"UL cuts and BPE merges; \emph{conflict} share where BPE cuts and UL "
+        r"merges; \emph{nested} zero-conflict molecule fraction; "
+        r"$\mathrm{cut}^{c}$ conflict rate by piece class (heteroatom, "
+        r"unsaturated C, saturated C). Tinted block: atomic control; "
+        r"--- $=$ not emitted."
     )
     return _table_float(
         caption="Per-condition cross-arm boundary nestedness.",
@@ -419,35 +483,25 @@ def render_closure(rows: Sequence[extract.ClosureRow]) -> str:
         r"Corpus & $V$ & Bnd & BPE & UL & $c_{\mathrm{orph}}^{\mathrm{UL}}$ & BPE & UL"
     )
 
-    def _row(r: extract.ClosureRow, label: str) -> str:
+    def _row(r: extract.ClosureRow, corpus_cell: str, vocab_cell: str) -> str:
         return (
-            f"{label} & {r.vocab_size} & {r.boundary.upper()} & "
+            f"{corpus_cell} & {vocab_cell} & {r.boundary.upper()} & "
             f"{_f(r.bpe_c_bin)} & {_f(r.ul_c_bin)} & {_f(r.ul_c_orph)} & "
             f"{_f(r.bpe_c_full)} & {_f(r.ul_c_full)} \\\\"
         )
 
-    body = _corpus_blocked_body(rows, _row)
+    body = _corpus_vocab_multirow_body(rows, _row)
     note = (
-        r"Per matched pair (\S\ref{ssec:measurements}), read from the realized "
-        r"vocabulary alone. "
-        r"$c_{\mathrm{bin}}$ is the binary-split closure: the fraction of "
-        r"multi-glyph pieces with some in-vocab split $p{=}a{\cdot}b$ (both parts "
-        r"in the base-plus-multi vocabulary). It is BPE's merge-closure invariant "
-        r"read off the realized set, so $c_{\mathrm{bin}}^{\mathrm{BPE}}{=}1$ "
-        r"exactly (the correctness anchor) and the orphan rate "
-        r"$c_{\mathrm{orph}}^{\mathrm{BPE}}{=}0$, the latter omitted for BPE. "
-        r"$c_{\mathrm{orph}}^{\mathrm{UL}}$ is the Unigram-LM (UL) orphan rate: the "
-        r"fraction of its length-$\ge 3$ pieces with \emph{no} proper "
-        r"$\ge 2$-glyph sub-piece in vocabulary (pieces that share no building "
-        r"block with the rest of the vocabulary). $c_{\mathrm{full}}$ is the "
-        r"stronger full-substring closure (every $\ge 2$-glyph substring in "
-        r"vocabulary), non-trivial for both arms. Closure is an exact-set "
-        r"quantity and carries no CI. Unigram-LM is far less self-referential "
-        r"than BPE in every condition: roughly half its pieces (as few as "
-        r"$0.12$ on the narrowest alphabet) do not decompose into in-vocab parts."
+        r"Exact-set vocabulary closure (\S\ref{ssec:sensitivity}, no CI): "
+        r"$c_{\mathrm{bin}}$ binary-split closure "
+        r"($c_{\mathrm{bin}}^{\mathrm{BPE}}{=}1$, "
+        r"$c_{\mathrm{orph}}^{\mathrm{BPE}}{=}0$ by construction); "
+        r"$c_{\mathrm{orph}}^{\mathrm{UL}}$ length-$\ge 3$ Unigram-LM pieces "
+        r"with no $\ge 2$-glyph sub-piece in vocabulary; $c_{\mathrm{full}}$ "
+        r"full-substring closure."
     )
     return _table_float(
-        caption="Per-condition within-arm compositional closure.",
+        caption="Per-condition compositional closure.",
         label="tab:results-closure",
         colspec="l r l r r r r r",
         header=header,
@@ -467,36 +521,23 @@ def render_fg_alignment(rows: Sequence[extract.FgAlignmentRow]) -> str:
         r"Corpus & $V$ & Bnd & BPE & UL & $\Delta\ell$ & BPE & UL"
     )
 
-    def _row(r: extract.FgAlignmentRow, label: str) -> str:
+    def _row(r: extract.FgAlignmentRow, corpus_cell: str, vocab_cell: str) -> str:
         return (
-            f"{label} & {r.vocab_size} & {r.boundary.upper()} & "
-            f"{_f(r.bpe_locality)} & {_f(r.ul_locality)} & {_f(r.delta_locality)} & "
+            f"{corpus_cell} & {vocab_cell} & {r.boundary.upper()} & "
+            f"{_f(r.bpe_locality)} & {_f(r.ul_locality)} & {_sf(r.delta_locality)} & "
             f"{_f(r.bpe_carbonyl)} & {_f(r.ul_carbonyl)} \\\\"
         )
 
-    body = _corpus_blocked_body(rows, _row)
+    body = _corpus_vocab_multirow_body(rows, _row)
     note = (
-        r"Per matched pair (\S\ref{ssec:measurements}), read on the held-out "
-        r"split. A "
-        r"\emph{functional bond} is a multiply-bonded heteroatom, a non-carbon "
-        r"atom joined by a double or triple bond (the $=$O of a carbonyl, the "
-        r"$\#$N of a nitrile, the $=$N of an imine, the $=$O on sulfur, "
-        r"phosphorus, or nitrogen, the "
-        r"$=$S of a thiocarbonyl), the cores of the canonical functional groups, "
-        r"read straight off the molecular graph. Locality $\ell$ is the fraction "
-        r"of those bonds the arm keeps inside a single token (the heteroatom "
-        r"sharing a token with its bond glyph); $\Delta\ell{=}\ell^{\mathrm{BPE}}{-}"
-        r"\ell^{\mathrm{UL}}$. $\ell_{\mathrm{C{=}O}}$ isolates the carbonyl class. "
-        r"BPE keeps nearly every functional bond local (the carbonyl essentially "
-        r"always); Unigram-LM (UL) keeps almost none (the carbonyl column "
-        r"$\ell^{\mathrm{UL}}_{\mathrm{C{=}O}}$ is $0.000$ to three places in "
-        r"every condition), spending its unsaturation "
-        r"budget on long homo-atomic carbon runs, not on binding the heteroatom "
-        r"to its bond. 95\% molecule-resampled bootstrap CIs are in the deposited "
-        r"per-condition records."
+        r"Held-out multiply-bonded heteroatom bonds (\texttt{=O}, "
+        r"\texttt{\#N}, \texttt{=N}, \texttt{=S}, etc.) kept inside one token "
+        r"(\S\ref{ssec:sensitivity}); $\Delta\ell = \ell^{\mathrm{BPE}} - "
+        r"\ell^{\mathrm{UL}}$; $\ell_{\mathrm{C{=}O}}$ isolates carbonyls. "
+        r"Atomic baseline $\ell{=}0.000$ on COCONUT; 95\% CIs in deposit."
     )
     return _table_float(
-        caption="Per-condition within-arm chemical functional-bond locality.",
+        caption="Per-condition functional-bond locality.",
         label="tab:results-fg-alignment",
         colspec="l r l r r r r r",
         header=header,
@@ -505,7 +546,11 @@ def render_fg_alignment(rows: Sequence[extract.FgAlignmentRow]) -> str:
     )
 
 
-def render_noncanon(rows: Sequence[extract.NoncanonRow]) -> str:
+def render_noncanon(
+    rows: Sequence[extract.NoncanonRow],
+    *,
+    atomic: dict[str, dict] | None = None,
+) -> str:
     """Render the per-condition non-canonicity-robustness table (Non-canonicity)."""
     header = (
         r"& & & \multicolumn{2}{c}{Randomized} & \multicolumn{2}{c}{Kekul\'e} & "
@@ -519,38 +564,53 @@ def render_noncanon(rows: Sequence[extract.NoncanonRow]) -> str:
         r"$b^{\mathrm{BPE}}$ & $b^{\mathrm{UL}}$ & $g_{\mathrm{c}}$ & $g_{\mathrm{r}}$"
     )
 
-    def _row(r: extract.NoncanonRow, label: str) -> str:
+    def _row(r: extract.NoncanonRow, corpus_cell: str, vocab_cell: str) -> str:
         return (
-            f"{label} & {r.vocab_size} & {r.boundary.upper()} & "
+            f"{corpus_cell} & {vocab_cell} & {r.boundary.upper()} & "
             f"{_f(r.bpe_random)} & {_f(r.ul_random)} & {_f(r.bpe_kekule)} & "
             f"{_f(r.ul_kekule)} & {_f(r.bpe_explicit_h)} & {_f(r.ul_explicit_h)} & "
             f"{_f(r.bpe_obcanon)} & {_f(r.ul_obcanon)} & "
             f"{_pct(r.gap_canon)} & {_pct(r.gap_rand)} \\\\"
         )
 
-    body = _corpus_blocked_body(rows, _row)
+    body = _corpus_vocab_multirow_body(rows, _row)
+    if atomic:
+        body.append(r"\midrule")
+        body.append(
+            _tinted_span(13, r"\emph{0-merge atomic baseline ($V{=}165$, single arm)}")
+        )
+        for corpus in ("pubchem", "zinc22", "coconut", "real_space"):
+            c = atomic.get(corpus)
+            if c is None:
+                continue
+            ax = c["noncanon"]["axes"]
+            body.append(
+                _tinted_row(
+                    [
+                        _corpus(corpus),
+                        "165",
+                        "---",
+                        _f(ax["random"]["bag_instab"]),
+                        "---",
+                        _f(ax["kekule"]["bag_instab"]),
+                        "---",
+                        _f(ax["explicitH"]["bag_instab"]),
+                        "---",
+                        _f(ax["obcanon"]["bag_instab"]),
+                        "---",
+                        "---",
+                        "---",
+                    ]
+                )
+            )
     note = (
-        r"Per matched pair (\S\ref{ssec:measurements}), on a seeded held-out "
-        r"subsample; the paired columns $b^{\mathrm{BPE}}$ and $b^{\mathrm{UL}}$ are "
-        r"the BPE and Unigram-LM (UL) arms. $b$ is the "
-        r"\emph{bag-instability}: the fraction of an arm's token multiset that "
-        r"changes when the molecule is rewritten (mean $1$ minus the multiset "
-        r"Jaccard versus the canonical string), under four identity-preserving "
-        r"rewrite axes: Randomized (RDKit restricted randomization, the "
-        r"augmentation-realistic distribution of "
-        r"\citet{aruspous2019randomized-smiles}), "
-        r"Kekul\'e, Explicit-H (all-explicit-hydrogen, "
-        r"AMORE's catastrophic axis \citep{ganeeva2025chemllm-robustness}), "
-        r"and OpenBabel (the cross-toolkit swap "
-        r"to OpenBabel's canonical SMILES, gated to identity-preservation by a "
-        r"round-trip through RDKit). $g_{\mathrm{c}}$ and $g_{\mathrm{r}}$ are "
-        r"the relative fertility gap $\mathrm{rel}|\Delta f|$ "
-        r"(Eq.~\ref{eq:fertility}) on the canonical strings and on the "
-        r"randomized orbit; their closeness shows the granularity gap survives "
-        r"the orbit. A ring-digit-relabel floor (omitted) leaves the token count "
-        r"exactly invariant. Figure~\ref{fig:noncanon} plots the per-axis "
-        r"arm-stability pattern at $V{=}1024$; 95\% molecule-resampled bootstrap "
-        r"CIs are in the deposited per-condition records."
+        r"Bag-instability $b$ (mean $1-$ multiset Jaccard vs.\ canonical, "
+        r"$10$K seeded reservoir subsample; \S\ref{ssec:sensitivity}) under "
+        r"Randomized \citep{aruspous2019randomized-smiles}, Kekul\'e, "
+        r"Explicit-H \citep{ganeeva2025chemllm-robustness}, and OpenBabel "
+        r"\citep{oboyle2011openbabel} rewrites; $g_{\mathrm{c}}$, "
+        r"$g_{\mathrm{r}}$ are canonical and randomized $\mathrm{rel}|\Delta f|$. "
+        r"Tinted block: atomic baseline; 95\% CIs in deposit."
     )
     return _table_float(
         caption="Per-condition within-arm robustness to non-canonical SMILES.",
@@ -559,57 +619,86 @@ def render_noncanon(rows: Sequence[extract.NoncanonRow]) -> str:
         header=header,
         body=body,
         note=note,
-        fit_to_width=True,
+        tabcolsep="3.0pt",
     )
 
 
-def render_distribution(rows: Sequence[extract.DistributionRow]) -> str:
+def render_distribution(
+    rows: Sequence[extract.DistributionRow],
+    *,
+    realized_map: dict[tuple[str, int, str], dict] | None = None,
+) -> str:
     """Render the per-condition token-distribution intrinsics table (Distribution)."""
-    header = (
-        r"& & & \multicolumn{2}{c}{$D$} & \multicolumn{2}{c}{$\eta$} & "
-        r"\multicolumn{2}{c}{$R$} \\"
-        "\n    "
-        r"\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}"
-        "\n    "
-        r"Corpus & $V$ & Bnd & BPE & UL & BPE & UL & BPE & UL"
-    )
-
-    def _row(r: extract.DistributionRow, label: str) -> str:
-        db = _mean_ci(r.bpe_d, r.bpe_d_ci, decimals=3)
-        du = _mean_ci(r.unigram_d, r.unigram_d_ci, decimals=3)
-        eb = _mean_ci(r.bpe_eta, r.bpe_eta_ci, decimals=3)
-        eu = _mean_ci(r.unigram_eta, r.unigram_eta_ci, decimals=3)
-        rb = _mean_ci(r.bpe_renyi, r.bpe_renyi_ci, decimals=3)
-        ru = _mean_ci(r.unigram_renyi, r.unigram_renyi_ci, decimals=3)
-        return (
-            f"{label} & {r.vocab_size} & {r.boundary.upper()} & "
-            f"{db} & {du} & {eb} & {eu} & {rb} & {ru} \\\\"
+    has_real = bool(realized_map)
+    if has_real:
+        header = (
+            r"& & & \multicolumn{2}{c}{$D$} & \multicolumn{2}{c}{$\eta$} & "
+            r"\multicolumn{2}{c}{$R$} & \\"
+            "\n    "
+            r"\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}"
+            "\n    "
+            r"Corpus & $V$ & Bnd & BPE & UL & BPE & UL & BPE & UL & "
+            r"$|\Delta D|_{\mathrm{real}}$"
+        )
+    else:
+        header = (
+            r"& & & \multicolumn{2}{c}{$D$} & \multicolumn{2}{c}{$\eta$} & "
+            r"\multicolumn{2}{c}{$R$} \\"
+            "\n    "
+            r"\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}"
+            "\n    "
+            r"Corpus & $V$ & Bnd & BPE & UL & BPE & UL & BPE & UL"
         )
 
-    body = _corpus_blocked_body(rows, _row)
+    def _row(r: extract.DistributionRow, corpus_cell: str, vocab_cell: str) -> str:
+        db = _mean_ci(r.bpe_d, r.bpe_d_ci, decimals=3, compact=True)
+        du = _mean_ci(r.unigram_d, r.unigram_d_ci, decimals=3, compact=True)
+        eb = _mean_ci(r.bpe_eta, r.bpe_eta_ci, decimals=3, compact=True)
+        eu = _mean_ci(r.unigram_eta, r.unigram_eta_ci, decimals=3, compact=True)
+        rb = _mean_ci(r.bpe_renyi, r.bpe_renyi_ci, decimals=3, compact=True)
+        ru = _mean_ci(r.unigram_renyi, r.unigram_renyi_ci, decimals=3, compact=True)
+        base = (
+            f"{corpus_cell} & {vocab_cell} & {r.boundary.upper()} & "
+            f"{db} & {du} & {eb} & {eu} & {rb} & {ru}"
+        )
+        if has_real and realized_map is not None:
+            rec = realized_map.get((r.corpus, r.vocab_size, r.boundary))
+            val = _f(rec["abs_delta_d_realized"], 4) if rec else _NA
+            return f"{base} & {val} \\\\"
+        return f"{base} \\\\"
+
+    body = _corpus_vocab_multirow_body(rows, _row)
     note = (
-        r"Within-family, per matched pair "
-        r"(\S\ref{ssec:measurements}), each a held-out per-arm value with a 95\% "
-        r"molecule-resampled bootstrap CI. $D$ token-frequency imbalance "
-        r"(divergence from uniform, Eq.~\ref{eq:imbalance}; $0$ uniform, $1$ "
-        r"maximally concentrated), $\eta$ normalized Shannon entropy, $R$ R\'enyi "
-        r"efficiency at $\alpha{=}2.5$. BPE is more uniform than Unigram-LM (UL) "
-        r"in every condition. The cross-arm gap $|\Delta D|$ is in "
-        r"Table~\ref{tab:results-seven}."
+        r"Held-out token-frequency metrics with 95\% bootstrap CIs "
+        r"(\S\ref{ssec:measurements}): imbalance $D$ (Eq.~\ref{eq:imbalance}; "
+        r"$0$ uniform, $1$ concentrated), normalized Shannon entropy $\eta$, "
+        r"R\'enyi efficiency $R$ ($\alpha{=}2.5$)."
     )
+    if has_real:
+        note += (
+            r" $|\Delta D|_{\mathrm{real}}$ normalizes by realized "
+            r"$|\mathcal{V}_a|$ (shift $\le 0.0010$ vs.\ "
+            r"Table~\ref{tab:results-seven})."
+        )
+    colspec = "l r l r r r r r r r" if has_real else "l r l r r r r r r"
     return _table_float(
         caption="Per-condition token-distribution intrinsics "
         "(imbalance, entropy, R\\'enyi efficiency).",
         label="tab:results-distribution",
-        colspec="l r l r r r r r r",
+        colspec=colspec,
         header=header,
         body=body,
         note=note,
-        fit_to_width=True,
+        font_size=r"\scriptsize",
+        tabcolsep="1.8pt",
     )
 
 
-def render_absorption(rows: Sequence[extract.AbsorptionRow]) -> str:
+def render_absorption(
+    rows: Sequence[extract.AbsorptionRow],
+    *,
+    atomic: dict[str, dict] | None = None,
+) -> str:
     """Render the per-condition whole-pretoken absorption table (Absorption)."""
     header = (
         r"& & & \multicolumn{2}{c}{abs} & \\"
@@ -619,23 +708,38 @@ def render_absorption(rows: Sequence[extract.AbsorptionRow]) -> str:
         r"Corpus & $V$ & Bnd & BPE & UL & $\Delta$abs"
     )
 
-    def _row(r: extract.AbsorptionRow, label: str) -> str:
+    def _row(r: extract.AbsorptionRow, corpus_cell: str, vocab_cell: str) -> str:
         ab = _mean_ci(r.bpe_absorbed, r.bpe_absorbed_ci, decimals=3)
         au = _mean_ci(r.unigram_absorbed, r.unigram_absorbed_ci, decimals=3)
         return (
-            f"{label} & {r.vocab_size} & {r.boundary.upper()} & "
+            f"{corpus_cell} & {vocab_cell} & {r.boundary.upper()} & "
             f"{ab} & {au} & {_sf(r.delta_absorbed)} \\\\"
         )
 
-    body = _corpus_blocked_body(rows, _row)
+    body = _corpus_vocab_multirow_body(rows, _row)
+    if atomic:
+        body.append(r"\midrule")
+        body.append(
+            _tinted_span(6, r"\emph{0-merge atomic baseline ($V{=}165$, single arm)}")
+        )
+        for corpus in ("pubchem", "zinc22", "coconut", "real_space"):
+            c = atomic.get(corpus)
+            if c is None:
+                continue
+            ab = c["absorption"]
+            a_str = _mean_ci(
+                ab["nmb_absorbed_fraction"],
+                tuple(ab["nmb_absorbed_ci"]),
+                decimals=3,
+            )
+            body.append(
+                _tinted_row([_corpus(corpus), "165", "---", a_str, "---", "---"])
+            )
     note = (
-        r"Per matched pair: the held-out fraction of "
-        r"pretokens emitted as a single token "
-        r"\citep{reddy2025diminishing-tokenization}, per arm with a 95\% "
-        r"molecule-resampled bootstrap CI, and the cross-arm gap "
-        r"$\Delta$abs (BPE $-$ UL). BPE absorbs almost every pretoken whole; "
-        r"Unigram-LM (UL) splits far more, the per-pretoken face of the fertility "
-        r"gap (\S\ref{ssec:r-mechanism})."
+        r"Held-out fraction of pretokens emitted as one token "
+        r"\citep{reddy2025diminishing-tokenization} with 95\% bootstrap CIs; "
+        r"$\Delta\text{abs} = \text{BPE} - \text{UL}$. Tinted block: 0-merge "
+        r"atomic baseline."
     )
     return _table_float(
         caption="Per-condition whole-pretoken absorption.",
@@ -664,30 +768,28 @@ def render_deadzone_nsweep(rows: Sequence[extract.DeadzoneNSweepRow]) -> str:
         rf"Corpus & $V$ & Bnd & {subheads}"
     )
 
-    def _row(r: extract.DeadzoneNSweepRow, label: str) -> str:
+    def _row(r: extract.DeadzoneNSweepRow, corpus_cell: str, vocab_cell: str) -> str:
         cells = " & ".join(
             f"{_f(r.bpe_c.get(n))} & {_f(r.unigram_c.get(n))}" for n in ns
         )
-        vcell = (
-            rf"{r.vocab_size}$^{{\dagger}}$" if r.any_arm_unsafe else str(r.vocab_size)
+        bnd_cell = (
+            rf"{r.boundary.upper()}$^{{\dagger}}$"
+            if r.any_arm_unsafe
+            else r.boundary.upper()
         )
-        coords = f"{label} & {vcell} & {r.boundary.upper()}"
+        coords = f"{corpus_cell} & {vocab_cell} & {bnd_cell}"
         return f"{coords} & {cells} \\\\"
 
-    body = _corpus_blocked_body(rows, _row)
+    body = _corpus_vocab_multirow_body(rows, _row)
     note = (
-        r"Following \citet{gowda2020optimal-vocab-nmt}, $c_n$ is the fraction of "
-        r"an arm's "
-        r"vocabulary firing at least $n$ times in the training corpus. The "
-        r"learnability bar $F_{p,n}$ is $c_n \ge p$, so reading each $c_n$ against "
-        r"$p \in \{0.90, 0.95, 0.99\}$ gives every $(p,n)$ bar outcome; $c_{100}$ at "
-        r"$p{=}0.95$ is the headline $F_{95\%,100}$ (Table~\ref{tab:results-delta-f}). "
-        r"$\dagger$ corpus too small to certify the "
-        r"tail at this $V$ (as in Table~\ref{tab:results-delta-f})."
+        r"Fraction $c_n$ of learned pieces firing $\ge n$ times in training "
+        r"\citep{gowda2020optimal-vocab-nmt}; $F_{p,n}$ tests $c_n \ge p$ "
+        r"($c_{100}$ at $p{=}0.95$ is headline $F_{95\%,100}$; "
+        r"$\Delta c_{100}$ in Table~\ref{tab:results-seven}). "
+        r"$\dagger$~at least one arm below $0.95$ at $c_{100}$ ($F_{95\%,100}$)."
     )
     return _table_float(
-        caption="Rare-token clearance $c_n$ across the firing-count sweep "
-        "($n \\in \\{50,100,200\\}$, $p{=}0.95$).",
+        caption="Per-condition rare-token clearance $c_n$.",
         label="tab:results-nsweep",
         colspec="l r l r r r r r r",
         header=header,
@@ -724,27 +826,22 @@ def render_realized_vocab(rows: Sequence[extract.JaccardRow]) -> str:
             return f"{r.unigram_n_multi / r.bpe_n_multi:.2f}"
         return "---"
 
-    def _row(r: extract.JaccardRow, label: str) -> str:
+    def _row(r: extract.JaccardRow, corpus_cell: str, vocab_cell: str) -> str:
         return (
-            f"{label} & {r.vocab_size} & {r.boundary.upper()} & "
+            f"{corpus_cell} & {vocab_cell} & {r.boundary.upper()} & "
             f"{_int(r.bpe_n_multi)} & {_int(r.unigram_n_multi)} & {_ratio(r)} \\\\"
         )
 
-    body = _corpus_blocked_body(rows, _row)
+    body = _corpus_vocab_multirow_body(rows, _row)
     note = (
-        r"Per arm, the sets the Jaccards "
-        r"compare, excluding the shared $165$-token base. BPE keeps the full "
-        r"atomic base and fills the rest with merges to target; Unigram-LM (UL) "
-        r"prunes to at or below target and may shed rarely-used base glyphs, "
-        r"reallocating to multi-glyph pieces, so on diverse corpora it packs "
-        r"comparably many (UL/BPE near $1$). On narrow "
-        r"alphabets at larger $V$ its pruning runs short of high-likelihood "
-        r"pieces and bottoms out well below target (UL/BPE $\ll 1$). The Jaccard "
-        r"is a set ratio robust to this gap; its effect on the overlap ceiling "
-        r"is discussed in \S\ref{ssec:r-jaccard}."
+        r"Learned multi-glyph pieces excluding the $165$-token base ($158$ "
+        r"glyphs $+$ $7$ specials). Unigram-LM adds exactly $V{-}159$ pieces; "
+        r"BPE adds $+1/+2/+3$ where aliphatic+aromatic merges (\texttt{Cn}, "
+        r"\texttt{Sc}, \texttt{Sn}) overwrite keys in the trainer's temporary "
+        r"stopping map with no chemical aliasing (\S\ref{ssec:training})."
     )
     return _table_float(
-        caption="Realized per-arm multi-glyph vocabulary per condition.",
+        caption="Realized multi-glyph counts.",
         label="tab:results-realized-vocab",
         colspec="l r l r r r",
         header=header,
@@ -815,16 +912,13 @@ def render_base_glyphs(
     lines = [
         r"\begin{table}[htbp]",
         r"  \centering",
-        rf"  \caption{{The complete Smirk base: the {total}-token OpenSMILES glyph "
-        rf"alphabet ({n_glyphs} chemistry-grammatical glyphs and {n_specials} "
-        r"special tokens), grouped by OpenSMILES role. Any OpenSMILES-conformant "
-        r"string decomposes into "
-        r"these glyphs with no \texttt{[UNK]}. Inside a bracket atom \texttt{+} and "
-        r"\texttt{-} also denote charge, and \texttt{-} doubles as the single "
-        r"bond.}",
+        r"  \begin{threeparttable}",
+        rf"  \caption{{Complete Smirk base: {total}-token OpenSMILES alphabet "
+        rf"({n_glyphs} glyphs, {n_specials} specials) by role.}}",
         r"  \label{tab:base-glyphs}",
-        r"  \small",
-        r"  \begin{tabular}{@{}p{0.27\linewidth} p{0.66\linewidth}@{}}",
+        r"  \footnotesize",
+        r"  \renewcommand{\arraystretch}{1.10}",
+        r"  \begin{tabular}{@{}p{0.27\linewidth} p{0.68\linewidth}@{}}",
         r"    \toprule",
         r"    Group & Glyphs \\",
         r"    \midrule",
@@ -837,6 +931,13 @@ def render_base_glyphs(
     lines += [
         r"    \bottomrule",
         r"  \end{tabular}",
+        r"  \begin{tablenotes}[flushleft]",
+        r"    \scriptsize\color{tblnote}\setlength{\itemsep}{1pt}",
+        r"    \item \emph{Notes.} Any OpenSMILES-conformant string decomposes "
+        r"with no \texttt{[UNK]}; inside brackets \texttt{+}/\texttt{-} mark "
+        r"charge, and \texttt{-} is also single bond.",
+        r"  \end{tablenotes}",
+        r"  \end{threeparttable}",
         r"\end{table}",
     ]
     return "\n".join(lines) + "\n"
@@ -872,27 +973,25 @@ def render_multiglyph_split(
 
     caption = (
         rf"Learned multi-glyph pieces for the {corpus_label} "
-        rf"$V{{=}}{vocab_size}$ matched pair, split three ways by cross-algorithm "
-        r"membership (shared by both arms, selected only by BPE, and selected "
-        r"only by Unigram-LM) under each boundary policy, with the per-policy "
-        r"overlap $J$ in the block header. Each piece is its concatenated glyph "
-        r"surface, ordered by glyph count then alphabetically; pieces also "
-        r"selected under the other boundary policy (\emph{boundary-robust}: "
-        r"selected under both) are \bndtok{grayed}, leaving the policy-specific "
-        r"pieces plain. Classes "
-        rf"larger than {_PIECE_EXCERPT_CAP} pieces are abridged to their first "
-        rf"{_PIECE_EXCERPT_HEAD} and last {_PIECE_EXCERPT_TAIL} (the "
-        r"parenthetical gives the full class size); complete lists are in the "
-        r"data deposit."
+        rf"$V{{=}}{vocab_size}$ matched pair, split three ways by "
+        r"cross-algorithm membership."
     )
-    # Grey marker for a piece selected under both boundary policies.
+    note = (
+        r"Concatenated glyph surfaces ordered by length then alphabetically; "
+        r"pieces selected under both policies are \bndtok{grayed}. Classes "
+        rf"$>{_PIECE_EXCERPT_CAP}$ pieces show the first {_PIECE_EXCERPT_HEAD} "
+        rf"and last {_PIECE_EXCERPT_TAIL} (parenthetical $=$ total; full lists "
+        r"in deposit)."
+    )
     lines = [
         r"\providecommand{\bndtok}[1]{\textcolor{black!50}{#1}}",
         r"\begin{table}[htbp]",
         r"  \centering",
+        r"  \begin{threeparttable}",
         rf"  \caption{{{caption}}}",
         r"  \label{tab:multiglyph-v256}",
         r"  \footnotesize",
+        r"  \renewcommand{\arraystretch}{1.08}",
         r"  \begin{tabular}{@{}l p{0.78\linewidth}@{}}",
         r"    \toprule",
         r"    Membership & Pieces \\",
@@ -911,6 +1010,11 @@ def render_multiglyph_split(
     lines += [
         r"    \bottomrule",
         r"  \end{tabular}",
+        r"  \begin{tablenotes}[flushleft]",
+        r"    \scriptsize\color{tblnote}\setlength{\itemsep}{1pt}",
+        rf"    \item \emph{{Notes.}} {note}",
+        r"  \end{tablenotes}",
+        r"  \end{threeparttable}",
         r"\end{table}",
     ]
     return "\n".join(lines) + "\n"
@@ -945,28 +1049,24 @@ def render_shared_core_growth(
 
     caption = (
         rf"Growth of the BPE\,$\cap$\,Unigram-LM shared core for the "
-        rf"{corpus_label} matched pair under each boundary policy, as the target "
-        r"vocabulary grows $V \in \{256, 512, 1024, 2048\}$. The core is "
-        r"strictly nested (no piece ever leaves), so each row lists only "
-        r"the pieces \emph{newly} shared at that $V$, and the cumulative core "
-        rf"at a given $V$ is that row plus all above it. {trend_summary} Pieces "
-        r"also in the other boundary's shared core (\emph{boundary-robust}: "
-        r"shared under both) are \bndtok{grayed}, leaving the boundary-specific "
-        r"shared pieces plain; "
-        r"pieces are ordered by glyph count then alphabetically. Layers larger "
-        rf"than {_PIECE_EXCERPT_CAP} pieces are abridged to their first "
-        rf"{_PIECE_EXCERPT_HEAD} and last {_PIECE_EXCERPT_TAIL} (the "
-        r"parenthetical gives the full layer size); complete lists are in the "
-        r"data deposit."
+        rf"{corpus_label} matched pair across $V \in \{{256, 512, 1024, 2048\}}$."
     )
-    # Grey marker for a piece shared under both boundary policies.
+    note = (
+        r"Core is strictly nested: each row lists pieces newly shared at that "
+        rf"$V$. {trend_summary} Cross-boundary shared pieces are "
+        r"\bndtok{grayed}; ordered by length then alphabetically; layers "
+        rf"$>{_PIECE_EXCERPT_CAP}$ show first {_PIECE_EXCERPT_HEAD} and last "
+        rf"{_PIECE_EXCERPT_TAIL} (full lists in deposit)."
+    )
     lines = [
         r"\providecommand{\bndtok}[1]{\textcolor{black!50}{#1}}",
         r"\begin{table}[htbp]",
         r"  \centering",
+        r"  \begin{threeparttable}",
         rf"  \caption{{{caption}}}",
         r"  \label{tab:shared-core-growth}",
         r"  \footnotesize",
+        r"  \renewcommand{\arraystretch}{1.08}",
         r"  \begin{tabular}{@{}l p{0.79\linewidth}@{}}",
         r"    \toprule",
         r"    Entered at & Newly shared pieces \\",
@@ -984,6 +1084,11 @@ def render_shared_core_growth(
     lines += [
         r"    \bottomrule",
         r"  \end{tabular}",
+        r"  \begin{tablenotes}[flushleft]",
+        r"    \scriptsize\color{tblnote}\setlength{\itemsep}{1pt}",
+        rf"    \item \emph{{Notes.}} {note}",
+        r"  \end{tablenotes}",
+        r"  \end{threeparttable}",
         r"\end{table}",
     ]
     return "\n".join(lines) + "\n"
@@ -1003,25 +1108,20 @@ def render_arm_exclusive(
     max_len_ul)`` (glyph-length means/maxes over the arm-exclusive multi-glyph
     pieces). Label is ``tab:arm-exclusive``.
     """
-    caption = (
-        rf"The arm-exclusive multi-glyph sets for the {corpus_label} matched pair "
-        r"across $V$: counts and glyph-length statistics of the pieces each arm "
-        r"selects but the other does not. The two arms select near-equal "
-        r"\emph{numbers} of exclusive pieces at every $V$, and these dwarf the "
-        r"shared core (Table~\ref{tab:shared-core-growth}), so the "
-        r"near-disjointness persists at every "
-        r"scale. The Unigram-LM (UL) exclusive pieces never exceed $16$ glyphs (its "
-        r"\texttt{max\_piece\_length}, Table~\ref{tab:hyperparams}), whereas "
-        r"BPE imposes no length cap, so its exclusive pieces run far longer "
-        r"(degenerate periodic chains such as a $96$-glyph \texttt{OCCOCC}$\dots$ "
-        r"at $V{=}2048$)."
+    caption = rf"Arm-exclusive multi-glyph sets on {corpus_label} across $V$."
+    note = (
+        r"Counts and glyph lengths of pieces unique to one arm. "
+        r"Unigram-LM (UL) caps at $16$ glyphs "
+        r"(Table~\ref{tab:hyperparams}); BPE is uncapped."
     )
     lines = [
         r"\begin{table}[htbp]",
         r"  \centering",
+        r"  \begin{threeparttable}",
         rf"  \caption{{{caption}}}",
         r"  \label{tab:arm-exclusive}",
-        r"  \small",
+        r"  \footnotesize",
+        r"  \renewcommand{\arraystretch}{1.08}",
         r"  \begin{tabular}{@{}r r r r r r r@{}}",
         r"    \toprule",
         r"    & \multicolumn{2}{c}{Exclusive pieces} "
@@ -1045,6 +1145,11 @@ def render_arm_exclusive(
     lines += [
         r"    \bottomrule",
         r"  \end{tabular}",
+        r"  \begin{tablenotes}[flushleft]",
+        r"    \scriptsize\color{tblnote}\setlength{\itemsep}{1pt}",
+        rf"    \item \emph{{Notes.}} {note}",
+        r"  \end{tablenotes}",
+        r"  \end{threeparttable}",
         r"\end{table}",
     ]
     return "\n".join(lines) + "\n"
@@ -1088,24 +1193,24 @@ def render_corpus_contrast(
     def _jj(x: float | None) -> str:
         return _NA if x is None else f"{x:.3f}"
 
-    caption = (
-        rf"The {corpus_label} matched pair across $V$: each arm's multi-glyph "
-        r"vocabulary size, the three-way cross-algorithm split "
-        r"(shared / BPE-only / Unigram-LM-only), and the overlap $J$, under both "
-        r"boundary policies (UL denotes Unigram-LM)."
+    caption = rf"Multi-glyph split and $J$, {corpus_label} across $V$."
+    note = (
+        r"Each arm's multi-glyph vocabulary size, the three-way split "
+        r"(shared / BPE-only / Unigram-LM-only), and overlap $J$ (UL $=$ Unigram-LM)."
     )
     if single_arm_note:
-        caption += (
+        note += (
             r" $\dagger$~single-arm: the Unigram-LM arm is embedding-tail-unsafe "
-            r"at this $V$ and was left untrained (\S\ref{sec:results}), so no "
-            r"cross-arm split exists."
+            r"at this $V$ and was left untrained (\S\ref{sec:results})."
         )
     lines = [
         r"\begin{table}[htbp]",
         r"  \centering",
+        r"  \begin{threeparttable}",
         rf"  \caption{{{caption}}}",
         rf"  \label{{{label}}}",
-        r"  \small",
+        r"  \footnotesize",
+        r"  \renewcommand{\arraystretch}{1.08}",
         r"  \begin{tabular}{@{}r r r r r r r@{}}",
         r"    \toprule",
         r"    & \multicolumn{2}{c}{Multi-glyph vocab.} "
@@ -1129,6 +1234,11 @@ def render_corpus_contrast(
     lines += [
         r"    \bottomrule",
         r"  \end{tabular}",
+        r"  \begin{tablenotes}[flushleft]",
+        r"    \scriptsize\color{tblnote}\setlength{\itemsep}{1pt}",
+        rf"    \item \emph{{Notes.}} {note}",
+        r"  \end{tablenotes}",
+        r"  \end{threeparttable}",
         r"\end{table}",
     ]
     return "\n".join(lines) + "\n"
@@ -1147,22 +1257,22 @@ def render_composition(
     integer percentages within that bucket. Label is ``tab:composition``.
     """
     caption = (
-        r"Substructure composition of the shared, BPE-only, and Unigram-LM-only "
-        rf"multi-glyph sets, by corpus (matched pairs at $V{{=}}{vocab_size}$, "
-        rf"{boundary_abbr}). Each piece is classed from its glyphs by priority "
-        r"aromatic atom $>$ aliphatic heteroatom $>$ unsaturated carbon $>$ "
-        r"saturated carbon, and each row gives the percentage of that set's "
-        r"pieces in each class. Aromatic-ring pieces are a BPE specialty the "
-        r"Unigram-LM arm "
-        r"almost never forms; bracket-internal pieces arise only under MB "
-        r"(\S\ref{app:multiglyph}) and do not occur here."
+        rf"Cross-arm substructure composition "
+        rf"($V{{=}}{vocab_size}$, {boundary_abbr})."
+    )
+    note = (
+        r"Priority partition: aromatic $>$ aliphatic heteroatom $>$ "
+        r"unsaturated C $>$ saturated C (row percentages; bracket-delimited "
+        r"pieces containing \texttt{[} or \texttt{]} occur only under MB)."
     )
     lines = [
         r"\begin{table}[htbp]",
         r"  \centering",
+        r"  \begin{threeparttable}",
         rf"  \caption{{{caption}}}",
         r"  \label{tab:composition}",
-        r"  \small",
+        r"  \footnotesize",
+        r"  \renewcommand{\arraystretch}{1.08}",
         r"  \begin{tabular}{@{}l r r r r r@{}}",
         r"    \toprule",
         r"    Set & $n$ & Sat.\,C & Unsat.\,C & Aromatic & Heteroatom \\",
@@ -1180,6 +1290,11 @@ def render_composition(
     lines += [
         r"    \bottomrule",
         r"  \end{tabular}",
+        r"  \begin{tablenotes}[flushleft]",
+        r"    \scriptsize\color{tblnote}\setlength{\itemsep}{1pt}",
+        rf"    \item \emph{{Notes.}} {note}",
+        r"  \end{tablenotes}",
+        r"  \end{threeparttable}",
         r"\end{table}",
     ]
     return "\n".join(lines) + "\n"
@@ -1198,14 +1313,12 @@ def _redraw_rows(redraws: Sequence[extract.RedrawSpread]) -> list[str]:
         # redraw rows read as one probe, matching the per-condition tables.
         label = "Subsample redraw" if i == 0 else ""
         rows.append(
-            rf"{label} & {_corpus(r.corpus)} $V$=512 NMB "
-            rf"($\times${len(r.clearances)}) & Unigram $c_{{100}}$ & {value} & "
+            rf"{label} & {_corpus(r.corpus)} $V{{=}}512$ NMB "
+            rf"($\times${len(r.clearances)}) & UL $c_{{100}}$ & {value} & "
             rf"spread {r.spread:.3f} \\"
         )
     if not rows:
-        rows.append(
-            rf"Subsample redraw & {_NA} & Unigram $c_{{100}}$ & {_NA} & {_NA} \\"
-        )
+        rows.append(rf"Subsample redraw & {_NA} & UL $c_{{100}}$ & {_NA} & {_NA} \\")
     return rows
 
 
@@ -1218,7 +1331,13 @@ def render_robustness_extras(extras: extract.RobustnessExtras) -> str:
     monotone = len(sweep_clearances) >= 2 and all(
         a < b for a, b in pairwise(sweep_clearances)
     )
-    sweep_reading = r"$\uparrow$ with size" if monotone else _NA
+    all_safe = bool(sweep_clearances) and all(c == 1.0 for c in sweep_clearances)
+    if all_safe:
+        sweep_reading = "all safe (1.000)"
+    elif monotone:
+        sweep_reading = r"$\uparrow$ with size"
+    else:
+        sweep_reading = _NA
 
     seed_inert = (
         extras.seed_cap_jaccard == 1.0 and extras.seed_cap_symmetric_difference == 0
@@ -1228,10 +1347,19 @@ def render_robustness_extras(extras: extract.RobustnessExtras) -> str:
     else:
         seed_reading = _NA if extras.seed_cap_jaccard is None else "shift"
 
-    prune_value = _joined([p.jaccard for p in extras.prune])
+    prune_jaccards = [p.jaccard for p in extras.prune]
+    prune_value = _joined(prune_jaccards)
     prune_setting = (
-        "/".join(f"$V$={p.vocab_size}" for p in extras.prune) if extras.prune else _NA
+        "/".join(f"$V{{=}}{p.vocab_size}$" for p in extras.prune)
+        if extras.prune
+        else _NA
     )
+    if prune_jaccards and all(j >= 0.90 for j in prune_jaccards):
+        prune_reading = "tight"
+    elif prune_jaccards:
+        prune_reading = "schedule-sensitive"
+    else:
+        prune_reading = _NA
 
     merge_value = _count(extras.merge_exhaustion_realised_v)
     merge_reading = (
@@ -1245,25 +1373,25 @@ def render_robustness_extras(extras: extract.RobustnessExtras) -> str:
 
     body = _redraw_rows(extras.redraws)
     body += [
-        rf"Size sweep & PubChem 5/15/50M & Unigram $c_{{100}}$ & "
+        rf"Size sweep & PubChem $V{{=}}512$ NMB (5/15/50M) & UL $c_{{100}}$ & "
         rf"{sweep_value} & {sweep_reading} \\",
-        rf"Seed cap & PubChem U $V$=1024 MB & multi-glyph $J$ (1e6/8e6) & "
+        rf"Seed cap & PubChem UL $V{{=}}1024$ MB & "
+        rf"multi-glyph $J$ ($10^6/8{{\times}}10^6$) & "
         rf"{_f(extras.seed_cap_jaccard)} & {seed_reading} \\",
-        rf"Prune schedule & PubChem U {prune_setting} MB & "
-        rf"multi-glyph $J$ (0.75/0.9) & {prune_value} & schedule-sensitive \\",
+        rf"Prune schedule & PubChem UL {prune_setting} MB & "
+        rf"multi-glyph $J$ (0.75/0.90) & {prune_value} & {prune_reading} \\",
         rf"Merge exhaustion & REAL-Space GPE, cap "
         rf"{_count(extras.merge_exhaustion_cap)} & realized $|\mathcal{{V}}|$ & "
         rf"{merge_value} & {merge_reading} \\",
     ]
 
     note = (
-        r"Outside the headline grid. "
-        r"Subsample redraw: Unigram $c_{100}$ across three independent draws "
-        r"of the same corpus. Size sweep: the same cell trained at 5M / 15M / 50M "
-        r"molecules. Seed cap and prune schedule: multi-glyph vocabulary Jaccard of "
-        r"a one-armed hyperparameter probe against its baseline (1 = identical piece "
-        r"set). Merge exhaustion: the realized vocabulary where \texttt{GpeTrainer} "
-        r"terminated naturally below a $50{,}000$ cap."
+        r"Off-grid probes: redraws across $3$ subsamples ($5$M each); "
+        r"PubChem size sweep "
+        r"($V{=}512$ NMB, $5/15/50$M); one-arm seed-cap and prune-schedule "
+        r"Jaccards vs.\ "
+        r"baseline ($1 =$ identical); REAL-Space \texttt{GpeTrainer} natural "
+        r"termination below a $50{,}000$ cap."
     )
     return _table_float(
         caption="Robustness extras: subsample, size sweep, seed-cap, "
@@ -1277,15 +1405,20 @@ def render_robustness_extras(extras: extract.RobustnessExtras) -> str:
 
 
 def _mean_ci(
-    mean: float | None, ci: tuple[float, float] | None, *, decimals: int
+    mean: float | None,
+    ci: tuple[float, float] | None,
+    *,
+    decimals: int,
+    compact: bool = False,
 ) -> str:
-    """Format a mean with its bracketed CI in one cell: ``45.5 [45.1, 45.8]``."""
+    """Format a mean with its bracketed CI in one cell."""
     if mean is None:
         return _NA
     m = f"{mean:.{decimals}f}"
     if ci is None:
         return m
-    return f"{m} [{ci[0]:.{decimals}f}, {ci[1]:.{decimals}f}]"
+    sep = "," if compact else ", "
+    return f"{m} [{ci[0]:.{decimals}f}{sep}{ci[1]:.{decimals}f}]"
 
 
 # --------------------------------------------------------------------------- #
@@ -1324,11 +1457,12 @@ def write_tables(*, include_extras: bool = False) -> list[Path]:
     ``robustness_extras`` table is its own deposit summarising the extras probes,
     so the headline tables stay clean regardless of the flag.
     """
+    atomic = _load_atomic_baseline()
+    realized_map = _load_realized_dist_map()
     rendered = {
         "seven_measurements": render_seven_measurements(
             extract.measurement_rows(include_extras=include_extras)
         ),
-        "delta_f": render_delta_f(extract.delta_f_rows(include_extras=include_extras)),
         "three_jaccards": render_three_jaccards(
             extract.jaccard_rows(include_extras=include_extras)
         ),
@@ -1336,23 +1470,24 @@ def write_tables(*, include_extras: bool = False) -> list[Path]:
             extract.jaccard_rows(include_extras=include_extras)
         ),
         "fertility": render_fertility(
-            extract.fertility_rows(include_extras=include_extras)
+            extract.fertility_rows(include_extras=include_extras), atomic=atomic
         ),
         "nestedness": render_nestedness(
-            extract.nestedness_rows(include_extras=include_extras)
+            extract.nestedness_rows(include_extras=include_extras), atomic=atomic
         ),
         "closure": render_closure(extract.closure_rows(include_extras=include_extras)),
         "fg_alignment": render_fg_alignment(
             extract.fg_alignment_rows(include_extras=include_extras)
         ),
         "noncanon": render_noncanon(
-            extract.noncanon_rows(include_extras=include_extras)
+            extract.noncanon_rows(include_extras=include_extras), atomic=atomic
         ),
         "distribution": render_distribution(
-            extract.distribution_rows(include_extras=include_extras)
+            extract.distribution_rows(include_extras=include_extras),
+            realized_map=realized_map,
         ),
         "absorption": render_absorption(
-            extract.absorption_rows(include_extras=include_extras)
+            extract.absorption_rows(include_extras=include_extras), atomic=atomic
         ),
         "deadzone_nsweep": render_deadzone_nsweep(
             extract.deadzone_nsweep_rows(include_extras=include_extras)
@@ -1388,7 +1523,6 @@ __all__ = [
     "render_composition",
     "render_corpus_contrast",
     "render_deadzone_nsweep",
-    "render_delta_f",
     "render_distribution",
     "render_fertility",
     "render_fg_alignment",

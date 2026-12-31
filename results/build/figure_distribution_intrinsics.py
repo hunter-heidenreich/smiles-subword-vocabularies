@@ -75,21 +75,21 @@ def main() -> int:
     style.apply_base_style()
     ys = dumbbell_ys(rows)
 
-    fig, axes = plt.subplots(1, 3, figsize=(6.5, 3.6), sharey=True)
-    for ax, (stem, title) in zip(axes, METRICS, strict=True):
+    fig, axes = plt.subplots(1, 3, figsize=(style.PAGE_WIDTH, 2.75), sharey=True)
+    letters = "abc"
+    for idx, (ax, (stem, title)) in enumerate(zip(axes, METRICS, strict=True)):
         style.despine(ax, left=True)
         ax.set_axisbelow(True)
-        ax.grid(axis="x", color=style.GRID_GRAY, lw=0.6, zorder=0)
+        ax.grid(axis="x", color=style.GRID_GRAY, lw=0.55, zorder=0)
         ax.tick_params(axis="y", length=0)
         for row, yv in zip(rows, ys, strict=True):
             rec = row["record"]
             bpe, ul = rec[f"bpe_{stem}"], rec[f"unigram_{stem}"]
-            ax.plot([bpe, ul], [yv, yv], color="0.65", lw=1.5, zorder=2)
-            ax.scatter([bpe], [yv], color=ARM_COLOR["bpe"], s=34, zorder=3)
-            ax.scatter([ul], [yv], color=ARM_COLOR["unigram"], s=34, zorder=3)
-        # Prune first/last ticks so adjacent panels' edge labels don't collide.
+            ax.plot([bpe, ul], [yv, yv], color=style.CONNECTOR_GRAY, lw=1.4, zorder=2)
+            ax.scatter([bpe], [yv], color=ARM_COLOR["bpe"], s=32, zorder=3)
+            ax.scatter([ul], [yv], color=ARM_COLOR["unigram"], s=32, zorder=3)
         ax.xaxis.set_major_locator(MaxNLocator(nbins=4, prune="both"))
-        ax.set_title(title, fontsize=9)
+        ax.set_title(f"({letters[idx]}) {title}", loc="left", fontsize=8.6)
 
     axes[0].set_yticks(ys)
     axes[0].set_yticklabels([row["label"] for row in rows])

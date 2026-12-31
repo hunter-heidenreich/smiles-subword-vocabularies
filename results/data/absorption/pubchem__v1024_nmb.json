@@ -21,7 +21,7 @@
     "training_corpus_sha": "d471aba7d34c2d2875e958d3df2abfcc"
   },
   "corpus": "pubchem",
-  "delta_absorbed": 0.2458014318437718,
+  "delta_absorbed": 0.07681704406249112,
   "delta_cross_chunk": null,
   "extras_kind": null,
   "extras_label": null,
@@ -32,10 +32,10 @@
   "tier": "headline",
   "unigram": {
     "absorbed_ci": [
-      0.7236923550650668,
-      0.7240643370414217
+      0.892678556299792,
+      0.8930260074158195
     ],
-    "absorbed_fraction": 0.7238743436326469,
+    "absorbed_fraction": 0.8928587314139276,
     "arm": "unigram",
     "bootstrap_seed": 3997275983,
     "boundary": "nmb",
@@ -43,7 +43,7 @@
     "cross_chunk_ci": null,
     "cross_chunk_fraction": null,
     "eval_split_sha": "7c52af1451b2e5c900acfc6d6f012489",
-    "n_absorbed": 24671844,
+    "n_absorbed": 30431347,
     "n_chunks": 34083048,
     "n_cross_chunk_total": null,
     "n_molecules": 999289,

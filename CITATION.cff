@@ -6,8 +6,10 @@ authors:
     given-names: Hunter
     orcid: "https://orcid.org/0009-0001-0335-4803"
 type: software
+version: "2.0.0"
+date-released: "2026-12-31"
 repository-code: "https://github.com/hunter-heidenreich/smiles-subword-vocabularies"
-doi: "10.5281/zenodo.21228245"
+doi: "10.5281/zenodo.21228244"
 license: MIT
 keywords:
   - subword tokenization
@@ -31,6 +33,6 @@ preferred-citation:
       value: "arXiv:2607.05691"
       description: "arXiv preprint"
     - type: doi
-      value: "10.26434/chemrxiv.15005925/v1"
+      value: "10.26434/chemrxiv.15005925"
       description: "ChemRxiv preprint"
   notes: "Preprint on arXiv:2607.05691 (cs.CL) and ChemRxiv (10.26434/chemrxiv.15005925)."

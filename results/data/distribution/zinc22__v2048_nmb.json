@@ -38,7 +38,6 @@
   "extras_kind": null,
   "extras_label": null,
   "missing_arm": "unigram",
-  "near_reference_threshold": null,
   "pair_key": "zinc22__v2048_nmb",
   "pair_status": "single_arm",
   "schema_version": 1,

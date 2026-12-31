@@ -1,9 +1,11 @@
-"""Smirk Unigram-LM adapter — wraps ``smirk.train_unigram`` for the protocol.
+"""Smirk Unigram-LM adapter — wraps SentencePiece (default) or ``smirk.train_unigram``.
 
 The Unigram-LM sibling of
 :class:`~smiles_subword.tokenize.adapters.smirk.SmirkAdapter`: same
-``smirk.SmirkTokenizerFast`` runtime and shared inference surface, but a
-Unigram-LM model fitted by ``smirk.train_unigram`` rather than BPE ``train_gpe``.
+``smirk.SmirkTokenizerFast`` runtime and shared inference surface, with a
+Unigram-LM vocabulary fitted by C++ SentencePiece (default) or the fork's
+``smirk.train_unigram`` backend (``backend="hf_fork"``) rather than BPE
+``train_gpe``.
 
 The on-disk artifact contract:
 
@@ -26,9 +28,11 @@ from smirk import SmirkTokenizerFast, train_unigram
 
 from smiles_subword.tokenize._corpus import write_meta_yaml
 from smiles_subword.tokenize.adapters._smirk_runtime import SmirkBackedTokenizer
+from smiles_subword.tokenize.adapters._sp_unigram import train_sentencepiece_unigram
 from smiles_subword.tokenize.base import TokenizerMeta
 
 UNIGRAM_BASE_KIND: Final[Literal["smirk_unigram"]] = "smirk_unigram"
+UnigramBackend = Literal["sentencepiece", "hf_fork"]
 
 DEFAULT_SEED_SIZE: Final[int] = 1_000_000
 """Unigram seed-pool cap; the smirk-fork default used in the study."""
@@ -89,27 +93,46 @@ class UnigramSmirkAdapter(SmirkBackedTokenizer):
         n_sub_iterations: int = DEFAULT_N_SUB_ITERATIONS,
         shrinking_factor: float = DEFAULT_SHRINKING_FACTOR,
         training_corpus_sha: str | None = None,
+        backend: UnigramBackend = "sentencepiece",
     ) -> UnigramSmirkAdapter:
         """Train a Unigram-LM tokenizer at one vocab-size target.
 
-        ``seed_size`` / ``max_piece_length`` / ``n_sub_iterations`` /
-        ``shrinking_factor`` are the Unigram-LM knobs the smirk fork exposes;
-        their defaults are the values used in the study. ``min_frequency`` is
-        accepted for parity with ``smirk_gpe`` and forwarded to the Rust trainer,
-        but has no effect on the Unigram-LM algorithm.
+        Uses C++ SentencePiece by default (``backend="sentencepiece"``) with
+        exact count-weighted multi-glyph seeding (``seed_sentencepieces_file``)
+        over Smirk's Layer A/B/C chunks;
+        ``backend="hf_fork"`` delegates to ``smirk.train_unigram``.
+        ``min_frequency`` is accepted for parity with ``smirk_gpe`` and has no
+        effect on the Unigram-LM algorithm.
         """
         files = [str(p) for p in corpus_files]
-        tok = train_unigram(
-            files,
-            min_frequency=min_frequency,
-            vocab_size=vocab_size,
-            merge_brackets=merge_brackets,
-            split_structure=split_structure,
-            seed_size=seed_size,
-            max_piece_length=max_piece_length,
-            n_sub_iterations=n_sub_iterations,
-            shrinking_factor=shrinking_factor,
-        )
+        if backend == "sentencepiece":
+            tok = train_sentencepiece_unigram(
+                files,
+                vocab_size=vocab_size,
+                merge_brackets=merge_brackets,
+                split_structure=split_structure,
+                seed_size=seed_size,
+                max_piece_length=max_piece_length,
+                n_sub_iterations=n_sub_iterations,
+                shrinking_factor=shrinking_factor,
+            )
+        elif backend == "hf_fork":
+            tok = train_unigram(
+                files,
+                min_frequency=min_frequency,
+                vocab_size=vocab_size,
+                merge_brackets=merge_brackets,
+                split_structure=split_structure,
+                seed_size=seed_size,
+                max_piece_length=max_piece_length,
+                n_sub_iterations=n_sub_iterations,
+                shrinking_factor=shrinking_factor,
+            )
+        else:
+            raise ValueError(
+                f"unknown Unigram backend {backend!r}; "
+                "expected 'sentencepiece' or 'hf_fork'"
+            )
         return cls(
             name=name,
             tokenizer=tok,
@@ -166,5 +189,6 @@ __all__ = [
     "DEFAULT_SEED_SIZE",
     "DEFAULT_SHRINKING_FACTOR",
     "UNIGRAM_BASE_KIND",
+    "UnigramBackend",
     "UnigramSmirkAdapter",
 ]

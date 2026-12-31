@@ -61,9 +61,12 @@ def _fractions(lengths: list[int], xs: range) -> list[float]:
 
 def make_exclusive_figure() -> None:
     """Per-corpus BPE-only vs Unigram-LM-only glyph-length distributions."""
-    fig, axes = plt.subplots(1, 3, figsize=(7.0, 2.6), sharey=True)
-    for ax, (corpus, label) in zip(axes, CORPORA, strict=True):
+    fig, axes = plt.subplots(1, 3, figsize=(style.PAGE_WIDTH, 2.38), sharey=True)
+    letters = "abc"
+    for idx, (ax, (corpus, label)) in enumerate(zip(axes, CORPORA, strict=True)):
         style.despine(ax)
+        ax.set_axisbelow(True)
+        ax.grid(axis="y", color=style.GRID_GRAY, lw=0.55, zorder=0)
         bpe = multi_glyph_set(corpus, VOCAB_SIZE, BOUNDARY, "bpe")
         ul = multi_glyph_set(corpus, VOCAB_SIZE, BOUNDARY, "unigram")
         bpe_only = [len(t) for t in bpe - ul]
@@ -85,27 +88,31 @@ def make_exclusive_figure() -> None:
             lw=1.3,
             label="Unigram-LM-only",
         )
-        ax.axvline(UL_CAP, color="0.5", ls=":", lw=0.9)
+        ax.axvline(UL_CAP, color=style.REF_GRAY, ls=":", lw=0.85)
         ax.text(
-            UL_CAP + 0.8,
-            ax.get_ylim()[1] * 0.95,
+            UL_CAP + 0.8 if corpus != "zinc22" else UL_CAP - 0.5,
+            0.30 * (0.64 if corpus == "pubchem" else 0.94),
             "UL cap (16)",
-            fontsize=6.5,
-            color="0.4",
+            fontsize=6.4,
+            color=style.REF_GRAY,
             va="top",
+            ha="left" if corpus != "zinc22" else "right",
         )
         ax.annotate(
             f"BPE max {max(bpe_only)}",
-            xy=(0.97, 0.60),
+            xy=(0.04, 0.96) if corpus == "zinc22" else (0.97, 0.58),
             xycoords="axes fraction",
-            ha="right",
-            fontsize=6.5,
+            ha="left" if corpus == "zinc22" else "right",
+            va="top" if corpus == "zinc22" else "baseline",
+            fontsize=6.4,
             color=BPE_COLOR,
         )
-        ax.set_title(label, fontsize=9.5)
-        ax.set_xlabel("piece length (glyphs)")
-    axes[0].set_ylabel("fraction of arm-exclusive pieces")
-    axes[0].legend(frameon=False, fontsize=7, handletextpad=0.4, loc="upper right")
+        ax.set_title(f"({letters[idx]}) {label}", loc="left", fontsize=8.6)
+        ax.set_xlabel("piece length (glyphs)", fontsize=8.0)
+        ax.tick_params(axis="both", labelsize=7.2)
+    axes[0].set_ylim(0.0, 0.30)
+    axes[0].set_ylabel("fraction of arm-exclusive pieces", fontsize=8.0)
+    axes[0].legend(frameon=False, fontsize=6.6, handletextpad=0.35, loc="upper right")
     fig.tight_layout()
     fig.savefig(
         RESULTS_FIGURES_DIR / "piece_length_dist.pdf",
@@ -117,8 +124,10 @@ def make_exclusive_figure() -> None:
 
 def make_cap_figure() -> None:
     """Unigram-LM length distribution as max_piece_length sweeps the ladder."""
-    fig, ax = plt.subplots(figsize=(4.6, 3.0))
+    fig, ax = plt.subplots(figsize=(3.90, 2.45))
     style.despine(ax)
+    ax.set_axisbelow(True)
+    ax.grid(axis="y", color=style.GRID_GRAY, lw=0.55, zorder=0)
     # Every curve here is Unigram-LM; shade by cap with a single-hue
     # Unigram-vermillion ramp (light = small cap, dark = large) rather than a
     # blue-yellow map, whose blue end would read as BPE against the arm palette

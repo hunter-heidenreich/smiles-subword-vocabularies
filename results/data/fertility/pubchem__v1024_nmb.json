@@ -24,9 +24,9 @@
     "training_corpus_sha": "d471aba7d34c2d2875e958d3df2abfcc"
   },
   "corpus": "pubchem",
-  "delta_fertility": -14.822111521291639,
-  "delta_fertility_relative": 0.34046743743204666,
-  "delta_glyphs_per_token": 0.43034192386383907,
+  "delta_fertility": -2.8788088330803205,
+  "delta_fertility_relative": 0.076639599043431,
+  "delta_glyphs_per_token": 0.10917740589501235,
   "extras_kind": null,
   "extras_label": null,
   "missing_arm": null,
@@ -43,20 +43,20 @@
     "cell_id": "pubchem__smirk_unigram_v1024_nmb",
     "eval_split_sha": "7c52af1451b2e5c900acfc6d6f012489",
     "fertility_ci": [
-      50.849636091260884,
-      51.04092809987901
+      38.92609745529071,
+      39.07511940990044
     ],
-    "fertility_mean": 50.945649356692606,
+    "fertility_mean": 39.00234666848129,
     "glyphs_per_token_ci": [
-      1.048558400964496,
-      1.0490308780467206
+      1.369547566195838,
+      1.3703907881248083
     ],
-    "glyphs_per_token_mean": 1.048802847456916,
+    "glyphs_per_token_mean": 1.3699673654257427,
     "n_molecules": 999289,
     "n_resamples": 1000,
-    "tokens_per_molecule_variance": 2338.259568661179,
+    "tokens_per_molecule_variance": 1360.062688068279,
     "total_glyphs": 53393952,
-    "total_tokens": 50909427,
+    "total_tokens": 38974616,
     "training_corpus_sha": "d471aba7d34c2d2875e958d3df2abfcc"
   },
   "unpaired_reason": null,

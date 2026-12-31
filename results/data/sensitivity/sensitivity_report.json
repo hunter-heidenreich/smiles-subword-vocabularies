@@ -2,8 +2,8 @@
   "anchor": {
     "boundary": "nmb",
     "corpus": "pubchem",
-    "delta_fertility_relative": 0.25096596621036626,
-    "jaccard": 0.09937888198757763,
+    "delta_fertility_relative": 0.07565657079676723,
+    "jaccard": 0.3208955223880597,
     "subsample": "size_700k",
     "vocab_size": 512
   },
@@ -13,270 +13,270 @@
       "points": [
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.25096596621036626,
+          "delta_fertility_relative": 0.07565657079676723,
           "is_default": true,
-          "jaccard": 0.09937888198757763,
+          "jaccard": 0.3208955223880597,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_sens_anchor",
           "x": 2.0,
           "y": 16.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.31332788433472697,
+          "delta_fertility_relative": 0.08887042371663223,
           "is_default": false,
-          "jaccard": 0.08333333333333333,
+          "jaccard": 0.24210526315789474,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_4",
           "x": 2.0,
           "y": 4.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.2665429872421985,
+          "delta_fertility_relative": 0.07521389442873032,
           "is_default": false,
-          "jaccard": 0.08588957055214724,
+          "jaccard": 0.313543599257885,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_8",
           "x": 2.0,
           "y": 8.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.2503814757840413,
+          "delta_fertility_relative": 0.07551412246408659,
           "is_default": false,
-          "jaccard": 0.10452418096723869,
+          "jaccard": 0.32833020637898686,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_32",
           "x": 2.0,
           "y": 32.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.24684792544023376,
+          "delta_fertility_relative": 0.07551030659373492,
           "is_default": false,
-          "jaccard": 0.11496062992125984,
+          "jaccard": 0.32833020637898686,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_64",
           "x": 2.0,
           "y": 64.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.2443408707992474,
+          "delta_fertility_relative": 0.07554464888215051,
           "is_default": false,
-          "jaccard": 0.12202852614896989,
+          "jaccard": 0.3258426966292135,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_128",
           "x": 2.0,
           "y": 128.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_minfreq_0",
-          "delta_fertility_relative": 0.25096596621036626,
+          "delta_fertility_relative": 0.07565657079676723,
           "is_default": false,
-          "jaccard": 0.09937888198757763,
+          "jaccard": 0.3208955223880597,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_sens_anchor",
           "x": 0.0,
           "y": 16.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_minfreq_0",
-          "delta_fertility_relative": 0.31332788433472697,
+          "delta_fertility_relative": 0.08887042371663223,
           "is_default": false,
-          "jaccard": 0.08333333333333333,
+          "jaccard": 0.24210526315789474,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_4",
           "x": 0.0,
           "y": 4.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_minfreq_0",
-          "delta_fertility_relative": 0.2665429872421985,
+          "delta_fertility_relative": 0.07521389442873032,
           "is_default": false,
-          "jaccard": 0.08588957055214724,
+          "jaccard": 0.313543599257885,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_8",
           "x": 0.0,
           "y": 8.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_minfreq_0",
-          "delta_fertility_relative": 0.2503814757840413,
+          "delta_fertility_relative": 0.07551412246408659,
           "is_default": false,
-          "jaccard": 0.10452418096723869,
+          "jaccard": 0.32833020637898686,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_32",
           "x": 0.0,
           "y": 32.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_minfreq_0",
-          "delta_fertility_relative": 0.24684792544023376,
+          "delta_fertility_relative": 0.07551030659373492,
           "is_default": false,
-          "jaccard": 0.11496062992125984,
+          "jaccard": 0.32833020637898686,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_64",
           "x": 0.0,
           "y": 64.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_minfreq_0",
-          "delta_fertility_relative": 0.2443408707992474,
+          "delta_fertility_relative": 0.07554464888215051,
           "is_default": false,
-          "jaccard": 0.12202852614896989,
+          "jaccard": 0.3258426966292135,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_128",
           "x": 0.0,
           "y": 128.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_minfreq_1",
-          "delta_fertility_relative": 0.25096596621036626,
+          "delta_fertility_relative": 0.07565657079676723,
           "is_default": false,
-          "jaccard": 0.09937888198757763,
+          "jaccard": 0.3208955223880597,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_sens_anchor",
           "x": 1.0,
           "y": 16.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_minfreq_1",
-          "delta_fertility_relative": 0.31332788433472697,
+          "delta_fertility_relative": 0.08887042371663223,
           "is_default": false,
-          "jaccard": 0.08333333333333333,
+          "jaccard": 0.24210526315789474,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_4",
           "x": 1.0,
           "y": 4.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_minfreq_1",
-          "delta_fertility_relative": 0.2665429872421985,
+          "delta_fertility_relative": 0.07521389442873032,
           "is_default": false,
-          "jaccard": 0.08588957055214724,
+          "jaccard": 0.313543599257885,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_8",
           "x": 1.0,
           "y": 8.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_minfreq_1",
-          "delta_fertility_relative": 0.2503814757840413,
+          "delta_fertility_relative": 0.07551412246408659,
           "is_default": false,
-          "jaccard": 0.10452418096723869,
+          "jaccard": 0.32833020637898686,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_32",
           "x": 1.0,
           "y": 32.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_minfreq_1",
-          "delta_fertility_relative": 0.24684792544023376,
+          "delta_fertility_relative": 0.07551030659373492,
           "is_default": false,
-          "jaccard": 0.11496062992125984,
+          "jaccard": 0.32833020637898686,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_64",
           "x": 1.0,
           "y": 64.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_minfreq_1",
-          "delta_fertility_relative": 0.2443408707992474,
+          "delta_fertility_relative": 0.07554464888215051,
           "is_default": false,
-          "jaccard": 0.12202852614896989,
+          "jaccard": 0.3258426966292135,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_128",
           "x": 1.0,
           "y": 128.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_minfreq_4",
-          "delta_fertility_relative": 0.25096596621036626,
+          "delta_fertility_relative": 0.07565657079676723,
           "is_default": false,
-          "jaccard": 0.09937888198757763,
+          "jaccard": 0.3208955223880597,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_sens_anchor",
           "x": 4.0,
           "y": 16.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_minfreq_4",
-          "delta_fertility_relative": 0.31332788433472697,
+          "delta_fertility_relative": 0.08887042371663223,
           "is_default": false,
-          "jaccard": 0.08333333333333333,
+          "jaccard": 0.24210526315789474,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_4",
           "x": 4.0,
           "y": 4.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_minfreq_4",
-          "delta_fertility_relative": 0.2665429872421985,
+          "delta_fertility_relative": 0.07521389442873032,
           "is_default": false,
-          "jaccard": 0.08588957055214724,
+          "jaccard": 0.313543599257885,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_8",
           "x": 4.0,
           "y": 8.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_minfreq_4",
-          "delta_fertility_relative": 0.2503814757840413,
+          "delta_fertility_relative": 0.07551412246408659,
           "is_default": false,
-          "jaccard": 0.10452418096723869,
+          "jaccard": 0.32833020637898686,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_32",
           "x": 4.0,
           "y": 32.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_minfreq_4",
-          "delta_fertility_relative": 0.24684792544023376,
+          "delta_fertility_relative": 0.07551030659373492,
           "is_default": false,
-          "jaccard": 0.11496062992125984,
+          "jaccard": 0.32833020637898686,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_64",
           "x": 4.0,
           "y": 64.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_minfreq_4",
-          "delta_fertility_relative": 0.2443408707992474,
+          "delta_fertility_relative": 0.07554464888215051,
           "is_default": false,
-          "jaccard": 0.12202852614896989,
+          "jaccard": 0.3258426966292135,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_128",
           "x": 4.0,
           "y": 128.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_minfreq_8",
-          "delta_fertility_relative": 0.25096596621036626,
+          "delta_fertility_relative": 0.07565657079676723,
           "is_default": false,
-          "jaccard": 0.09937888198757763,
+          "jaccard": 0.3208955223880597,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_sens_anchor",
           "x": 8.0,
           "y": 16.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_minfreq_8",
-          "delta_fertility_relative": 0.31332788433472697,
+          "delta_fertility_relative": 0.08887042371663223,
           "is_default": false,
-          "jaccard": 0.08333333333333333,
+          "jaccard": 0.24210526315789474,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_4",
           "x": 8.0,
           "y": 4.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_minfreq_8",
-          "delta_fertility_relative": 0.2665429872421985,
+          "delta_fertility_relative": 0.07521389442873032,
           "is_default": false,
-          "jaccard": 0.08588957055214724,
+          "jaccard": 0.313543599257885,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_8",
           "x": 8.0,
           "y": 8.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_minfreq_8",
-          "delta_fertility_relative": 0.2503814757840413,
+          "delta_fertility_relative": 0.07551412246408659,
           "is_default": false,
-          "jaccard": 0.10452418096723869,
+          "jaccard": 0.32833020637898686,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_32",
           "x": 8.0,
           "y": 32.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_minfreq_8",
-          "delta_fertility_relative": 0.24684792544023376,
+          "delta_fertility_relative": 0.07551030659373492,
           "is_default": false,
-          "jaccard": 0.11496062992125984,
+          "jaccard": 0.32833020637898686,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_64",
           "x": 8.0,
           "y": 64.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_minfreq_8",
-          "delta_fertility_relative": 0.2443408707992474,
+          "delta_fertility_relative": 0.07554464888215051,
           "is_default": false,
-          "jaccard": 0.12202852614896989,
+          "jaccard": 0.3258426966292135,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_128",
           "x": 8.0,
           "y": 128.0
@@ -290,162 +290,162 @@
       "points": [
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.25096596621036626,
+          "delta_fertility_relative": 0.07565657079676723,
           "is_default": true,
-          "jaccard": 0.09937888198757763,
+          "jaccard": 0.3208955223880597,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_sens_anchor",
           "x": 16.0,
           "y": 0.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.31332788433472697,
+          "delta_fertility_relative": 0.08887042371663223,
           "is_default": false,
-          "jaccard": 0.08333333333333333,
+          "jaccard": 0.24210526315789474,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_4",
           "x": 4.0,
           "y": 0.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.2665429872421985,
+          "delta_fertility_relative": 0.07521389442873032,
           "is_default": false,
-          "jaccard": 0.08588957055214724,
+          "jaccard": 0.313543599257885,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_8",
           "x": 8.0,
           "y": 0.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.2503814757840413,
+          "delta_fertility_relative": 0.07551412246408659,
           "is_default": false,
-          "jaccard": 0.10452418096723869,
+          "jaccard": 0.32833020637898686,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_32",
           "x": 32.0,
           "y": 0.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.24684792544023376,
+          "delta_fertility_relative": 0.07551030659373492,
           "is_default": false,
-          "jaccard": 0.11496062992125984,
+          "jaccard": 0.32833020637898686,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_64",
           "x": 64.0,
           "y": 0.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.2443408707992474,
+          "delta_fertility_relative": 0.07554464888215051,
           "is_default": false,
-          "jaccard": 0.12202852614896989,
+          "jaccard": 0.3258426966292135,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_128",
           "x": 128.0,
           "y": 0.0
         },
         {
           "bpe_cell_id": "zinc22__smirk_gpe_v512_nmb_ix_bperef",
-          "delta_fertility_relative": 0.34740079207471375,
+          "delta_fertility_relative": 0.030682151915632075,
           "is_default": false,
-          "jaccard": 0.286783042394015,
+          "jaccard": 0.3941798941798942,
           "unigram_cell_id": "zinc22__smirk_unigram_v512_nmb_ix_mpl_typ_4",
           "x": 4.0,
           "y": 1.0
         },
         {
           "bpe_cell_id": "zinc22__smirk_gpe_v512_nmb_ix_bperef",
-          "delta_fertility_relative": 0.32159563203653413,
+          "delta_fertility_relative": 0.054963120342954405,
           "is_default": false,
-          "jaccard": 0.07014028056112225,
+          "jaccard": 0.38551859099804303,
           "unigram_cell_id": "zinc22__smirk_unigram_v512_nmb_ix_mpl_typ_8",
           "x": 8.0,
           "y": 1.0
         },
         {
           "bpe_cell_id": "zinc22__smirk_gpe_v512_nmb_ix_bperef",
-          "delta_fertility_relative": 0.3214517519815642,
+          "delta_fertility_relative": 0.08425306641594622,
           "is_default": false,
-          "jaccard": 0.06115107913669065,
+          "jaccard": 0.3333333333333333,
           "unigram_cell_id": "zinc22__smirk_unigram_v512_nmb_ix_mpl_typ_16",
           "x": 16.0,
           "y": 1.0
         },
         {
           "bpe_cell_id": "zinc22__smirk_gpe_v512_nmb_ix_bperef",
-          "delta_fertility_relative": 0.3214517519815642,
+          "delta_fertility_relative": 0.08425306641594622,
           "is_default": false,
-          "jaccard": 0.06115107913669065,
+          "jaccard": 0.3333333333333333,
           "unigram_cell_id": "zinc22__smirk_unigram_v512_nmb_ix_mpl_typ_32",
           "x": 32.0,
           "y": 1.0
         },
         {
           "bpe_cell_id": "zinc22__smirk_gpe_v512_nmb_ix_bperef",
-          "delta_fertility_relative": 0.3214517519815642,
+          "delta_fertility_relative": 0.08425306641594622,
           "is_default": false,
-          "jaccard": 0.06115107913669065,
+          "jaccard": 0.3333333333333333,
           "unigram_cell_id": "zinc22__smirk_unigram_v512_nmb_ix_mpl_typ_64",
           "x": 64.0,
           "y": 1.0
         },
         {
           "bpe_cell_id": "zinc22__smirk_gpe_v512_nmb_ix_bperef",
-          "delta_fertility_relative": 0.3214517519815642,
+          "delta_fertility_relative": 0.08425306641594622,
           "is_default": false,
-          "jaccard": 0.06115107913669065,
+          "jaccard": 0.3333333333333333,
           "unigram_cell_id": "zinc22__smirk_unigram_v512_nmb_ix_mpl_typ_128",
           "x": 128.0,
           "y": 1.0
         },
         {
           "bpe_cell_id": "coconut__smirk_gpe_v512_nmb",
-          "delta_fertility_relative": 0.31967397287761345,
+          "delta_fertility_relative": 0.045660369599208966,
           "is_default": false,
-          "jaccard": 0.24394785847299813,
+          "jaccard": 0.2144082332761578,
           "unigram_cell_id": "coconut__smirk_unigram_v512_nmb_ix_mpl_typ_4",
           "x": 4.0,
           "y": 2.0
         },
         {
           "bpe_cell_id": "coconut__smirk_gpe_v512_nmb",
-          "delta_fertility_relative": 0.3154055764733328,
+          "delta_fertility_relative": 0.10124814341923552,
           "is_default": false,
-          "jaccard": 0.1026936026936027,
+          "jaccard": 0.21858864027538727,
           "unigram_cell_id": "coconut__smirk_unigram_v512_nmb_ix_mpl_typ_8",
           "x": 8.0,
           "y": 2.0
         },
         {
           "bpe_cell_id": "coconut__smirk_gpe_v512_nmb",
-          "delta_fertility_relative": 0.3097123174546649,
+          "delta_fertility_relative": 0.1010700120395899,
           "is_default": false,
-          "jaccard": 0.10108864696734059,
+          "jaccard": 0.2270363951473137,
           "unigram_cell_id": "coconut__smirk_unigram_v512_nmb_ix_mpl_typ_16",
           "x": 16.0,
           "y": 2.0
         },
         {
           "bpe_cell_id": "coconut__smirk_gpe_v512_nmb",
-          "delta_fertility_relative": 0.3053709297905705,
+          "delta_fertility_relative": 0.09912984651664698,
           "is_default": false,
-          "jaccard": 0.11496062992125984,
+          "jaccard": 0.24428822495606328,
           "unigram_cell_id": "coconut__smirk_unigram_v512_nmb_ix_mpl_typ_32",
           "x": 32.0,
           "y": 2.0
         },
         {
           "bpe_cell_id": "coconut__smirk_gpe_v512_nmb",
-          "delta_fertility_relative": 0.30536245416446883,
+          "delta_fertility_relative": 0.09912819362344856,
           "is_default": false,
-          "jaccard": 0.11496062992125984,
+          "jaccard": 0.24428822495606328,
           "unigram_cell_id": "coconut__smirk_unigram_v512_nmb_ix_mpl_typ_64",
           "x": 64.0,
           "y": 2.0
         },
         {
           "bpe_cell_id": "coconut__smirk_gpe_v512_nmb",
-          "delta_fertility_relative": 0.30536897388437967,
+          "delta_fertility_relative": 0.09912984651664698,
           "is_default": false,
-          "jaccard": 0.11496062992125984,
+          "jaccard": 0.24428822495606328,
           "unigram_cell_id": "coconut__smirk_unigram_v512_nmb_ix_mpl_typ_128",
           "x": 128.0,
           "y": 2.0
@@ -459,162 +459,162 @@
       "points": [
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.25096596621036626,
+          "delta_fertility_relative": 0.07565657079676723,
           "is_default": true,
-          "jaccard": 0.09937888198757763,
+          "jaccard": 0.3208955223880597,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_sens_anchor",
           "x": 16.0,
           "y": 512.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.31332788433472697,
+          "delta_fertility_relative": 0.08887042371663223,
           "is_default": false,
-          "jaccard": 0.08333333333333333,
+          "jaccard": 0.24210526315789474,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_4",
           "x": 4.0,
           "y": 512.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.2665429872421985,
+          "delta_fertility_relative": 0.07521389442873032,
           "is_default": false,
-          "jaccard": 0.08588957055214724,
+          "jaccard": 0.313543599257885,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_8",
           "x": 8.0,
           "y": 512.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.2503814757840413,
+          "delta_fertility_relative": 0.07551412246408659,
           "is_default": false,
-          "jaccard": 0.10452418096723869,
+          "jaccard": 0.32833020637898686,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_32",
           "x": 32.0,
           "y": 512.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.24684792544023376,
+          "delta_fertility_relative": 0.07551030659373492,
           "is_default": false,
-          "jaccard": 0.11496062992125984,
+          "jaccard": 0.32833020637898686,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_64",
           "x": 64.0,
           "y": 512.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.2443408707992474,
+          "delta_fertility_relative": 0.07554464888215051,
           "is_default": false,
-          "jaccard": 0.12202852614896989,
+          "jaccard": 0.3258426966292135,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_128",
           "x": 128.0,
           "y": 512.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v256_nmb_ix_bperef",
-          "delta_fertility_relative": 0.2878476676659376,
+          "delta_fertility_relative": 0.07618935262580295,
           "is_default": false,
-          "jaccard": 0.06521739130434782,
+          "jaccard": 0.32432432432432434,
           "unigram_cell_id": "pubchem__smirk_unigram_v256_nmb_ix_mpl_v_4",
           "x": 4.0,
           "y": 256.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v256_nmb_ix_bperef",
-          "delta_fertility_relative": 0.24253407592357215,
+          "delta_fertility_relative": 0.061805310659195686,
           "is_default": false,
-          "jaccard": 0.08287292817679558,
+          "jaccard": 0.41007194244604317,
           "unigram_cell_id": "pubchem__smirk_unigram_v256_nmb_ix_mpl_v_8",
           "x": 8.0,
           "y": 256.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v256_nmb_ix_bperef",
-          "delta_fertility_relative": 0.22725833709308638,
+          "delta_fertility_relative": 0.06255434598120449,
           "is_default": false,
-          "jaccard": 0.10734463276836158,
+          "jaccard": 0.41007194244604317,
           "unigram_cell_id": "pubchem__smirk_unigram_v256_nmb_ix_mpl_v_16",
           "x": 16.0,
           "y": 256.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v256_nmb_ix_bperef",
-          "delta_fertility_relative": 0.2268427459464502,
+          "delta_fertility_relative": 0.06258596480004597,
           "is_default": false,
-          "jaccard": 0.11363636363636363,
+          "jaccard": 0.4,
           "unigram_cell_id": "pubchem__smirk_unigram_v256_nmb_ix_mpl_v_32",
           "x": 32.0,
           "y": 256.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v256_nmb_ix_bperef",
-          "delta_fertility_relative": 0.2236232925732203,
+          "delta_fertility_relative": 0.0626795504555954,
           "is_default": false,
-          "jaccard": 0.1329479768786127,
+          "jaccard": 0.4,
           "unigram_cell_id": "pubchem__smirk_unigram_v256_nmb_ix_mpl_v_64",
           "x": 64.0,
           "y": 256.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v256_nmb_ix_bperef",
-          "delta_fertility_relative": 0.22071788920587337,
+          "delta_fertility_relative": 0.06256066982753601,
           "is_default": false,
-          "jaccard": 0.14619883040935672,
+          "jaccard": 0.4,
           "unigram_cell_id": "pubchem__smirk_unigram_v256_nmb_ix_mpl_v_128",
           "x": 128.0,
           "y": 256.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v1024_nmb_ix_bperef",
-          "delta_fertility_relative": 0.31787330911066897,
+          "delta_fertility_relative": 0.051408236821381466,
           "is_default": false,
-          "jaccard": 0.20855148342059338,
+          "jaccard": 0.21969080553295361,
           "unigram_cell_id": "pubchem__smirk_unigram_v1024_nmb_ix_mpl_v_4",
           "x": 4.0,
           "y": 1024.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v1024_nmb_ix_bperef",
-          "delta_fertility_relative": 0.2717811519119943,
+          "delta_fertility_relative": 0.06534121612155609,
           "is_default": false,
-          "jaccard": 0.11352133044107014,
+          "jaccard": 0.22836879432624113,
           "unigram_cell_id": "pubchem__smirk_unigram_v1024_nmb_ix_mpl_v_8",
           "x": 8.0,
           "y": 1024.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v1024_nmb_ix_bperef",
-          "delta_fertility_relative": 0.25628257994242587,
+          "delta_fertility_relative": 0.07727549384525016,
           "is_default": false,
-          "jaccard": 0.09828788839568801,
+          "jaccard": 0.2487382840663302,
           "unigram_cell_id": "pubchem__smirk_unigram_v1024_nmb_ix_mpl_v_16",
           "x": 16.0,
           "y": 1024.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v1024_nmb_ix_bperef",
-          "delta_fertility_relative": 0.2560817708722393,
+          "delta_fertility_relative": 0.07698479746531586,
           "is_default": false,
-          "jaccard": 0.10459183673469388,
+          "jaccard": 0.26423357664233577,
           "unigram_cell_id": "pubchem__smirk_unigram_v1024_nmb_ix_mpl_v_32",
           "x": 32.0,
           "y": 1024.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v1024_nmb_ix_bperef",
-          "delta_fertility_relative": 0.2524102266595552,
+          "delta_fertility_relative": 0.07828205182577715,
           "is_default": false,
-          "jaccard": 0.10954516335682254,
+          "jaccard": 0.26055312954876275,
           "unigram_cell_id": "pubchem__smirk_unigram_v1024_nmb_ix_mpl_v_64",
           "x": 64.0,
           "y": 1024.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v1024_nmb_ix_bperef",
-          "delta_fertility_relative": 0.24984391734471686,
+          "delta_fertility_relative": 0.078270590644294,
           "is_default": false,
-          "jaccard": 0.11025641025641025,
+          "jaccard": 0.2614712308812819,
           "unigram_cell_id": "pubchem__smirk_unigram_v1024_nmb_ix_mpl_v_128",
           "x": 128.0,
           "y": 1024.0
@@ -628,180 +628,180 @@
       "points": [
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.25096596621036626,
+          "delta_fertility_relative": 0.07565657079676723,
           "is_default": true,
-          "jaccard": 0.09937888198757763,
+          "jaccard": 0.3208955223880597,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_sens_anchor",
           "x": 2.0,
           "y": 0.75
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.3109335281489621,
+          "delta_fertility_relative": 0.06882463817521735,
           "is_default": false,
-          "jaccard": 0.08256880733944955,
+          "jaccard": 0.33584905660377357,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_subiter_1",
           "x": 1.0,
           "y": 0.75
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.23354732953562482,
+          "delta_fertility_relative": 0.07547596307960751,
           "is_default": false,
-          "jaccard": 0.11320754716981132,
+          "jaccard": 0.3258426966292135,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_subiter_3",
           "x": 3.0,
           "y": 0.75
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.23274770354440072,
+          "delta_fertility_relative": 0.07413688304971189,
           "is_default": false,
-          "jaccard": 0.12025316455696203,
+          "jaccard": 0.3308270676691729,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_subiter_4",
           "x": 4.0,
           "y": 0.75
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.25091580486186577,
+          "delta_fertility_relative": 0.05992313719637337,
           "is_default": false,
-          "jaccard": 0.10108864696734059,
+          "jaccard": 0.35892514395393477,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_shrink_0_5",
           "x": 2.0,
           "y": 0.5
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.2509381744673149,
+          "delta_fertility_relative": 0.07405917961308892,
           "is_default": false,
-          "jaccard": 0.102803738317757,
+          "jaccard": 0.33584905660377357,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_shrink_0_6",
           "x": 2.0,
           "y": 0.6
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.25150671260028606,
+          "delta_fertility_relative": 0.07563240693988808,
           "is_default": false,
-          "jaccard": 0.09259259259259259,
+          "jaccard": 0.3208955223880597,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_shrink_0_9",
           "x": 2.0,
           "y": 0.9
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.2515256800860394,
+          "delta_fertility_relative": 0.07568454924135036,
           "is_default": false,
-          "jaccard": 0.09090909090909091,
+          "jaccard": 0.31843575418994413,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_shrink_0_95",
           "x": 2.0,
           "y": 0.95
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.3106717763784881,
+          "delta_fertility_relative": 0.03485167117947677,
           "is_default": false,
-          "jaccard": 0.09090909090909091,
+          "jaccard": 0.3694390715667311,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_ix_subiter_shrink_si1_sf0_5",
           "x": 1.0,
           "y": 0.5
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.31073374427124895,
+          "delta_fertility_relative": 0.059672331277796115,
           "is_default": false,
-          "jaccard": 0.08755760368663594,
+          "jaccard": 0.36153846153846153,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_ix_subiter_shrink_si1_sf0_6",
           "x": 1.0,
           "y": 0.6
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.3110567889277553,
+          "delta_fertility_relative": 0.07568454924135036,
           "is_default": false,
-          "jaccard": 0.07926829268292683,
+          "jaccard": 0.31843575418994413,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_ix_subiter_shrink_si1_sf0_9",
           "x": 1.0,
           "y": 0.9
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.31102328906054116,
+          "delta_fertility_relative": 0.07570871178877704,
           "is_default": false,
-          "jaccard": 0.0776255707762557,
+          "jaccard": 0.3159851301115242,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_ix_subiter_shrink_si1_sf0_95",
           "x": 1.0,
           "y": 0.95
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.2334844094390796,
+          "delta_fertility_relative": 0.0751222807853735,
           "is_default": false,
-          "jaccard": 0.1167192429022082,
+          "jaccard": 0.3383742911153119,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_ix_subiter_shrink_si3_sf0_5",
           "x": 3.0,
           "y": 0.5
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.23367453889500753,
+          "delta_fertility_relative": 0.07548359507756494,
           "is_default": false,
-          "jaccard": 0.11496062992125984,
+          "jaccard": 0.3258426966292135,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_ix_subiter_shrink_si3_sf0_6",
           "x": 3.0,
           "y": 0.6
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.23354318109585312,
+          "delta_fertility_relative": 0.07550903463358825,
           "is_default": false,
-          "jaccard": 0.11320754716981132,
+          "jaccard": 0.3258426966292135,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_ix_subiter_shrink_si3_sf0_9",
           "x": 3.0,
           "y": 0.9
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.23354041545851356,
+          "delta_fertility_relative": 0.0754912270149909,
           "is_default": false,
-          "jaccard": 0.11320754716981132,
+          "jaccard": 0.3258426966292135,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_ix_subiter_shrink_si3_sf0_95",
           "x": 3.0,
           "y": 0.95
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.23286880068977053,
+          "delta_fertility_relative": 0.0739929356669446,
           "is_default": false,
-          "jaccard": 0.12738853503184713,
+          "jaccard": 0.33584905660377357,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_ix_subiter_shrink_si4_sf0_5",
           "x": 4.0,
           "y": 0.5
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.2327795364019542,
+          "delta_fertility_relative": 0.07411395481888862,
           "is_default": false,
-          "jaccard": 0.12202852614896989,
+          "jaccard": 0.3333333333333333,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_ix_subiter_shrink_si4_sf0_6",
           "x": 4.0,
           "y": 0.6
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.23267849772362195,
+          "delta_fertility_relative": 0.07415471574069733,
           "is_default": false,
-          "jaccard": 0.12025316455696203,
+          "jaccard": 0.3308270676691729,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_ix_subiter_shrink_si4_sf0_9",
           "x": 4.0,
           "y": 0.9
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.23268057397710948,
+          "delta_fertility_relative": 0.0741661794390843,
           "is_default": false,
-          "jaccard": 0.12025316455696203,
+          "jaccard": 0.3308270676691729,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_ix_subiter_shrink_si4_sf0_95",
           "x": 4.0,
           "y": 0.95
@@ -819,41 +819,41 @@
       "points": [
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_minfreq_0",
-          "delta_fertility_relative": 0.25096596621036626,
+          "delta_fertility_relative": 0.07565657079676723,
           "is_default": false,
-          "jaccard": 0.09937888198757763,
+          "jaccard": 0.3208955223880597,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_sens_anchor",
           "x": 0.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_minfreq_1",
-          "delta_fertility_relative": 0.25096596621036626,
+          "delta_fertility_relative": 0.07565657079676723,
           "is_default": false,
-          "jaccard": 0.09937888198757763,
+          "jaccard": 0.3208955223880597,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_sens_anchor",
           "x": 1.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.25096596621036626,
+          "delta_fertility_relative": 0.07565657079676723,
           "is_default": true,
-          "jaccard": 0.09937888198757763,
+          "jaccard": 0.3208955223880597,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_sens_anchor",
           "x": 2.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_minfreq_4",
-          "delta_fertility_relative": 0.25096596621036626,
+          "delta_fertility_relative": 0.07565657079676723,
           "is_default": false,
-          "jaccard": 0.09937888198757763,
+          "jaccard": 0.3208955223880597,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_sens_anchor",
           "x": 4.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_minfreq_8",
-          "delta_fertility_relative": 0.25096596621036626,
+          "delta_fertility_relative": 0.07565657079676723,
           "is_default": false,
-          "jaccard": 0.09937888198757763,
+          "jaccard": 0.3208955223880597,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_sens_anchor",
           "x": 8.0
         }
@@ -867,49 +867,49 @@
       "points": [
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.31332788433472697,
+          "delta_fertility_relative": 0.08887042371663223,
           "is_default": false,
-          "jaccard": 0.08333333333333333,
+          "jaccard": 0.24210526315789474,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_4",
           "x": 4.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.2665429872421985,
+          "delta_fertility_relative": 0.07521389442873032,
           "is_default": false,
-          "jaccard": 0.08588957055214724,
+          "jaccard": 0.313543599257885,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_8",
           "x": 8.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.25096596621036626,
+          "delta_fertility_relative": 0.07565657079676723,
           "is_default": true,
-          "jaccard": 0.09937888198757763,
+          "jaccard": 0.3208955223880597,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_sens_anchor",
           "x": 16.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.2503814757840413,
+          "delta_fertility_relative": 0.07551412246408659,
           "is_default": false,
-          "jaccard": 0.10452418096723869,
+          "jaccard": 0.32833020637898686,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_32",
           "x": 32.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.24684792544023376,
+          "delta_fertility_relative": 0.07551030659373492,
           "is_default": false,
-          "jaccard": 0.11496062992125984,
+          "jaccard": 0.32833020637898686,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_64",
           "x": 64.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.2443408707992474,
+          "delta_fertility_relative": 0.07554464888215051,
           "is_default": false,
-          "jaccard": 0.12202852614896989,
+          "jaccard": 0.3258426966292135,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_mpl_128",
           "x": 128.0
         }
@@ -923,49 +923,49 @@
       "points": [
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.25096596621036626,
+          "delta_fertility_relative": 0.07565657079676723,
           "is_default": false,
-          "jaccard": 0.09937888198757763,
+          "jaccard": 0.3208955223880597,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_seedsweep_250000",
           "x": 250000.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.25096596621036626,
+          "delta_fertility_relative": 0.07565657079676723,
           "is_default": false,
-          "jaccard": 0.09937888198757763,
+          "jaccard": 0.3208955223880597,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_seedsweep_500000",
           "x": 500000.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.25096596621036626,
+          "delta_fertility_relative": 0.07565657079676723,
           "is_default": true,
-          "jaccard": 0.09937888198757763,
+          "jaccard": 0.3208955223880597,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_sens_anchor",
           "x": 1000000.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.25096596621036626,
+          "delta_fertility_relative": 0.07565657079676723,
           "is_default": false,
-          "jaccard": 0.09937888198757763,
+          "jaccard": 0.3208955223880597,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_seedsweep_2000000",
           "x": 2000000.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.25096596621036626,
+          "delta_fertility_relative": 0.07565657079676723,
           "is_default": false,
-          "jaccard": 0.09937888198757763,
+          "jaccard": 0.3208955223880597,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_seedsweep_4000000",
           "x": 4000000.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.25096596621036626,
+          "delta_fertility_relative": 0.07565657079676723,
           "is_default": false,
-          "jaccard": 0.09937888198757763,
+          "jaccard": 0.3208955223880597,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_seedsweep_8000000",
           "x": 8000000.0
         }
@@ -979,41 +979,41 @@
       "points": [
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.25091580486186577,
+          "delta_fertility_relative": 0.05992313719637337,
           "is_default": false,
-          "jaccard": 0.10108864696734059,
+          "jaccard": 0.35892514395393477,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_shrink_0_5",
           "x": 0.5
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.2509381744673149,
+          "delta_fertility_relative": 0.07405917961308892,
           "is_default": false,
-          "jaccard": 0.102803738317757,
+          "jaccard": 0.33584905660377357,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_shrink_0_6",
           "x": 0.6
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.25096596621036626,
+          "delta_fertility_relative": 0.07565657079676723,
           "is_default": true,
-          "jaccard": 0.09937888198757763,
+          "jaccard": 0.3208955223880597,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_sens_anchor",
           "x": 0.75
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.25150671260028606,
+          "delta_fertility_relative": 0.07563240693988808,
           "is_default": false,
-          "jaccard": 0.09259259259259259,
+          "jaccard": 0.3208955223880597,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_shrink_0_9",
           "x": 0.9
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.2515256800860394,
+          "delta_fertility_relative": 0.07568454924135036,
           "is_default": false,
-          "jaccard": 0.09090909090909091,
+          "jaccard": 0.31843575418994413,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_shrink_0_95",
           "x": 0.95
         }
@@ -1027,33 +1027,33 @@
       "points": [
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.3109335281489621,
+          "delta_fertility_relative": 0.06882463817521735,
           "is_default": false,
-          "jaccard": 0.08256880733944955,
+          "jaccard": 0.33584905660377357,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_subiter_1",
           "x": 1.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.25096596621036626,
+          "delta_fertility_relative": 0.07565657079676723,
           "is_default": true,
-          "jaccard": 0.09937888198757763,
+          "jaccard": 0.3208955223880597,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_sens_anchor",
           "x": 2.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.23354732953562482,
+          "delta_fertility_relative": 0.07547596307960751,
           "is_default": false,
-          "jaccard": 0.11320754716981132,
+          "jaccard": 0.3258426966292135,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_subiter_3",
           "x": 3.0
         },
         {
           "bpe_cell_id": "pubchem__smirk_gpe_v512_nmb_sens_anchor",
-          "delta_fertility_relative": 0.23274770354440072,
+          "delta_fertility_relative": 0.07413688304971189,
           "is_default": false,
-          "jaccard": 0.12025316455696203,
+          "jaccard": 0.3308270676691729,
           "unigram_cell_id": "pubchem__smirk_unigram_v512_nmb_subiter_4",
           "x": 4.0
         }

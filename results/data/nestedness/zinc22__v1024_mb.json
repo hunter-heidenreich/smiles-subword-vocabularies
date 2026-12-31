@@ -1,61 +1,61 @@
 {
-  "agree_cut_rate": 0.628612338696532,
-  "agree_merge_rate": 0.07113148172318401,
+  "agree_cut_rate": 0.6285755474017471,
+  "agree_merge_rate": 0.35056621129662346,
   "bootstrap_seed": 1772383623,
   "boundary": "mb",
-  "boundary_jaccard": 0.6767506125223167,
+  "boundary_jaccard": 0.9678824205570306,
   "boundary_jaccard_ci": [
-    0.6765923557958751,
-    0.6769348439587257
+    0.9677999509361273,
+    0.9679632937754562
   ],
   "bpe_cell_id": "zinc22__smirk_gpe_v1024_mb",
   "bpe_training_corpus_sha": "2604e603ded8e77654016cd7b3f38cec",
-  "conflict_rate": 6.985859265849454e-05,
+  "conflict_rate": 0.00010664988744331504,
   "conflict_rate_ci": [
-    6.631836810149313e-05,
-    7.337135121129145e-05
+    0.00010252885054165297,
+    0.00011124941121731539
   ],
-  "conflict_share_of_disagreement": 0.00023266329690914953,
+  "conflict_share_of_disagreement": 0.005113081486644038,
   "corpus": "zinc22",
   "cut_rate_by_class": {
-    "aromatic": 0.0,
-    "bracket": 0.0,
-    "heteroatom": 0.058126333953953044,
-    "sat-C": 0.08868501529051988,
-    "unsat-C": 0.030197017123918247
+    "aromatic": 0.0002580947464861972,
+    "bracket": 1.2876791000668304e-06,
+    "heteroatom": 0.0009956076134699854,
+    "sat-C": 0.00019334200442928956,
+    "unsat-C": 0.007109915449654112
   },
   "cut_through_by_class": {
-    "aromatic": 0,
-    "bracket": 0,
-    "heteroatom": 1280,
-    "sat-C": 29,
-    "unsat-C": 164
+    "aromatic": 271,
+    "bracket": 1,
+    "heteroatom": 1564,
+    "sat-C": 110,
+    "unsat-C": 333
   },
   "emitted_by_class": {
-    "aromatic": 58764,
-    "bracket": 618554,
-    "heteroatom": 22021,
-    "sat-C": 327,
-    "unsat-C": 5431
+    "aromatic": 1050002,
+    "bracket": 776591,
+    "heteroatom": 1570900,
+    "sat-C": 568940,
+    "unsat-C": 46836
   },
   "eval_split_sha": "730dc2ddc8c4edd981244fa27433a1ea",
   "extras_kind": null,
   "extras_label": null,
   "missing_arm": null,
-  "n_agree_cut": 14010437,
-  "n_agree_merge": 1585370,
-  "n_conflict": 1557,
+  "n_agree_cut": 14009617,
+  "n_agree_merge": 7813378,
+  "n_conflict": 2377,
   "n_length_mismatch": 0,
   "n_molecules": 499545,
-  "n_nest": 6690517,
-  "n_nested_molecules": 498073,
+  "n_nest": 462509,
+  "n_nested_molecules": 497270,
   "n_positions": 22287881,
   "n_resamples": 1000,
-  "nest_rate": 0.30018632098762554,
-  "nested_molecule_fraction": 0.997053318519853,
+  "nest_rate": 0.020751591414186032,
+  "nested_molecule_fraction": 0.9954458557287131,
   "nested_molecule_fraction_ci": [
-    0.9969011800738672,
-    0.9972034551441812
+    0.9952576844928885,
+    0.9956400324295108
   ],
   "pair_key": "zinc22__v1024_mb",
   "pair_status": "matched",

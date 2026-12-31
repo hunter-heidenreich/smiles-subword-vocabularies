@@ -116,7 +116,7 @@ def write_tex_table() -> str:
     A single 4x4 of (train, eval) cells, each the ``BPE\\,/\\,Unigram-LM``
     off-domain penalty (fertility relative to the eval corpus's native tokenizer
     of the same arm). The diagonal (self-transfer, trivially $1.00$) renders as a
-    dash; the single largest Unigram-LM penalty is bold.
+    dash.
     """
     records = _load_records()
     by_arm: dict[str, dict[tuple[str, str], dict[str, object]]] = {
@@ -140,37 +140,19 @@ def write_tex_table() -> str:
             return None
         return float(rec["fertility_mean"]) / nat  # type: ignore[arg-type]
 
-    # Bold the single largest Unigram-LM off-domain penalty (the headline cell).
-    ul_pen = {
-        (train, ev): _penalty("unigram", train, ev)
-        for train in CORPORA
-        for ev in CORPORA
-        if train != ev
-    }
-    best = max(
-        ((pen, cell) for cell, pen in ul_pen.items() if pen is not None),
-        default=None,
-    )
-    bold_cell = best[1] if best is not None else None
-
     header = " & ".join(CORPUS_LABEL[c] for c in CORPORA)
     lines = [
         r"\begin{table}[htbp]",
         r"  \centering",
-        r"  \caption{Cross-corpus transfer: off-domain fertility ($V{=}1024$, NMB), "
-        r"each cell BPE\,/\,Unigram-LM. Each value is the fertility of the "
-        r"\emph{train}-corpus tokenizer on the \emph{eval} corpus's held-out split, "
-        r"divided by the eval corpus's native tokenizer of the same arm; "
-        r"self-transfer on the diagonal is omitted (trivially $1.00$). BPE transfers "
-        r"at near-native fertility everywhere; Unigram-LM is modestly "
-        r"domain-sensitive, largest where the combinatorial REAL-Space specialist "
-        r"meets natural products (REAL-Space$\to$COCONUT, in bold). Atom-level OOV "
-        r"is below $0.01\%$ in every cell (shared $165$-token base).}",
+        r"  \begin{threeparttable}",
+        r"  \caption{Cross-corpus fertility ratio "
+        r"($V{=}1024$, NMB; BPE/UL).}",
         r"  \label{tab:transfer}",
-        r"  \small",
+        r"  \footnotesize",
+        r"  \renewcommand{\arraystretch}{1.12}",
         r"  \begin{tabular}{@{}l cccc@{}}",
         r"    \toprule",
-        rf"    train $\downarrow$ / eval $\rightarrow$ & {header} \\",
+        rf"    Train $\downarrow$ / Eval $\rightarrow$ & {header} \\",
         r"    \midrule",
     ]
     for train in CORPORA:
@@ -180,10 +162,21 @@ def write_tex_table() -> str:
             if train == ev or pb is None or pu is None:
                 cells.append("---")
                 continue
-            ul = rf"\textbf{{{pu:.2f}}}" if (train, ev) == bold_cell else f"{pu:.2f}"
-            cells.append(rf"{pb:.2f}\,/\,{ul}")
+            cells.append(rf"{pb:.2f}\,/\,{pu:.2f}")
         lines.append(rf"    {CORPUS_LABEL[train]} & " + " & ".join(cells) + r" \\")
-    lines += [r"    \bottomrule", r"  \end{tabular}", r"\end{table}", ""]
+    lines += [
+        r"    \bottomrule",
+        r"  \end{tabular}",
+        r"  \begin{tablenotes}[flushleft]",
+        r"    \scriptsize\color{tblnote}\setlength{\itemsep}{1pt}",
+        r"    \item \emph{Notes.} Ratio of off-domain to native fertility of "
+        r"the same arm (diagonal omitted, trivially $1.00$). Atom OOV is "
+        r"$0.00\%$ in all cells.",
+        r"  \end{tablenotes}",
+        r"  \end{threeparttable}",
+        r"\end{table}",
+        "",
+    ]
 
     RESULTS_TABLES_DIR.mkdir(parents=True, exist_ok=True)
     path = RESULTS_TABLES_DIR / "transfer_matrix.tex"

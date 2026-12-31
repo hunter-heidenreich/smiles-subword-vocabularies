@@ -1,6 +1,6 @@
 """Render the vocabulary-membership figure (BPE-only / shared / Unigram-LM-only).
 
-Makes the near-disjointness of the learned multi-glyph vocabularies legible as a
+Makes the cross-arm split of the learned multi-glyph vocabularies legible as a
 normalized diverging bar per matched condition: BPE-only pieces extend left,
 Unigram-LM-only right, and the shared core is a thin neutral spine straddling the
 centre. Each bar is normalized to the combined (union) learned-piece set, so its
@@ -81,7 +81,7 @@ def main() -> int:
         data.append((r.corpus, r.vocab_size, r.boundary, b, s, u))
 
     n = len(data)
-    fig, ax = plt.subplots(figsize=(7.2, 0.34 * n + 1.0))
+    fig, ax = plt.subplots(figsize=(style.PAGE_WIDTH, 0.27 * n + 0.85))
 
     groups: dict[str, list[int]] = {}
     for i, (corpus, _v, _bd, b, s, u) in enumerate(data):
@@ -121,48 +121,50 @@ def main() -> int:
             lw=0.6,
             zorder=3,
         )
-        ax.text(118, y, f"{total:,}", va="center", ha="right", fontsize=6, color="0.45")
+        ax.text(
+            124, y, f"{total:,}", va="center", ha="right", fontsize=7.5, color="0.45"
+        )
 
     ax.set_yticks([n - 1 - i for i in range(n)])
     ax.set_yticklabels(
         [rf"$V{{=}}{v}$ {bd.upper()}" for (_corpus, v, bd, *_counts) in data],
-        fontsize=7,
+        fontsize=8.2,
     )
     # One bold corpus label per group in a left gutter, plus faint separators.
     for corpus, gys in groups.items():
         ax.text(
-            -0.165,
+            -0.185,
             (max(gys) + min(gys)) / 2,
             CORPUS_LABEL.get(corpus, corpus),
             transform=ax.get_yaxis_transform(),
             rotation=90,
             va="center",
             ha="center",
-            fontsize=8.5,
+            fontsize=9.5,
             fontweight="bold",
         )
         if min(gys) > 0:
             ax.axhline(min(gys) - 0.5, color="0.85", lw=0.6, zorder=1)
     ax.axvline(0, color="0.35", lw=0.9, zorder=4)
     ax.text(
-        118,
+        124,
         n - 0.15,
         "pieces",
         va="bottom",
         ha="right",
-        fontsize=6,
+        fontsize=7.5,
         color="0.45",
         style="italic",
     )
 
     ax.set_ylim(-0.7, n - 0.3)
-    ax.set_xlim(-100, 122)
+    ax.set_xlim(-100, 128)
     ax.set_xticks([-100, -50, 0, 50, 100])
-    ax.set_xticklabels(["100", "50", "0", "50", "100"], fontsize=8)
+    ax.set_xticklabels(["100", "50", "0", "50", "100"], fontsize=9)
     ax.set_xlabel(
         r"BPE-only $\leftarrow$   share of combined learned pieces (%)"
         r"   $\rightarrow$ Unigram-LM-only",
-        fontsize=9,
+        fontsize=10,
     )
     style.despine(ax)
     ax.legend(
@@ -171,13 +173,14 @@ def main() -> int:
             Patch(color=_SHARED_COLOR, label="shared core"),
             Patch(color=_UL_COLOR, label="Unigram-LM-only"),
         ],
-        fontsize=8,
+        fontsize=9,
         ncol=3,
         loc="lower center",
         bbox_to_anchor=(0.5, 1.0),
         frameon=False,
     )
-    fig.subplots_adjust(left=0.20, right=0.97, top=0.95, bottom=0.07)
+    ax.set_title("")
+    fig.subplots_adjust(left=0.23, right=0.98, top=0.93, bottom=0.09)
 
     RESULTS_FIGURES_DIR.mkdir(parents=True, exist_ok=True)
     out = RESULTS_FIGURES_DIR / "membership_upset.pdf"

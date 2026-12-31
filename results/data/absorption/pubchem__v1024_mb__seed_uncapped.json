@@ -13,10 +13,10 @@
   "tier": "extras_seed_cap",
   "unigram": {
     "absorbed_ci": [
-      0.738543078886666,
-      0.7389088372953404
+      0.9210703959842563,
+      0.9213154899957877
     ],
-    "absorbed_fraction": 0.7387187613032731,
+    "absorbed_fraction": 0.9211918194640338,
     "arm": "unigram",
     "bootstrap_seed": 4279120666,
     "boundary": "mb",
@@ -27,7 +27,7 @@
     ],
     "cross_chunk_fraction": 0.0,
     "eval_split_sha": "7c52af1451b2e5c900acfc6d6f012489",
-    "n_absorbed": 25177787,
+    "n_absorbed": 31397025,
     "n_chunks": 34083048,
     "n_cross_chunk_total": 0,
     "n_molecules": 999289,

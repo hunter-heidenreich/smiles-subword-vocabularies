@@ -24,8 +24,8 @@
     "verified_by_construction": true
   },
   "corpus": "zinc22",
-  "delta_entropy_per_glyph": 0.0006191348353172718,
-  "delta_entropy_per_molecule": 0.028242679325815524,
+  "delta_entropy_per_glyph": 0.045951342977870006,
+  "delta_entropy_per_molecule": 2.0961331365719453,
   "extras_kind": null,
   "extras_label": null,
   "missing_arm": null,
@@ -38,20 +38,20 @@
     "bootstrap_seed": 1449214835,
     "boundary": "nmb",
     "cell_id": "zinc22__smirk_unigram_v512_nmb",
-    "entropy_per_glyph": 0.0006191348353172718,
+    "entropy_per_glyph": 0.045951342977870006,
     "entropy_per_glyph_ci": [
-      0.0006127251025214194,
-      0.0006251037502452924
+      0.04588753059552036,
+      0.04601245288255263
     ],
     "entropy_per_molecule_ci": [
-      0.02795593038078782,
-      0.028518389647233577
+      2.0934782297371743,
+      2.0987145051532647
     ],
-    "entropy_per_molecule_mean": 0.028242679325815524,
+    "entropy_per_molecule_mean": 2.0961331365719453,
     "eval_split_sha": "730dc2ddc8c4edd981244fa27433a1ea",
     "n_molecules": 499545,
     "n_resamples": 1000,
-    "total_entropy_nats": 14108.489243814516,
+    "total_entropy_nats": 1047112.8277088325,
     "total_glyphs": 22787426,
     "training_corpus_sha": "2604e603ded8e77654016cd7b3f38cec",
     "verified_by_construction": false

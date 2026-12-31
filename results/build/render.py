@@ -47,18 +47,17 @@ _BOUNDARY_LABEL = style.BOUNDARY_LABEL
 
 
 def render_trend(spec: figspec.TrendFigureSpec, path: Path) -> Path:
-    """Render the cross-``V`` trend figure (one panel per measurement).
-
-    Encoding is split so the two distinctions stay legible: colour and marker
-    both carry corpus (a redundant grayscale-safe channel), while linestyle
-    alone carries the boundary policy. The legend is split to match — a corpus
-    key and a boundary key — instead of one combinatorial pile. Every panel
-    shares a zero baseline so a small trend in one is not visually exaggerated.
-    """
+    """Render the cross-``V`` trend figure (one panel per measurement)."""
     n = max(len(spec.panels), 1)
-    fig, axes = plt.subplots(1, n, figsize=(4.2 * n, 3.8), squeeze=False)
+    fig, axes = plt.subplots(1, n, figsize=(style.PAGE_WIDTH, 2.50), squeeze=False)
     corpora: list[str] = []
-    for ax, panel in zip(axes[0], spec.panels, strict=False):
+    letters = "abcdefghij"
+    all_vs = sorted(
+        {x for panel in spec.panels for series in panel.series for x in series.xs}
+    )
+    for idx, (ax, panel) in enumerate(zip(axes[0], spec.panels, strict=False)):
+        ax.set_axisbelow(True)
+        ax.grid(axis="y", color=style.GRID_GRAY, lw=0.55, zorder=0)
         for series in panel.series:
             if series.corpus not in corpora:
                 corpora.append(series.corpus)
@@ -68,10 +67,14 @@ def render_trend(spec: figspec.TrendFigureSpec, path: Path) -> Path:
                 color=_CORPUS_COLOR.get(series.corpus, "#444444"),
                 linestyle=_BOUNDARY_STYLE.get(series.boundary, ":"),
                 marker=_CORPUS_MARKER.get(series.corpus, "o"),
+                markersize=4.5,
+                linewidth=1.35,
                 label="_nolegend_",
             )
         if panel.threshold is not None:
-            ax.axhline(panel.threshold, color="0.4", linewidth=0.9, linestyle=":")
+            ax.axhline(
+                panel.threshold, color=style.REF_GRAY, linewidth=0.85, linestyle=":"
+            )
             if panel.threshold_label is not None:
                 ax.text(
                     0.98,
@@ -80,23 +83,18 @@ def render_trend(spec: figspec.TrendFigureSpec, path: Path) -> Path:
                     transform=ax.get_yaxis_transform(),
                     ha="right",
                     va="bottom",
-                    fontsize=7,
-                    color="0.4",
+                    fontsize=6.8,
+                    color=style.REF_GRAY,
                 )
         ax.set_xscale("log", base=2)
-        ax.set_ylim(0, ax.get_ylim()[1] * 1.08)  # shared zero baseline + headroom
-        ax.set_xlabel("vocabulary size $V$")
-        ax.set_title(panel.label)
-        style.despine(ax)
-    # Plain integer V ticks (256, 512, ...) rather than the log2 axis's default
-    # 2^n powers, so the size axis reads the same as every other figure's.
-    all_vs = sorted(
-        {x for panel in spec.panels for series in panel.series for x in series.xs}
-    )
-    for ax in axes[0]:
+        ax.set_ylim(0, ax.get_ylim()[1] * 1.10)
         ax.set_xticks(all_vs, [str(int(v)) for v in all_vs])
         ax.tick_params(axis="x", which="minor", length=0)
-    axes[0][0].set_ylabel("value")
+        ax.tick_params(axis="both", labelsize=7.2)
+        ax.set_xlabel("vocabulary size $V$", fontsize=7.8)
+        ax.set_title(f"({letters[idx]}) {panel.label}", loc="left", fontsize=8.4)
+        style.despine(ax)
+    axes[0][0].set_ylabel("value", fontsize=8.0)
 
     corpus_handles = [
         Line2D(
@@ -105,7 +103,7 @@ def render_trend(spec: figspec.TrendFigureSpec, path: Path) -> Path:
             color=_CORPUS_COLOR.get(c, "#444444"),
             marker=_CORPUS_MARKER.get(c, "o"),
             linestyle="",
-            markersize=7,
+            markersize=5.5,
             label=CORPUS_LABEL.get(c, c),
         )
         for c in corpora
@@ -114,48 +112,39 @@ def render_trend(spec: figspec.TrendFigureSpec, path: Path) -> Path:
         Line2D(
             [0],
             [0],
-            color="0.3",
+            color=style.MUTED_INK,
             linestyle=_BOUNDARY_STYLE[b],
+            linewidth=1.3,
             label=_BOUNDARY_LABEL[b],
         )
         for b in ("nmb", "mb")
     ]
     fig.legend(
-        handles=corpus_handles,
-        title="corpus",
+        handles=corpus_handles + boundary_handles,
         loc="lower center",
-        bbox_to_anchor=(0.34, 0.0),
-        ncol=len(corpus_handles),
-        fontsize="small",
+        bbox_to_anchor=(0.5, 0.0),
+        ncol=len(corpus_handles) + 2,
+        fontsize=7.3,
+        handletextpad=0.35,
+        columnspacing=1.0,
         frameon=False,
     )
-    fig.legend(
-        handles=boundary_handles,
-        title="boundary",
-        loc="lower center",
-        bbox_to_anchor=(0.72, 0.0),
-        ncol=2,
-        fontsize="small",
-        frameon=False,
-    )
-    fig.tight_layout(rect=(0, 0.16, 1, 1))
+    fig.tight_layout(rect=(0, 0.11, 1, 1), w_pad=1.0)
     return _save(fig, path)
 
 
 def render_interaction(spec: figspec.InteractionSpec, path: Path) -> Path:
-    """Render the algorithm×boundary interaction (NMB − MB) vs ``V`` per corpus.
-
-    Each panel is one contrast; within it the signed interaction term is drawn
-    against ``V`` as one colour+marker line per corpus (the same cross-``V``
-    palette the trend figure uses), with sign read off the zero baseline. The
-    panels share the ``V`` axis, so the size labels are drawn once at the
-    bottom rather than repeated, rotated, under all three.
-    """
+    """Render the algorithm×boundary interaction (NMB − MB) as a 1×N strip."""
     n = max(len(spec.panels), 1)
-    fig, axes = plt.subplots(n, 1, figsize=(6.8, 1.9 * n), sharex=True, squeeze=False)
+    fig, axes = plt.subplots(
+        1, n, figsize=(style.PAGE_WIDTH, 2.38), sharex=True, squeeze=False
+    )
     corpora: list[str] = []
     vocab_sizes: set[int] = set()
-    for ax, panel in zip(axes[:, 0], spec.panels, strict=False):
+    letters = "abcdefghij"
+    for idx, (ax, panel) in enumerate(zip(axes[0], spec.panels, strict=False)):
+        ax.set_axisbelow(True)
+        ax.grid(axis="y", color=style.GRID_GRAY, lw=0.55, zorder=0)
         by_corpus: dict[str, list[figspec.InteractionBar]] = {}
         for bar in panel.bars:
             by_corpus.setdefault(bar.corpus, []).append(bar)
@@ -169,23 +158,28 @@ def render_interaction(spec: figspec.InteractionSpec, path: Path) -> Path:
                 [b.term for b in pts],
                 color=_CORPUS_COLOR.get(corpus, "#444444"),
                 marker=_CORPUS_MARKER.get(corpus, "o"),
+                markersize=4.5,
+                linewidth=1.35,
                 linestyle="-",
                 label="_nolegend_",
             )
-        ax.axhline(0.0, color="0.3", linewidth=0.8)
-        # Symmetric-ish limits that always include the zero baseline, so a
-        # near-zero panel is not autoscaled into looking large.
+        ax.axhline(0.0, color="#475569", linewidth=0.8, zorder=1)
         terms = [bar.term for bar in panel.bars] + [0.0]
         lo, hi = min(terms), max(terms)
-        pad = 0.12 * ((hi - lo) or 1.0)
+        pad = 0.14 * ((hi - lo) or 1.0)
         ax.set_ylim(lo - pad, hi + pad)
         ax.set_xscale("log", base=2)
-        ax.set_ylabel(f"$\\Delta$ {panel.label}")
+        ax.set_title(
+            f"({letters[idx]}) $\\Delta$ {panel.label}", loc="left", fontsize=8.4
+        )
+        ax.tick_params(axis="both", labelsize=7.2)
+        ax.set_xlabel("vocabulary size $V$", fontsize=7.8)
         style.despine(ax)
     vs = sorted(vocab_sizes)
-    axes[-1, 0].set_xticks(vs, [str(v) for v in vs])
-    axes[-1, 0].tick_params(axis="x", which="minor", length=0)
-    axes[-1, 0].set_xlabel("vocabulary size $V$")
+    for ax in axes[0]:
+        ax.set_xticks(vs, [str(v) for v in vs])
+        ax.tick_params(axis="x", which="minor", length=0)
+    axes[0][0].set_ylabel("NMB $-$ MB", fontsize=8.0)
     corpus_handles = [
         Line2D(
             [0],
@@ -193,21 +187,22 @@ def render_interaction(spec: figspec.InteractionSpec, path: Path) -> Path:
             color=_CORPUS_COLOR.get(c, "#444444"),
             marker=_CORPUS_MARKER.get(c, "o"),
             linestyle="",
-            markersize=7,
+            markersize=5.5,
             label=CORPUS_LABEL.get(c, c),
         )
         for c in corpora
     ]
     fig.legend(
         handles=corpus_handles,
-        title="corpus",
         loc="lower center",
         bbox_to_anchor=(0.5, 0.0),
         ncol=len(corpus_handles),
-        fontsize="small",
+        fontsize=7.3,
+        handletextpad=0.35,
+        columnspacing=1.2,
         frameon=False,
     )
-    fig.tight_layout(rect=(0, 0.08, 1, 1))
+    fig.tight_layout(rect=(0, 0.11, 1, 1), w_pad=1.0)
     return _save(fig, path)
 
 

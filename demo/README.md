@@ -15,12 +15,13 @@ short_description: How BPE and Unigram-LM carve up chemistry SMILES differently
 
 An interactive view of the paper ("Where to cut, how deep: BPE and Unigram-LM on
 chemistry SMILES"). For a molecule, it aligns both arms on the shared glyph
-stream and surfaces the paper's three contrasts live: **membership** (the two
-arms learn near-disjoint multi-glyph vocabularies, small Jaccard),
-**granularity** (Unigram-LM stays near-atomic and emits more tokens; BPE packs
-more glyphs per token), and **compatibility** (they agree on *where* to cut but
-differ in *how deeply* - the disagreement is nesting, so BPE's parse is usually a
-strict coarsening of Unigram-LM's). The nesting diagram draws exactly this.
+stream and surfaces the paper's three contrasts live: **membership** (moderate
+type-level Jaccard with high token-weighted overlap on the shared backbone),
+**granularity** (Unigram-LM emits slightly more tokens than BPE on average; BPE
+packs more glyphs per token), and **compatibility** (they agree on *where* to cut
+but differ in *how deeply* - the disagreement is nesting, so BPE's parse is
+usually a strict coarsening of Unigram-LM's). The nesting diagram draws exactly
+this.
 
 Runs on **free CPU** (no GPU, no `torch`, no `smirk`/Rust): the tokenizers are
 re-implemented in pure Python and validated byte-faithful against smirk.

@@ -24,8 +24,8 @@
     "verified_by_construction": true
   },
   "corpus": "coconut",
-  "delta_entropy_per_glyph": 0.008995117468151485,
-  "delta_entropy_per_molecule": 0.7178638752421534,
+  "delta_entropy_per_glyph": 0.02547135525128336,
+  "delta_entropy_per_molecule": 2.0327656479302707,
   "extras_kind": null,
   "extras_label": null,
   "missing_arm": null,
@@ -38,20 +38,20 @@
     "bootstrap_seed": 1462259759,
     "boundary": "mb",
     "cell_id": "coconut__smirk_unigram_v1024_mb",
-    "entropy_per_glyph": 0.008995117468151485,
+    "entropy_per_glyph": 0.02547135525128336,
     "entropy_per_glyph_ci": [
-      0.008808587853988602,
-      0.009175751935056617
+      0.0252078504692117,
+      0.025712950508184326
     ],
     "entropy_per_molecule_ci": [
-      0.7030263886335082,
-      0.7316998072271335
+      2.013963829542901,
+      2.0511082893362746
     ],
-    "entropy_per_molecule_mean": 0.7178638752421534,
+    "entropy_per_molecule_mean": 2.0327656479302707,
     "eval_split_sha": "146cff0ba752459c61ed0bb687b06d73",
     "n_molecules": 36753,
     "n_resamples": 1000,
-    "total_entropy_nats": 26383.651006774864,
+    "total_entropy_nats": 74710.23585838123,
     "total_glyphs": 2933108,
     "training_corpus_sha": "178da507a91243087b03cbd8e9c67409",
     "verified_by_construction": false

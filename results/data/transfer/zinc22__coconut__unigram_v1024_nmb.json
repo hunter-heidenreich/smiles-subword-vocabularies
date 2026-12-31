@@ -5,17 +5,17 @@
   "eval_corpus": "coconut",
   "eval_split_sha": "146cff0ba752459c61ed0bb687b06d73",
   "fertility_ci": [
-    75.68810709329851,
-    76.77865752455583
+    56.60120262291514,
+    57.42793785541316
   ],
-  "fertility_mean": 76.25078224906811,
-  "glyphs_per_token_mean": 1.0466246438377917,
+  "fertility_mean": 57.02908606100182,
+  "glyphs_per_token_mean": 1.399390264266528,
   "is_diagonal": false,
   "n_molecules": 36753,
   "n_resamples": 1000,
   "oov_molecule_rate": 0.0,
   "oov_token_rate": 0.0,
-  "total_tokens": 2802445,
+  "total_tokens": 2095990,
   "train_corpus": "zinc22",
   "train_corpus_sha": "2604e603ded8e77654016cd7b3f38cec",
   "vocab_size": 1024

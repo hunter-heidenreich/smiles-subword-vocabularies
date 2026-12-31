@@ -24,7 +24,7 @@
     "training_corpus_sha": "e57489e8f72b2f5474a63e209b526199"
   },
   "corpus": "zinc22",
-  "delta_absorbed": 0.27566683985242857,
+  "delta_absorbed": 0.025465888768974487,
   "delta_cross_chunk": 0.0,
   "extras_kind": "size_matched",
   "extras_label": "700k",
@@ -35,10 +35,10 @@
   "tier": "extras_size_matched",
   "unigram": {
     "absorbed_ci": [
-      0.7239607818399361,
-      0.7243097047337574
+      0.9742551264536493,
+      0.97440298237484
     ],
-    "absorbed_fraction": 0.7241281769466822,
+    "absorbed_fraction": 0.9743291280301363,
     "arm": "unigram",
     "bootstrap_seed": 2553612830,
     "boundary": "mb",
@@ -49,7 +49,7 @@
     ],
     "cross_chunk_fraction": 0.0,
     "eval_split_sha": "730dc2ddc8c4edd981244fa27433a1ea",
-    "n_absorbed": 10506018,
+    "n_absorbed": 14136060,
     "n_chunks": 14508506,
     "n_cross_chunk_total": 0,
     "n_molecules": 499545,

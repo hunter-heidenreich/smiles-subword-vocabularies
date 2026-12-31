@@ -21,11 +21,10 @@
   "corpus": "zinc22",
   "extras_kind": "size_matched",
   "extras_label": "700k",
-  "jaccard": 0.3414225941422594,
-  "jaccard_minus_struct": 0.22906304358046164,
-  "jaccard_struct": 0.11235955056179775,
+  "jaccard": 0.3957367933271548,
+  "jaccard_minus_struct": 0.007369063496010297,
+  "jaccard_struct": 0.3883677298311445,
   "missing_arm": null,
-  "near_reference_threshold": false,
   "pair_key": "zinc22__v1024_nmb__size_matched_700k",
   "pair_status": "matched",
   "schema_version": 2,
@@ -36,28 +35,28 @@
     "boundary": "nmb",
     "cell_id": "zinc22__smirk_unigram_v1024_nmb_sizematched_700k",
     "eval_split_sha": "730dc2ddc8c4edd981244fa27433a1ea",
-    "n_bracket_internal": 0,
+    "n_bracket_internal": 13,
     "n_distinct_bracket_chunks": 19,
     "n_distinct_nonbracket_chunks": 2039,
     "n_held_out_molecules": 499545,
-    "n_multi_subwords": 736,
+    "n_multi_subwords": 639,
     "n_resamples": 1000,
-    "n_structural": 235,
-    "n_unseen": 501,
+    "n_structural": 626,
+    "n_unseen": 0,
     "nonbracket_cap_bound": false,
-    "total_emitted_multi": 198788,
+    "total_emitted_multi": 4025922,
     "training_corpus_sha": "e57489e8f72b2f5474a63e209b526199"
   },
   "unpaired_reason": null,
   "vocab_size": 1024,
-  "weighted_jaccard": 0.018238854528489157,
+  "weighted_jaccard": 0.835030816101738,
   "weighted_jaccard_ci": [
-    0.01814562296715308,
-    0.018328554138675845
+    0.8346134938086998,
+    0.8354642517942843
   ],
-  "weighted_jaccard_struct": 0.022468742871662818,
+  "weighted_jaccard_struct": 0.8013365074743495,
   "weighted_jaccard_struct_ci": [
-    0.022353825348237974,
-    0.02258139985855065
+    0.8008765757964144,
+    0.8018204675085017
   ]
 }

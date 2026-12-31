@@ -58,14 +58,14 @@
   <h1>Where to cut, how deep: BPE vs Unigram-LM on SMILES</h1>
   <p class="lede">
     Two tokenizers trained on the <b>same</b> molecules, the <b>same</b> OpenSMILES
-    glyph base, and the <b>same</b> target vocabulary size learn
-    <b>near-disjoint</b> multi-glyph vocabularies (the Jaccard below). Yet they
-    largely agree on <b>where</b> to cut and differ in <b>how deeply</b>:
-    Unigram-LM stays near-atomic and emits more tokens, while BPE merges further
-    along the <i>same</i> cut skeleton, so BPE's segmentation is usually a
-    <b>strict coarsening</b> of Unigram-LM's. The diagram aligns both arms on the
-    shared glyph stream (Unigram-LM above, BPE below); a filled box is a learned
-    multi-glyph piece, a hollow box a single base glyph.
+    glyph base, and the <b>same</b> target vocabulary size share the high-frequency
+    chemical backbone while diverging in the vocabulary tail (type-level Jaccard
+    below). They largely agree on <b>where</b> to cut and differ mainly in
+    <b>how deeply</b>: Unigram-LM emits slightly more tokens than BPE, while BPE
+    merges further along the <i>same</i> cut skeleton, so BPE's segmentation is
+    usually a <b>strict coarsening</b> of Unigram-LM's. The diagram aligns both
+    arms on the shared glyph stream (Unigram-LM above, BPE below); a filled box is
+    a learned multi-glyph piece, a hollow box a single base glyph.
   </p>
 
   <div class="controls">

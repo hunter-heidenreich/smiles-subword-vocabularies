@@ -2,7 +2,13 @@
 
 **Status:** complete — landed at the production pin `vtc-2026-05-24` (commit
 `c2ee070`). This is the version recorded in `pyproject.toml` and
-`data/MANIFEST.yaml` and used for every measurement in the paper.
+`data/MANIFEST.yaml`. In **v2**, the BPE arm and native `UnigramModel` Viterbi
+inference continue to run on this Smirk fork, while Unigram-LM **training**
+(EM/pruning) moves to exact-seeded C++ `SentencePiece` (`sentencepiece==0.2.3`,
+`src/smiles_subword/tokenize/adapters/_sp_unigram.py`) via
+`seed_sentencepieces_file`. The fork's HuggingFace `UnigramTrainer` delegation
+is retained behind `backend="hf_fork"` solely to reproduce the v1 diagnostic
+comparison.
 **Owner:** Hunter Heidenreich
 
 The study needs one tokenizer engine that hosts **both** trainer arms — BPE
@@ -68,12 +74,17 @@ until #2070 lands in a stock `tokenizers` release, at which point `smirk` can
 revert to the crates.io crate. No other `Cargo.toml` pins are changed
 (`pyo3 = "^0.27"`, …).
 
-The Unigram arm delegates its EM/pruning to HuggingFace's `UnigramTrainer`
-rather than a native reimplementation: HuggingFace `tokenizers` is a faithful
-SentencePiece port whose only behavioral prune divergence (per-piece
-alternatives, HF PR #2070) is inert on SMILES, so a native trainer would carry
-maintenance cost for no observable benefit on Smirk's domain. The settable knobs
-forward to the HuggingFace builder.
+The v1 Unigram arm delegated its EM/pruning to HuggingFace's `UnigramTrainer`
+(`make_seed_sentence_pieces` in `tokenizers/src/models/unigram/trainer.rs`).
+During the v2 audit, that seed-extraction stage was found to weight 1-glyph
+characters by corpus token count while counting multi-glyph suffix-array seeds
+over unique chunks unweighted, starving frequent digrams such as `=O` and `cc`
+on large corpora. In v2, Unigram-LM training instead writes exact count-weighted
+multi-glyph substring seeds into `seed_sentencepieces_file` and runs C++
+`SentencePiece` (`sentencepiece==0.2.3`), bypassing both the HF seed-weighting
+bug and `libsais` prefix-truncation artifacts in `sentencepiece==0.2.3`, then
+loads the finalized vocabulary back into Smirk's native `UnigramModel` for
+Viterbi inference.
 
 This repo pins the Smirk fork in `pyproject.toml`
 (`[tool.uv.sources]` git `tag = "vtc-2026-05-24"`, bound `smirk>=0.2.0,<0.3`)

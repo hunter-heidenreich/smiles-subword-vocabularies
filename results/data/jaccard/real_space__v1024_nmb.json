@@ -21,11 +21,10 @@
   "corpus": "real_space",
   "extras_kind": null,
   "extras_label": null,
-  "jaccard": 0.10526315789473684,
-  "jaccard_minus_struct": 0.014261112904961779,
-  "jaccard_struct": 0.09100204498977506,
+  "jaccard": 0.34367726920093095,
+  "jaccard_minus_struct": 0.003818224565065642,
+  "jaccard_struct": 0.3398590446358653,
   "missing_arm": null,
-  "near_reference_threshold": false,
   "pair_key": "real_space__v1024_nmb",
   "pair_status": "matched",
   "schema_version": 2,
@@ -36,28 +35,28 @@
     "boundary": "nmb",
     "cell_id": "real_space__smirk_unigram_v1024_nmb",
     "eval_split_sha": "6cbe68f87c92fb2a253f536715b5ec69",
-    "n_bracket_internal": 0,
+    "n_bracket_internal": 12,
     "n_distinct_bracket_chunks": 19,
     "n_distinct_nonbracket_chunks": 4904,
     "n_held_out_molecules": 1000352,
-    "n_multi_subwords": 267,
+    "n_multi_subwords": 865,
     "n_resamples": 1000,
-    "n_structural": 209,
-    "n_unseen": 58,
+    "n_structural": 853,
+    "n_unseen": 0,
     "nonbracket_cap_bound": false,
-    "total_emitted_multi": 53972,
+    "total_emitted_multi": 8813024,
     "training_corpus_sha": "140534c1544cd9f2ce760709417f23dd"
   },
   "unpaired_reason": null,
   "vocab_size": 1024,
-  "weighted_jaccard": 0.0018404119987282129,
+  "weighted_jaccard": 0.7781714540433347,
   "weighted_jaccard_ci": [
-    0.001820756087498683,
-    0.0018595591464436768
+    0.7778568877450117,
+    0.7784752496104062
   ],
-  "weighted_jaccard_struct": 0.0020482108402856817,
+  "weighted_jaccard_struct": 0.7562275356215871,
   "weighted_jaccard_struct_ci": [
-    0.0020264416952476545,
-    0.002069624673069056
+    0.7558967947176917,
+    0.7565533858763299
   ]
 }

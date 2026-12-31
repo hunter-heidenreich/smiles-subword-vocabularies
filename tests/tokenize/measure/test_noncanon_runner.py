@@ -8,6 +8,7 @@ from rdkit import Chem
 from smiles_subword.tokenize.adapters.smirk import SmirkAdapter
 from smiles_subword.tokenize.measure import _cells
 from smiles_subword.tokenize.measure.noncanon.runner import (
+    _sample_test_split,
     explicit_h,
     kekulized,
     openbabel_available,
@@ -141,3 +142,32 @@ class TestOrbitPass:
         assert rec.pair_status == "matched"
         # identical atomic tokenizers -> the cross-arm gap ratio is 1.
         assert rec.gap_canon == pytest.approx(1.0)
+
+
+class TestSampling:
+    def test_sample_covers_full_stream_and_is_deterministic(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        rows = [f"C{'C' * (i % 5)}" for i in range(500)]
+        monkeypatch.setattr(_cells, "iter_smiles_from_parquet", lambda *_a: iter(rows))
+        s1 = _sample_test_split("pubchem", limit=20, seed=42)
+        s2 = _sample_test_split("pubchem", limit=20, seed=42)
+        assert s1 == s2
+        assert len(s1) == 20
+
+        # Ensure sampling reaches beyond the first `limit` rows of the stream.
+        indexed = [str(i) for i in range(500)]
+        monkeypatch.setattr(
+            _cells, "iter_smiles_from_parquet", lambda *_a: iter(indexed)
+        )
+        picks = [int(x) for x in _sample_test_split("pubchem", limit=20, seed=42)]
+        assert max(picks) >= 20
+
+    def test_sample_returns_all_when_limit_exceeds_stream(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        monkeypatch.setattr(
+            _cells, "iter_smiles_from_parquet", lambda *_a: iter(_FIXTURE_SMILES)
+        )
+        assert _sample_test_split("pubchem", limit=50, seed=42) == _FIXTURE_SMILES
+        assert _sample_test_split("pubchem", limit=0, seed=42) == []

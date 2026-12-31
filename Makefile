@@ -101,6 +101,7 @@ tables: ## Deposit-derived tables -> results/tables (from results/data)
 	$(PY) $(RESULTS_BUILD)/build_results_tables.py
 	$(PY) $(RESULTS_BUILD)/table_ood_eval.py
 	$(PY) $(RESULTS_BUILD)/table_transfer.py
+	$(PY) $(RESULTS_BUILD)/table_backend_erratum.py
 
 .PHONY: figures
 figures: ## Deposit-derived figures -> results/figures (needs the figures extra)
@@ -114,6 +115,7 @@ figures: ## Deposit-derived figures -> results/figures (needs the figures extra)
 	$(PY) $(RESULTS_BUILD)/figure_sensitivity_curves.py
 	$(PY) $(RESULTS_BUILD)/figure_interaction_surfaces.py
 	$(PY) $(RESULTS_BUILD)/figure_overlap_strip.py
+	$(PY) $(RESULTS_BUILD)/figure_backend_erratum.py
 
 .PHONY: tables-artifacts
 tables-artifacts: ## Tokenizer-artifact-derived tables (needs the trained-tokenizer bundle)
@@ -291,7 +293,7 @@ audit: ## Full audit: F95 + determinism + scaffold-retrain, over grid AND extras
 	# (confirm_grid_cell_f95.py covers the grid only).
 	$(PY) $(SCRIPTS)/tokenize/dispatch_extras_cell.py --confirm-f95 --all
 	# Robustness-extras audit summaries (seed-cap / prune-schedule /
-	# merge-exhaustion) for Table A6, derived from the trained extras tokenizers.
+	# merge-exhaustion) for Table A14, derived from the trained extras tokenizers.
 	$(PY) $(SCRIPTS)/audit/build_extras_audits.py
 
 .PHONY: measure

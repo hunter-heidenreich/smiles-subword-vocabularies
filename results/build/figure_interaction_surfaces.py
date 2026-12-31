@@ -5,8 +5,8 @@ Reads the deposited sensitivity report
 interactions as heatmaps of the cross-arm vocabulary overlap ``J``: (A)
 sub-iterations × shrinking factor, (B) max piece length × V, (C) max piece
 length × corpus typology, and (D) BPE merge frequency × Unigram max piece
-length. Every cell annotates its ``J``; the whole grid staying near-disjoint is
-the "robust under joint perturbation" gestalt.
+length. Every cell annotates its ``J``; the grid stays in a moderate
+band across joint perturbations.
 Standalone; run with::
 
     uv run python results/build/figure_interaction_surfaces.py
@@ -32,10 +32,9 @@ HERE = Path(__file__).resolve().parent
 DATA = HERE.parent / "data" / "sensitivity" / "sensitivity_report.json"
 OUT = RESULTS_FIGURES_DIR / "interaction_surfaces.pdf"
 
-# Colorbar ceiling: a fixed bound just above the highest observed cell
-# (J peaks at ~0.29 at the shortest-piece corner), so the color scale spans the
-# data range rather than being keyed to any external reference.
-J_VMAX = 0.3
+# Colorbar ceiling: fixed bound above the highest observed interaction cell
+# (J peaks near 0.41) so the shared viridis scale stays comparable across panels.
+J_VMAX = 0.55
 
 _TYPOLOGY = {0.0: "PubChem", 1.0: "ZINC-22", 2.0: "COCONUT"}
 
@@ -98,10 +97,12 @@ def main() -> int:
     report = json.loads(DATA.read_text())
 
     style.apply_base_style()
-    plt.rcParams.update({"font.size": 8})  # denser 2x2 heatmap grid than the base
-    fig, axes = plt.subplots(2, 2, figsize=(7.4, 5.2), layout="constrained")
+    plt.rcParams.update({"font.size": 7.6, "axes.linewidth": 0.5})
+    fig, axes = plt.subplots(
+        2, 2, figsize=(style.PAGE_WIDTH, 4.35), layout="constrained"
+    )
 
-    cmap = mpl.colormaps["viridis"]
+    cmap = mpl.colormaps["YlGnBu"]
     for ax, (name, title, xlabel, ylabel, yfmt) in zip(axes.flat, PANELS, strict=True):
         grid, xs, ys = _grid(report["interactions"][name]["points"])
         im = ax.imshow(
@@ -109,9 +110,10 @@ def main() -> int:
         )
         ax.set_xticks(range(len(xs)), [f"{x:g}" for x in xs])
         ax.set_yticks(range(len(ys)), [yfmt(y) for y in ys])
-        ax.set_xlabel(xlabel)
-        ax.set_ylabel(ylabel)
-        ax.set_title(title, fontsize=7.5)
+        ax.tick_params(axis="both", labelsize=7.0, width=0.5, length=2.5)
+        ax.set_xlabel(xlabel, fontsize=7.6)
+        ax.set_ylabel(ylabel, fontsize=7.6)
+        ax.set_title(title, loc="left", fontsize=8.4)
         for yi in range(len(ys)):
             for xi in range(len(xs)):
                 v = grid[yi][xi]
@@ -123,12 +125,13 @@ def main() -> int:
                         ha="center",
                         va="center",
                         color=_text_color(cmap, v / J_VMAX),
-                        fontsize=6,
+                        fontsize=6.8,
                     )
-    # One shared colorbar for the whole grid: all four panels use the same
-    # 0-J_VMAX viridis scale, so per-panel bars were four copies of one legend.
-    cbar = fig.colorbar(im, ax=axes, fraction=0.046, pad=0.02, aspect=40)
-    cbar.set_label("$J$")
+    cbar = fig.colorbar(im, ax=axes, fraction=0.042, pad=0.02, aspect=38)
+    for spine in cbar.ax.spines.values():
+        spine.set_linewidth(0.5)
+    cbar.ax.tick_params(labelsize=7.0, width=0.5)
+    cbar.set_label("$J$", fontsize=8.0)
     fig.savefig(OUT, bbox_inches="tight", metadata={"CreationDate": None})
     print(f"wrote {OUT}")
     return 0

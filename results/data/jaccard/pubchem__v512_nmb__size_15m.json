@@ -21,11 +21,10 @@
   "corpus": "pubchem",
   "extras_kind": "size_sweep",
   "extras_label": "15m",
-  "jaccard": 0.08422664624808576,
-  "jaccard_minus_struct": -0.014134009489619154,
-  "jaccard_struct": 0.09836065573770492,
+  "jaccard": 0.33584905660377357,
+  "jaccard_minus_struct": 0.011711125569290826,
+  "jaccard_struct": 0.32413793103448274,
   "missing_arm": null,
-  "near_reference_threshold": false,
   "pair_key": "pubchem__v512_nmb__size_15m",
   "pair_status": "matched",
   "schema_version": 2,
@@ -36,28 +35,28 @@
     "boundary": "nmb",
     "cell_id": "pubchem__smirk_unigram_v512_nmb_size_15m",
     "eval_split_sha": "7c52af1451b2e5c900acfc6d6f012489",
-    "n_bracket_internal": 62,
+    "n_bracket_internal": 89,
     "n_distinct_bracket_chunks": 1251,
     "n_distinct_nonbracket_chunks": 53304,
     "n_held_out_molecules": 999289,
     "n_multi_subwords": 353,
     "n_resamples": 1000,
-    "n_structural": 291,
+    "n_structural": 264,
     "n_unseen": 0,
     "nonbracket_cap_bound": false,
-    "total_emitted_multi": 1201199,
+    "total_emitted_multi": 8224450,
     "training_corpus_sha": "cbea5c9831645febfe6f4a14f8940c4d"
   },
   "unpaired_reason": null,
   "vocab_size": 512,
-  "weighted_jaccard": 0.023224680681252045,
+  "weighted_jaccard": 0.5680176928070811,
   "weighted_jaccard_ci": [
-    0.02313077249648316,
-    0.023309302472452345
+    0.5675295673943829,
+    0.5684943904511414
   ],
-  "weighted_jaccard_struct": 0.02556983450211245,
+  "weighted_jaccard_struct": 0.536645936771005,
   "weighted_jaccard_struct_ci": [
-    0.02546863132466633,
-    0.025662160802641328
+    0.5361140118026668,
+    0.5371379300714068
   ]
 }

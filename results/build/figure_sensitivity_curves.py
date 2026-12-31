@@ -32,11 +32,11 @@ OUT = RESULTS_FIGURES_DIR / "sensitivity_curves.pdf"
 
 # Display order, axis label, and whether the rung ladder is geometric (log x).
 KNOBS = [
-    ("mpl", "Unigram max piece length", True),
-    ("seed", "Unigram seed pool", True),
-    ("subiter", "Unigram sub-iterations", False),
-    ("shrink", "Unigram shrinking factor", False),
-    ("minfreq", "BPE merge frequency", False),
+    ("mpl", "Max piece\nlength", True, "cap"),
+    ("seed", "Seed\npool", True, "pool size"),
+    ("subiter", "EM sub-\niterations", False, "iterations"),
+    ("shrink", "Shrinking\nfactor", False, "factor"),
+    ("minfreq", "BPE merge\nfreq.", False, "min freq."),
 ]
 J_COLOR = style.OVERLAP_COLOR
 F_COLOR = style.GAP_COLOR
@@ -57,45 +57,47 @@ def main() -> int:
     report = json.loads(DATA.read_text())
 
     style.apply_base_style()
-    plt.rcParams.update({"font.size": 8})  # denser 2xN grid than the base
     n = len(KNOBS)
-    fig, axes = plt.subplots(2, n, figsize=(2.0 * n, 3.4), sharex="col", sharey="row")
+    fig, axes = plt.subplots(
+        2, n, figsize=(style.PAGE_WIDTH, 2.75), sharex="col", sharey="row"
+    )
 
-    # J and rel|Δf| are the same quantity across all panels, so share one
-    # y-scale per row (global max) rather than autoscaling each panel
-    # independently, which would draw the rising and flat knobs at different
-    # scales and make the row visually non-comparable.
     all_j, all_f = [], []
-    for knob, _, _ in KNOBS:
+    for knob, _, _, _ in KNOBS:
         _, js, fs, _ = _curve(report, knob)
         all_j += js
         all_f += fs
     j_top, f_top = max(all_j) + 0.08, max(all_f) + 0.06
 
-    for col, (knob, label, log_x) in enumerate(KNOBS):
+    for col, (knob, label, log_x, xlabel) in enumerate(KNOBS):
         xs, js, fs, default_x = _curve(report, knob)
         ax_j, ax_f = axes[0][col], axes[1][col]
         style.despine(ax_j)
         style.despine(ax_f)
+        for ax in (ax_j, ax_f):
+            ax.set_axisbelow(True)
+            ax.grid(axis="y", color=style.GRID_GRAY, lw=0.55, zorder=0)
 
-        ax_j.plot(xs, js, "o-", color=J_COLOR, ms=3, lw=1.2)
-        ax_j.axvline(default_x, color="0.8", lw=0.8, zorder=0)
+        ax_j.plot(xs, js, "o-", color=J_COLOR, ms=3.5, lw=1.25)
+        ax_j.axvline(default_x, color=style.CONNECTOR_GRAY, lw=0.8, ls=":", zorder=0)
         ax_j.set_ylim(-0.03, j_top)
-        ax_j.set_title(label, fontsize=7.5)
+        ax_j.set_title(label, fontsize=7.6)
 
-        ax_f.plot(xs, fs, "s-", color=F_COLOR, ms=3, lw=1.2)
-        ax_f.axvline(default_x, color="0.8", lw=0.8, zorder=0)
+        ax_f.plot(xs, fs, "s-", color=F_COLOR, ms=3.5, lw=1.25)
+        ax_f.axvline(default_x, color=style.CONNECTOR_GRAY, lw=0.8, ls=":", zorder=0)
         ax_f.set_ylim(-0.02, f_top)
-        ax_f.set_xlabel(label.split(" ", 1)[1] if " " in label else label, fontsize=7)
+        ax_f.set_xlabel(xlabel, fontsize=7.2)
 
+        ax_j.tick_params(axis="both", labelsize=6.8)
+        ax_f.tick_params(axis="both", labelsize=6.8)
         if log_x:
             ax_j.set_xscale("log")
             ax_f.set_xscale("log")
         if col == 0:
-            ax_j.set_ylabel(r"$J$ (overlap)")
-            ax_f.set_ylabel(r"$\mathrm{rel}|\Delta f|$")
+            ax_j.set_ylabel(r"$J$ (overlap)", fontsize=8.0)
+            ax_f.set_ylabel(r"$\mathrm{rel}|\Delta f|$", fontsize=8.0)
 
-    fig.tight_layout(pad=0.4)
+    fig.tight_layout(pad=0.45, w_pad=0.6)
     fig.savefig(OUT, bbox_inches="tight", metadata={"CreationDate": None})
     print(f"wrote {OUT}")
     return 0

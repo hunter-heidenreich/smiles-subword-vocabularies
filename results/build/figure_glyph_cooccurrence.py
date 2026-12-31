@@ -119,10 +119,17 @@ def main() -> int:
         ),
     }
 
-    # Restrict to core glyphs active in any cell so each axis is dense and every
-    # glyph can carry its own tick label.
+    # Keep the top 25 most active core glyphs plus bracket delimiters [ ].
     union = sum(m.sum(0) + m.sum(1) for m in cells.values())
-    active = [i for i in range(n) if union[i] > 0]
+    ranked = sorted(
+        (i for i in range(n) if union[i] > 0),
+        key=lambda i: (-float(union[i]), i),
+    )
+    top_set = set(ranked[:25])
+    for bracket in ("[", "]"):
+        if bracket in idx and union[idx[bracket]] > 0:
+            top_set.add(idx[bracket])
+    active = sorted(top_set)
     aset = set(active)
     sub = {k: m[np.ix_(active, active)] for k, m in cells.items()}
     sublabels = [order[i] for i in active]
@@ -134,23 +141,18 @@ def main() -> int:
         if present:
             aspans.append((name, min(present), max(present) + 1))
 
-    # Empty cells (no adjacency in either arm) render as a light grey, distinct
-    # from any in-scale colour -- in particular from the RdBu near-white that a
-    # genuine log2 ratio of ~0 (equal counts) takes in the diverging panel, which
-    # a white "bad" colour would be indistinguishable from.
-    empty_grey = "0.82"
+    empty_grey = "#E2E8F0"
     seq = mpl.cm.magma_r.copy()
     seq.set_bad(empty_grey)
-    # Diverging polarity follows the arm palette (blue=BPE, vermillion=UL): the
-    # positive log2 end (BPE-heavier) is blue and the negative (UL-heavier) red,
-    # so the ratio panel never inverts the arm hues used everywhere else.
     div = mpl.cm.RdBu.copy()
     div.set_bad(empty_grey)
     vmax = max(m.max() for m in sub.values())
     lognorm = LogNorm(vmin=1, vmax=vmax)
     dnorm = TwoSlopeNorm(vcenter=0, vmin=-6, vmax=6)
 
-    fig, axes = plt.subplots(2, 3, figsize=(13.5, 9.8), constrained_layout=True)
+    fig, axes = plt.subplots(
+        2, 3, figsize=(style.PAGE_WIDTH, 5.15), constrained_layout=True
+    )
     seq_im = div_im = None
     for ri, bnd in enumerate(("nmb", "mb")):
         b, u = sub[(bnd, "BPE")], sub[(bnd, "UL")]
@@ -167,51 +169,63 @@ def main() -> int:
                 seq_im = im
             else:
                 div_im = im
-            ax.set_title(f"{bnd.upper()} — {label}", fontsize=10, fontweight="bold")
+            ax.set_title(
+                f"{bnd.upper()} — {label}",
+                fontsize=7.6,
+                fontweight="bold",
+                color=style.INK,
+            )
+            for spine in ax.spines.values():
+                spine.set_linewidth(0.5)
+                spine.set_edgecolor(style.MUTED_INK)
             for _, lo, hi in aspans:
                 for p in (lo, hi):
-                    ax.axhline(p - 0.5, color="0.5", lw=0.6)
-                    ax.axvline(p - 0.5, color="0.5", lw=0.6)
+                    ax.axhline(p - 0.5, color=style.MUTED_INK, lw=0.45)
+                    ax.axvline(p - 0.5, color=style.MUTED_INK, lw=0.45)
             ax.set_xticks(range(len(active)))
             ax.set_xticklabels(
-                sublabels, fontsize=5, rotation=90, family="monospace", parse_math=False
+                sublabels,
+                fontsize=4.7,
+                rotation=90,
+                family="monospace",
+                parse_math=False,
             )
             ax.set_yticks(range(len(active)))
             ax.set_yticklabels(
-                sublabels, fontsize=5, family="monospace", parse_math=False
+                sublabels, fontsize=4.7, family="monospace", parse_math=False
             )
+            ax.tick_params(axis="both", length=1.8, width=0.4, pad=1.5)
             if ci == 0:
-                ax.set_ylabel("first glyph", fontsize=8)
+                ax.set_ylabel("first glyph", fontsize=7.4)
             if ri == 1:
-                ax.set_xlabel("second glyph", fontsize=8)
+                ax.set_xlabel("second glyph", fontsize=7.4)
 
-    fig.colorbar(
+    cb1 = fig.colorbar(
         seq_im,
         ax=axes[:, :2],
         orientation="horizontal",
         location="bottom",
-        fraction=0.05,
-        pad=0.06,
-        aspect=50,
+        fraction=0.055,
+        pad=0.04,
+        aspect=42,
         label="adjacent-pair count (log)",
     )
-    fig.colorbar(
+    cb2 = fig.colorbar(
         div_im,
         ax=axes[:, 2],
         orientation="horizontal",
         location="bottom",
-        fraction=0.05,
-        pad=0.06,
-        aspect=25,
+        fraction=0.055,
+        pad=0.04,
+        aspect=22,
         label=r"$\log_2$(BPE / Unigram-LM)",
     )
-    fig.suptitle(
-        f"Base-glyph adjacency within learned multi-glyph pieces "
-        f"(PubChem $V$={V}, core backbone glyphs)",
-        fontsize=13,
-        fontweight="bold",
-    )
-    fig.savefig(OUT, metadata=_SAVE_METADATA)
+    for cb in (cb1, cb2):
+        cb.ax.tick_params(labelsize=6.8, width=0.45)
+        cb.set_label(cb.ax.get_xlabel(), fontsize=7.2)
+        for sp in cb.ax.spines.values():
+            sp.set_linewidth(0.45)
+    fig.savefig(OUT, bbox_inches="tight", pad_inches=0.04, metadata=_SAVE_METADATA)
     plt.close(fig)
     print(f"[cooccurrence] wrote {OUT}")
     return 0

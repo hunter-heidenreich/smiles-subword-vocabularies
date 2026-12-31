@@ -487,6 +487,7 @@ class MeasurementRow:
     jaccard: float
     abs_delta_d: float
     delta_entropy_per_glyph: float | None
+    weighted_jaccard: float | None = None
 
 
 @dataclass(frozen=True)
@@ -887,6 +888,7 @@ def measurement_rows(*, include_extras: bool = False) -> list[MeasurementRow]:
                 delta_entropy_per_glyph=_opt_float(
                     segmentation.get(key, {}).get("delta_entropy_per_glyph")
                 ),
+                weighted_jaccard=_opt_float(jaccard[key].get("weighted_jaccard")),
             )
         )
     return _sorted(out)

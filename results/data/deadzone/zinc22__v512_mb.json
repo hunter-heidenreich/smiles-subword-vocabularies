@@ -1,5 +1,5 @@
 {
-  "any_arm_unsafe": true,
+  "any_arm_unsafe": false,
   "both_arms_unsafe": false,
   "boundary": "mb",
   "bpe": {
@@ -19,73 +19,73 @@
   "corpus": "zinc22",
   "delta_fp": [
     {
-      "delta_f": 0.2917847025495751,
+      "delta_f": -0.022662889518413554,
       "f_bpe": 0.9773371104815864,
-      "f_unigram": 0.6855524079320113,
+      "f_unigram": 1.0,
       "is_headline": false,
       "n": 50,
       "p": 0.9
     },
     {
-      "delta_f": 0.3852691218130312,
+      "delta_f": -0.022662889518413554,
       "f_bpe": 0.9773371104815864,
-      "f_unigram": 0.5920679886685553,
+      "f_unigram": 1.0,
       "is_headline": false,
       "n": 100,
       "p": 0.9
     },
     {
-      "delta_f": 0.4929178470254958,
+      "delta_f": -0.0028328611898016387,
       "f_bpe": 0.9716713881019831,
-      "f_unigram": 0.47875354107648727,
+      "f_unigram": 0.9745042492917847,
       "is_headline": false,
       "n": 200,
       "p": 0.9
     },
     {
-      "delta_f": 0.2917847025495751,
+      "delta_f": -0.022662889518413554,
       "f_bpe": 0.9773371104815864,
-      "f_unigram": 0.6855524079320113,
+      "f_unigram": 1.0,
       "is_headline": false,
       "n": 50,
       "p": 0.95
     },
     {
-      "delta_f": 0.3852691218130312,
+      "delta_f": -0.022662889518413554,
       "f_bpe": 0.9773371104815864,
-      "f_unigram": 0.5920679886685553,
+      "f_unigram": 1.0,
       "is_headline": true,
       "n": 100,
       "p": 0.95
     },
     {
-      "delta_f": 0.4929178470254958,
+      "delta_f": -0.0028328611898016387,
       "f_bpe": 0.9716713881019831,
-      "f_unigram": 0.47875354107648727,
+      "f_unigram": 0.9745042492917847,
       "is_headline": false,
       "n": 200,
       "p": 0.95
     },
     {
-      "delta_f": 0.2917847025495751,
+      "delta_f": -0.022662889518413554,
       "f_bpe": 0.9773371104815864,
-      "f_unigram": 0.6855524079320113,
+      "f_unigram": 1.0,
       "is_headline": false,
       "n": 50,
       "p": 0.99
     },
     {
-      "delta_f": 0.3852691218130312,
+      "delta_f": -0.022662889518413554,
       "f_bpe": 0.9773371104815864,
-      "f_unigram": 0.5920679886685553,
+      "f_unigram": 1.0,
       "is_headline": false,
       "n": 100,
       "p": 0.99
     },
     {
-      "delta_f": 0.4929178470254958,
+      "delta_f": -0.0028328611898016387,
       "f_bpe": 0.9716713881019831,
-      "f_unigram": 0.47875354107648727,
+      "f_unigram": 0.9745042492917847,
       "is_headline": false,
       "n": 200,
       "p": 0.99
@@ -93,7 +93,7 @@
   ],
   "extras_kind": null,
   "extras_label": null,
-  "headline_delta_f": 0.3852691218130312,
+  "headline_delta_f": -0.022662889518413554,
   "missing_arm": null,
   "pair_key": "zinc22__v512_mb",
   "pair_status": "matched",
@@ -103,12 +103,12 @@
     "arm": "unigram",
     "cell_id": "zinc22__smirk_unigram_v512_mb",
     "clearance_by_n": {
-      "100": 0.5920679886685553,
-      "200": 0.47875354107648727,
-      "50": 0.6855524079320113
+      "100": 1.0,
+      "200": 0.9745042492917847,
+      "50": 1.0
     },
-    "embedding_tail_unsafe": true,
-    "headline_clearance": 0.5920679886685553,
+    "embedding_tail_unsafe": false,
+    "headline_clearance": 1.0,
     "n_non_atomic": 353,
     "training_corpus_sha": "2604e603ded8e77654016cd7b3f38cec",
     "v_observed": 518

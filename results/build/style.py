@@ -62,20 +62,37 @@ BOUNDARY_STYLE = {"nmb": "-", "mb": "--"}
 BOUNDARY_LABEL = {"nmb": "NMB", "mb": "MB"}
 
 # --- shared accents -------------------------------------------------------- #
-GRID_GRAY = "0.92"  # light gridlines
-REF_GRAY = "0.5"  # reference / threshold rules
+PAGE_WIDTH = 6.5  # inches; matches paper/preprint.sty \textwidth
+GRID_GRAY = "#E5E9F0"  # light gridlines
+REF_GRAY = "#64748B"  # reference / threshold rules
+INK = "#1E293B"
+MUTED_INK = "#334155"
+CONNECTOR_GRAY = "#94A3B8"
 
 BASE_RCPARAMS = {
     "pdf.fonttype": 42,  # embed TrueType (portable, no Type-3)
     "font.family": "serif",
-    "mathtext.fontset": "cm",  # Computer Modern math, matched to the serif text
-    "font.size": 9,
-    "axes.titlesize": 10,
-    "axes.labelsize": 9,
-    "legend.fontsize": 8,
-    "xtick.labelsize": 8,
-    "ytick.labelsize": 8,
-    "axes.linewidth": 0.6,
+    "font.serif": ["STIXGeneral", "DejaVu Serif"],
+    "mathtext.fontset": "stix",
+    "font.size": 8.5,
+    "axes.titlesize": 9.0,
+    "axes.labelsize": 8.5,
+    "legend.fontsize": 7.8,
+    "legend.title_fontsize": 7.8,
+    "xtick.labelsize": 7.8,
+    "ytick.labelsize": 7.8,
+    "text.color": INK,
+    "axes.labelcolor": INK,
+    "axes.edgecolor": MUTED_INK,
+    "xtick.color": MUTED_INK,
+    "ytick.color": MUTED_INK,
+    "axes.linewidth": 0.65,
+    "xtick.major.width": 0.6,
+    "ytick.major.width": 0.6,
+    "xtick.major.size": 3.0,
+    "ytick.major.size": 3.0,
+    "grid.color": GRID_GRAY,
+    "grid.linewidth": 0.55,
     "legend.frameon": False,
 }
 

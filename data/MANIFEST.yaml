@@ -14,17 +14,31 @@ software:
   notes: >-
     Smirk fork, pinned at the production tag
     vtc-2026-05-24 (commit c2ee070, PR #9 on vtc-main), which supersedes the
-    vtc-fork-v1.v4 development tags. The Unigram-LM arm delegates its
-    EM/pruning loop to HuggingFace tokenizers' UnigramTrainer, built against a
-    tokenizers fork carrying the per-piece-alternatives prune fix (HF PR #2070)
-    until it lands in a stock release; smirk stays v0.2.0. The rolled-our-own
-    native Unigram-LM trainer explored at vtc-fork-v4 is NOT used. Fork
-    evolution: v1 shared pre-tokenization + Unigram-LM arm + PUA
-    bridge + GpeTrainer scaffold instrumentation + settable seed_size /
-    max_piece_length; v2 settable n_sub_iterations /
-    shrinking_factor (defaults unchanged at 2 / 0.75); v3 the
-    read-only pretokenize_layer_b binding for the absorption measurement.
-    Fork details in paper/SMIRK-FORK.md.
+    vtc-fork-v1.v4 development tags. Provides BPE (GpeTrainer), shared
+    pre-tokenization, and native UnigramModel Viterbi inference. In v2,
+    Unigram-LM EM/pruning runs on exact-seeded C++ sentencepiece==0.2.3
+    (src/smiles_subword/tokenize/adapters/_sp_unigram.py); the fork's
+    HuggingFace tokenizers UnigramTrainer delegation (built against a
+    tokenizers fork carrying HF PR #2070) is retained behind
+    backend="hf_fork" solely for v1 erratum reproduction. Fork evolution:
+    v1 shared pre-tokenization + Unigram-LM arm + PUA bridge + GpeTrainer
+    scaffold instrumentation + settable seed_size / max_piece_length;
+    v2 settable n_sub_iterations / shrinking_factor (defaults unchanged at
+    2 / 0.75); v3 the read-only pretokenize_layer_b binding for the absorption
+    measurement. Fork details in paper/SMIRK-FORK.md.
+- id: sentencepiece
+  package: sentencepiece
+  version: 0.2.3
+  pinned_in: pyproject.toml [project.dependencies]
+  ingest_date: '2026-12-29'
+  notes: >-
+    C++ SentencePiece Python bindings used for v2 Unigram-LM EM and pruning
+    (`src/smiles_subword/tokenize/adapters/_sp_unigram.py`), driven with
+    exact count-weighted multi-glyph seed frequencies via
+    `seed_sentencepieces_file` to bypass both the v1 HuggingFace
+    `UnigramTrainer` seed-weighting defect and `libsais` seed-extraction
+    defects in SentencePiece 0.2.3. Pinned exactly because EM/pruning
+    output is version-dependent.
 - id: openbabel
   package: openbabel-wheel
   version: 3.1.1.23

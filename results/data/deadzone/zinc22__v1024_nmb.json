@@ -19,73 +19,73 @@
   "corpus": "zinc22",
   "delta_fp": [
     {
-      "delta_f": 0.33225806451612905,
+      "delta_f": 0.35144508670520236,
       "f_bpe": 1.0,
-      "f_unigram": 0.667741935483871,
+      "f_unigram": 0.6485549132947976,
       "is_headline": false,
       "n": 50,
       "p": 0.9
     },
     {
-      "delta_f": 0.4311019951519671,
+      "delta_f": 0.4427745664739884,
       "f_bpe": 0.9988439306358381,
-      "f_unigram": 0.567741935483871,
+      "f_unigram": 0.5560693641618497,
       "is_headline": false,
       "n": 100,
       "p": 0.9
     },
     {
-      "delta_f": 0.4965504381875816,
+      "delta_f": 0.4589595375722544,
       "f_bpe": 0.9352601156069364,
-      "f_unigram": 0.43870967741935485,
+      "f_unigram": 0.47630057803468207,
       "is_headline": false,
       "n": 200,
       "p": 0.9
     },
     {
-      "delta_f": 0.33225806451612905,
+      "delta_f": 0.35144508670520236,
       "f_bpe": 1.0,
-      "f_unigram": 0.667741935483871,
+      "f_unigram": 0.6485549132947976,
       "is_headline": false,
       "n": 50,
       "p": 0.95
     },
     {
-      "delta_f": 0.4311019951519671,
+      "delta_f": 0.4427745664739884,
       "f_bpe": 0.9988439306358381,
-      "f_unigram": 0.567741935483871,
+      "f_unigram": 0.5560693641618497,
       "is_headline": true,
       "n": 100,
       "p": 0.95
     },
     {
-      "delta_f": 0.4965504381875816,
+      "delta_f": 0.4589595375722544,
       "f_bpe": 0.9352601156069364,
-      "f_unigram": 0.43870967741935485,
+      "f_unigram": 0.47630057803468207,
       "is_headline": false,
       "n": 200,
       "p": 0.95
     },
     {
-      "delta_f": 0.33225806451612905,
+      "delta_f": 0.35144508670520236,
       "f_bpe": 1.0,
-      "f_unigram": 0.667741935483871,
+      "f_unigram": 0.6485549132947976,
       "is_headline": false,
       "n": 50,
       "p": 0.99
     },
     {
-      "delta_f": 0.4311019951519671,
+      "delta_f": 0.4427745664739884,
       "f_bpe": 0.9988439306358381,
-      "f_unigram": 0.567741935483871,
+      "f_unigram": 0.5560693641618497,
       "is_headline": false,
       "n": 100,
       "p": 0.99
     },
     {
-      "delta_f": 0.4965504381875816,
+      "delta_f": 0.4589595375722544,
       "f_bpe": 0.9352601156069364,
-      "f_unigram": 0.43870967741935485,
+      "f_unigram": 0.47630057803468207,
       "is_headline": false,
       "n": 200,
       "p": 0.99
@@ -93,7 +93,7 @@
   ],
   "extras_kind": null,
   "extras_label": null,
-  "headline_delta_f": 0.4311019951519671,
+  "headline_delta_f": 0.4427745664739884,
   "missing_arm": null,
   "pair_key": "zinc22__v1024_nmb",
   "pair_status": "matched",
@@ -103,15 +103,15 @@
     "arm": "unigram",
     "cell_id": "zinc22__smirk_unigram_v1024_nmb",
     "clearance_by_n": {
-      "100": 0.567741935483871,
-      "200": 0.43870967741935485,
-      "50": 0.667741935483871
+      "100": 0.5560693641618497,
+      "200": 0.47630057803468207,
+      "50": 0.6485549132947976
     },
     "embedding_tail_unsafe": true,
-    "headline_clearance": 0.567741935483871,
-    "n_non_atomic": 310,
+    "headline_clearance": 0.5560693641618497,
+    "n_non_atomic": 865,
     "training_corpus_sha": "2604e603ded8e77654016cd7b3f38cec",
-    "v_observed": 475
+    "v_observed": 1030
   },
   "unpaired_reason": null,
   "vocab_size": 1024

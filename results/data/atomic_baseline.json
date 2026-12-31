@@ -1,0 +1,494 @@
+{
+  "schema_version": 1,
+  "description": "Zero-merge atomic baseline (bare 158-glyph OpenSMILES base + 7 specials, no learned multi-glyph pieces) evaluated on the held-out splits and non-canonical rewrite sample. Anchors how much of each contrast arises from the shared base alphabet versus subword learning.",
+  "sample_seed_noncanon": 20260524,
+  "molecule_limit_noncanon": 10000,
+  "corpora": {
+    "pubchem": {
+      "eval_split_sha": "7c52af1451b2e5c900acfc6d6f012489",
+      "n_molecules": 999289,
+      "fertility": {
+        "fertility_mean": 53.43194211084081,
+        "fertility_ci": [
+          53.33132156963601,
+          53.52416167895374
+        ],
+        "glyphs_per_token_mean": 1.0,
+        "total_tokens": 53393952,
+        "total_glyphs": 53393952
+      },
+      "nestedness_vs_bpe_v1024_nmb": {
+        "boundary_jaccard": 0.6698881716254191,
+        "boundary_jaccard_ci": [
+          0.6696632427476423,
+          0.6701200317425003
+        ],
+        "conflict_rate": 0.0,
+        "nest_rate": 0.3301118283745808,
+        "agree_cut_rate": 0.6698881716254191,
+        "nested_molecule_fraction": 1.0,
+        "n_positions": 52394663,
+        "n_agree_cut": 35098565,
+        "n_nest": 17296098,
+        "n_conflict": 0
+      },
+      "absorption": {
+        "nmb_absorbed_fraction": 0.7120171881341129,
+        "nmb_absorbed_ci": [
+          0.7118434908719219,
+          0.712200637197647
+        ],
+        "mb_absorbed_fraction": 0.7120171881341129,
+        "mb_absorbed_ci": [
+          0.7118376143475981,
+          0.7122053089829906
+        ],
+        "n_chunks": 34083048,
+        "n_absorbed": 24267716
+      },
+      "noncanon": {
+        "n_molecules": 10000,
+        "mean_canon_fert": 53.0666,
+        "mean_rand_fert": 55.4637,
+        "axes": {
+          "ringperm": {
+            "n": 9529,
+            "rel_dfert": 0.0,
+            "rel_dfert_ci": [
+              0.0,
+              0.0
+            ],
+            "bag_instab": 0.140105661138275,
+            "bag_instab_ci": [
+              0.1390362453313438,
+              0.14110950258717
+            ]
+          },
+          "kekule": {
+            "n": 8632,
+            "rel_dfert": 0.13225477078037312,
+            "rel_dfert_ci": [
+              0.13108398130483098,
+              0.1334270603727108
+            ],
+            "bag_instab": 0.4896598376278898,
+            "bag_instab_ci": [
+              0.48649344466306516,
+              0.4924718218496397
+            ]
+          },
+          "random": {
+            "n": 10000,
+            "rel_dfert": 0.05419809874773425,
+            "rel_dfert_ci": [
+              0.053492893446051355,
+              0.054887433876442245
+            ],
+            "bag_instab": 0.10896961924518121,
+            "bag_instab_ci": [
+              0.10792785661793047,
+              0.10994674043224902
+            ]
+          },
+          "explicitH": {
+            "n": 10000,
+            "rel_dfert": 1.6068261362105196,
+            "rel_dfert_ci": [
+              1.5996127708441021,
+              1.6136104626867425
+            ],
+            "bag_instab": 0.6090926271095038,
+            "bag_instab_ci": [
+              0.6079484579891388,
+              0.610208499838181
+            ]
+          },
+          "obcanon": {
+            "n": 9996,
+            "rel_dfert": 0.014338756640497101,
+            "rel_dfert_ci": [
+              0.013865013208999365,
+              0.01484562011891562
+            ],
+            "bag_instab": 0.09250604329834006,
+            "bag_instab_ci": [
+              0.09090171461096291,
+              0.09413674543361894
+            ]
+          }
+        }
+      }
+    },
+    "zinc22": {
+      "eval_split_sha": "730dc2ddc8c4edd981244fa27433a1ea",
+      "n_molecules": 499545,
+      "fertility": {
+        "fertility_mean": 45.61636289023011,
+        "fertility_ci": [
+          45.594444944899855,
+          45.63951796134482
+        ],
+        "glyphs_per_token_mean": 1.0,
+        "total_tokens": 22787426,
+        "total_glyphs": 22787426
+      },
+      "nestedness_vs_bpe_v1024_nmb": {
+        "boundary_jaccard": 0.6983636084560932,
+        "boundary_jaccard_ci": [
+          0.6982030136417006,
+          0.6985144019214878
+        ],
+        "conflict_rate": 0.0,
+        "nest_rate": 0.30163639154390676,
+        "agree_cut_rate": 0.6983636084560932,
+        "nested_molecule_fraction": 1.0,
+        "n_positions": 22287881,
+        "n_agree_cut": 15565045,
+        "n_nest": 6722836,
+        "n_conflict": 0
+      },
+      "absorption": {
+        "nmb_absorbed_fraction": 0.7107520236749394,
+        "nmb_absorbed_ci": [
+          0.7105880591415651,
+          0.7109184574354852
+        ],
+        "mb_absorbed_fraction": 0.7107520236749394,
+        "mb_absorbed_ci": [
+          0.7105950366507208,
+          0.7109202284371647
+        ],
+        "n_chunks": 14508506,
+        "n_absorbed": 10311950
+      },
+      "noncanon": {
+        "n_molecules": 10000,
+        "mean_canon_fert": 45.5039,
+        "mean_rand_fert": 47.5227,
+        "axes": {
+          "ringperm": {
+            "n": 9857,
+            "rel_dfert": 0.0,
+            "rel_dfert_ci": [
+              0.0,
+              0.0
+            ],
+            "bag_instab": 0.12288597590884408,
+            "bag_instab_ci": [
+              0.12198571801768134,
+              0.12373920184633176
+            ]
+          },
+          "kekule": {
+            "n": 8869,
+            "rel_dfert": 0.08445750821614273,
+            "rel_dfert_ci": [
+              0.08333838326903525,
+              0.0854774055894429
+            ],
+            "bag_instab": 0.38057536485755206,
+            "bag_instab_ci": [
+              0.37787130959948234,
+              0.3831782223106665
+            ]
+          },
+          "random": {
+            "n": 10000,
+            "rel_dfert": 0.047067829546594844,
+            "rel_dfert_ci": [
+              0.04659417610911805,
+              0.047554316239873023
+            ],
+            "bag_instab": 0.10550057563143739,
+            "bag_instab_ci": [
+              0.10467611929525605,
+              0.1063208613775239
+            ]
+          },
+          "explicitH": {
+            "n": 10000,
+            "rel_dfert": 1.3201337389721113,
+            "rel_dfert_ci": [
+              1.3160874389858679,
+              1.324102066167255
+            ],
+            "bag_instab": 0.5655832447946842,
+            "bag_instab_ci": [
+              0.5648325334203702,
+              0.5663278928365335
+            ]
+          },
+          "obcanon": {
+            "n": 10000,
+            "rel_dfert": 0.00871675962276002,
+            "rel_dfert_ci": [
+              0.008370388998791795,
+              0.009069768331223376
+            ],
+            "bag_instab": 0.08353303390279557,
+            "bag_instab_ci": [
+              0.0823462217729566,
+              0.08479160610679064
+            ]
+          }
+        }
+      }
+    },
+    "coconut": {
+      "eval_split_sha": "146cff0ba752459c61ed0bb687b06d73",
+      "n_molecules": 36753,
+      "fertility": {
+        "fertility_mean": 79.8059478137839,
+        "fertility_ci": [
+          79.30590700078905,
+          80.34051642042826
+        ],
+        "glyphs_per_token_mean": 1.0,
+        "total_tokens": 2933108,
+        "total_glyphs": 2933108
+      },
+      "nestedness_vs_bpe_v1024_nmb": {
+        "boundary_jaccard": 0.6836848383571765,
+        "boundary_jaccard_ci": [
+          0.6824284563978471,
+          0.6848857418378699
+        ],
+        "conflict_rate": 0.0,
+        "nest_rate": 0.3163151616428235,
+        "agree_cut_rate": 0.6836848383571765,
+        "nested_molecule_fraction": 1.0,
+        "n_positions": 2896355,
+        "n_agree_cut": 1980194,
+        "n_nest": 916161,
+        "n_conflict": 0
+      },
+      "absorption": {
+        "nmb_absorbed_fraction": 0.6983090418822391,
+        "nmb_absorbed_ci": [
+          0.6975757176797266,
+          0.699046807006482
+        ],
+        "mb_absorbed_fraction": 0.6983090418822391,
+        "mb_absorbed_ci": [
+          0.6975978346001842,
+          0.6990652272796554
+        ],
+        "n_chunks": 1669586,
+        "n_absorbed": 1165887
+      },
+      "noncanon": {
+        "n_molecules": 10000,
+        "mean_canon_fert": 79.5509,
+        "mean_rand_fert": 82.251875,
+        "axes": {
+          "ringperm": {
+            "n": 8784,
+            "rel_dfert": 0.0,
+            "rel_dfert_ci": [
+              0.0,
+              0.0
+            ],
+            "bag_instab": 0.10042287135062468,
+            "bag_instab_ci": [
+              0.09937503280478784,
+              0.10139436441023295
+            ]
+          },
+          "kekule": {
+            "n": 5758,
+            "rel_dfert": 0.09549575111066155,
+            "rel_dfert_ci": [
+              0.09393752934660893,
+              0.09720862869204737
+            ],
+            "bag_instab": 0.38962393672354,
+            "bag_instab_ci": [
+              0.38524364928582083,
+              0.3939444426138663
+            ]
+          },
+          "random": {
+            "n": 10000,
+            "rel_dfert": 0.04193871497418094,
+            "rel_dfert_ci": [
+              0.04140854110401978,
+              0.042488759868029136
+            ],
+            "bag_instab": 0.10117258188360792,
+            "bag_instab_ci": [
+              0.10033633575890913,
+              0.10203189484463063
+            ]
+          },
+          "explicitH": {
+            "n": 10000,
+            "rel_dfert": 1.3129487353482683,
+            "rel_dfert_ci": [
+              1.3023582095599973,
+              1.3230401925800177
+            ],
+            "bag_instab": 0.5466267117861803,
+            "bag_instab_ci": [
+              0.5448341197817814,
+              0.5484126069689864
+            ]
+          },
+          "obcanon": {
+            "n": 9970,
+            "rel_dfert": 0.015211858079591661,
+            "rel_dfert_ci": [
+              0.014749052934065532,
+              0.015656471043831378
+            ],
+            "bag_instab": 0.0856760435525197,
+            "bag_instab_ci": [
+              0.0845839285876736,
+              0.08697289701215093
+            ]
+          }
+        }
+      },
+      "fg_alignment": {
+        "n_molecules": 36753,
+        "n_bonds": 74939,
+        "n_local": 0,
+        "locality": 0.0,
+        "class_bonds": {
+          "C=O": 67469,
+          "C#N": 334,
+          "C=N": 3321,
+          "S=O": 2100,
+          "P=O": 975,
+          "N=O": 428,
+          "C=S": 218,
+          "other": 94
+        },
+        "class_locality": {
+          "C=O": 0.0,
+          "C#N": 0.0,
+          "C=N": 0.0,
+          "S=O": 0.0,
+          "P=O": 0.0,
+          "N=O": 0.0,
+          "C=S": 0.0,
+          "other": 0.0
+        }
+      }
+    },
+    "real_space": {
+      "eval_split_sha": "6cbe68f87c92fb2a253f536715b5ec69",
+      "n_molecules": 1000352,
+      "fertility": {
+        "fertility_mean": 47.652214420523975,
+        "fertility_ci": [
+          47.636624908032374,
+          47.668562665941586
+        ],
+        "glyphs_per_token_mean": 1.0,
+        "total_tokens": 47668988,
+        "total_glyphs": 47668988
+      },
+      "nestedness_vs_bpe_v1024_nmb": {
+        "boundary_jaccard": 0.6796886457105796,
+        "boundary_jaccard_ci": [
+          0.6795785254261755,
+          0.6798048333209864
+        ],
+        "conflict_rate": 0.0,
+        "nest_rate": 0.3203113542894204,
+        "agree_cut_rate": 0.6796886457105796,
+        "nested_molecule_fraction": 1.0,
+        "n_positions": 46668636,
+        "n_agree_cut": 31720142,
+        "n_nest": 14948494,
+        "n_conflict": 0
+      },
+      "absorption": {
+        "nmb_absorbed_fraction": 0.7073828299308175,
+        "nmb_absorbed_ci": [
+          0.7072680453804621,
+          0.70749587495739
+        ],
+        "mb_absorbed_fraction": 0.7073828299308175,
+        "mb_absorbed_ci": [
+          0.7072626562466904,
+          0.7075005328759445
+        ],
+        "n_chunks": 30878769,
+        "n_absorbed": 21843111
+      },
+      "noncanon": {
+        "n_molecules": 10000,
+        "mean_canon_fert": 47.6467,
+        "mean_rand_fert": 49.7957,
+        "axes": {
+          "ringperm": {
+            "n": 9940,
+            "rel_dfert": 0.0,
+            "rel_dfert_ci": [
+              0.0,
+              0.0
+            ],
+            "bag_instab": 0.13321093761325054,
+            "bag_instab_ci": [
+              0.13223590423364018,
+              0.13425964305404822
+            ]
+          },
+          "kekule": {
+            "n": 8210,
+            "rel_dfert": 0.09291048297043232,
+            "rel_dfert_ci": [
+              0.09175865798206911,
+              0.09403166151927529
+            ],
+            "bag_instab": 0.38734048803126775,
+            "bag_instab_ci": [
+              0.3844379308111833,
+              0.390415990223184
+            ]
+          },
+          "random": {
+            "n": 10000,
+            "rel_dfert": 0.04727245347246769,
+            "rel_dfert_ci": [
+              0.04677193914352345,
+              0.047766454851319716
+            ],
+            "bag_instab": 0.10972929460442182,
+            "bag_instab_ci": [
+              0.10877654269658911,
+              0.11061045776173065
+            ]
+          },
+          "explicitH": {
+            "n": 10000,
+            "rel_dfert": 1.557587285592065,
+            "rel_dfert_ci": [
+              1.5530873975105821,
+              1.56252222529338
+            ],
+            "bag_instab": 0.6052049816514923,
+            "bag_instab_ci": [
+              0.6044630265135256,
+              0.605991220220731
+            ]
+          },
+          "obcanon": {
+            "n": 9992,
+            "rel_dfert": 0.008890816479023327,
+            "rel_dfert_ci": [
+              0.008565517765594088,
+              0.009233701649175838
+            ],
+            "bag_instab": 0.09271409517827404,
+            "bag_instab_ci": [
+              0.09134024800971263,
+              0.09404420191187714
+            ]
+          }
+        }
+      }
+    }
+  }
+}

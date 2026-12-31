@@ -1,11 +1,8 @@
-"""Generate the vocabulary-overlap figures for the paper.
+"""Generate the vocabulary-overlap figure for the paper.
 
 Reads the deposited per-condition Jaccard measurements
-(`data/jaccard_table.json`) and renders two two-panel figures on a
-shared log y-axis:
-
-  * `overlap_strip.pdf`      -- main: frequency-weighted J_w | unweighted J
-  * `overlap_strip_struct.pdf` -- appendix: structural variants J_w,struct | J_struct
+(`data/jaccard_table.json`) and renders ``overlap_strip.pdf``, a two-panel
+figure on a shared linear y-axis: frequency-weighted ``J_w`` | unweighted ``J``.
 
 Each panel plots all 22 matched conditions; x = target vocabulary size,
 colour *and marker shape* = corpus (Okabe-Ito, colourblind-safe), marker fill =
@@ -59,10 +56,10 @@ def load_conditions() -> list[dict]:
 
 def draw(ax, rows, mkey):
     ax.set_axisbelow(True)
-    ax.grid(axis="y", which="major", color="0.92", lw=0.6, zorder=0)
+    ax.grid(axis="y", which="major", color=style.GRID_GRAY, lw=0.55, zorder=0)
     for i in range(len(V_LEVELS)):  # faint alternating per-V bands
         if i % 2 == 1:
-            ax.axvspan(i - 0.45, i + 0.45, color="0.965", zorder=0)
+            ax.axvspan(i - 0.45, i + 0.45, color="#F6F8FB", zorder=0)
     for r in rows:
         ck = corpus_key(r["corpus"])
         x = V_LEVELS.index(r["vocab_size"]) + CORPUS_DODGE[ck]
@@ -80,12 +77,9 @@ def draw(ax, rows, mkey):
             linewidths=1.0,
             zorder=3,
         )
-    ax.set_yscale("log")
-    # Ceiling sits just above the highest observed J (~0.16), so the data region
-    # fills the panel rather than floating against an empty upper margin.
-    ax.set_ylim(1.5e-3, 0.3)
-    ax.set_yticks([0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2])
-    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+    ax.set_ylim(0.0, 1.0)
+    ax.set_yticks([0.0, 0.2, 0.4, 0.6, 0.8, 1.0])
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.1f}"))
     ax.minorticks_off()
     ax.set_xticks(range(len(V_LEVELS)))
     ax.set_xticklabels([str(v) for v in V_LEVELS])
@@ -96,14 +90,15 @@ def draw(ax, rows, mkey):
 def make(lkey, rkey, ltitle, rtitle, out):
     rows = load_conditions()
     style.apply_base_style()
-    fig, (ax_l, ax_r) = plt.subplots(1, 2, figsize=(6.5, 2.9), sharey=True)
+    fig, (ax_l, ax_r) = plt.subplots(
+        1, 2, figsize=(style.PAGE_WIDTH, 2.95), sharey=True
+    )
     style.despine(ax_l)
     style.despine(ax_r)
     draw(ax_l, rows, lkey)
     draw(ax_r, rows, rkey)
-    ax_leg = ax_l  # legends on the weighted (left) panel
-    ax_l.set_title(f"(a) {ltitle}", loc="left", fontsize=9.5)
-    ax_r.set_title(f"(b) {rtitle}", loc="left", fontsize=9.5)
+    ax_l.set_title(f"(a) {ltitle}", loc="left", fontsize=8.8)
+    ax_r.set_title(f"(b) {rtitle}", loc="left", fontsize=8.8)
     ax_l.set_ylabel("Vocabulary overlap (Jaccard)")
 
     corpus_h = [
@@ -143,28 +138,28 @@ def make(lkey, rkey, ltitle, rtitle, out):
             label="MB",
         ),
     ]
-    leg1 = ax_leg.legend(
+    corpus_leg = fig.legend(
         handles=corpus_h,
-        title="Corpus",
-        loc="upper left",
+        ncol=len(corpus_h),
+        loc="upper center",
+        bbox_to_anchor=(0.35, 1.01),
         frameon=False,
-        fontsize=7,
-        title_fontsize=7,
-        handletextpad=0.2,
-        labelspacing=0.25,
+        fontsize=7.2,
+        handletextpad=0.25,
+        columnspacing=1.0,
     )
-    ax_leg.add_artist(leg1)
-    ax_leg.legend(
+    fig.add_artist(corpus_leg)
+    fig.legend(
         handles=bound_h,
-        title="Boundary",
-        loc="upper right",
+        ncol=len(bound_h),
+        loc="upper center",
+        bbox_to_anchor=(0.81, 1.01),
         frameon=False,
-        fontsize=7,
-        title_fontsize=7,
-        handletextpad=0.2,
-        labelspacing=0.25,
+        fontsize=7.2,
+        handletextpad=0.25,
+        columnspacing=1.0,
     )
-    fig.tight_layout()
+    fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.90))
     fig.savefig(
         RESULTS_FIGURES_DIR / out, bbox_inches="tight", metadata={"CreationDate": None}
     )
@@ -179,13 +174,6 @@ def main() -> int:
         r"Frequency-weighted ($J_{\mathrm{w}}$)",
         r"Unweighted ($J$)",
         "overlap_strip.pdf",
-    )
-    make(
-        "weighted_jaccard_struct",
-        "jaccard_struct",
-        r"Structural, weighted ($J_{\mathrm{w,struct}}$)",
-        r"Structural ($J_{\mathrm{struct}}$)",
-        "overlap_strip_struct.pdf",
     )
     return 0
 

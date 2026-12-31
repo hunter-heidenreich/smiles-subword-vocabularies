@@ -1,16 +1,10 @@
 \begin{table}[htbp]
   \centering
-  \caption{Tokenizer training hyperparameters, by arm. Each numeric knob is
-  held at its reference-implementation default for the headline grid and swept
-  across a ladder bracketing that default for the sensitivity analysis
-  (\S\ref{ssec:grid}); \textbf{bold} marks the reference default within each
-  ladder. Design-forced settings depart from the SentencePiece reference by
-  construction, not tuning (\S\ref{ssec:training}). Reference defaults are the
-  published library defaults: SentencePiece's \texttt{TrainerSpec}
-  (\texttt{sentencepiece\_model.proto}) and Sennrich's subword-nmt
-  (\texttt{learn\_bpe.py}, \texttt{-{}-min-frequency}).}
+  \begin{threeparttable}
+  \caption{Tokenizer training hyperparameters, by arm.}
   \label{tab:hyperparams}
-  \small
+  \footnotesize
+  \renewcommand{\arraystretch}{1.10}
   \begin{tabular}{@{}l l l l l@{}}
     \toprule
     Parameter & Role & Ref.\ default & Headline & Sensitivity ladder \\
@@ -25,13 +19,18 @@
     \texttt{min\_frequency} & min pair count to merge & $2$ & $2$ & $0,1,\mathbf{2},4,8$ \\
     \midrule
     \multicolumn{5}{@{}l}{\emph{Shared design axes}} \\
-    \texttt{vocab\_size} $V$ & target size & --- & $256/512/1024$ & $+2048$; anchor $1024$ \\
+    \texttt{vocab\_size} $V$ & target size & --- & $256/512/1024$ & $+2048$ (PubChem); anchors $1024/8192$ \\
     boundary & bracket permeability & --- & NMB\,/\,MB & --- \\
     \midrule
     \multicolumn{5}{@{}l}{\emph{Design-forced} (deviate from SentencePiece by construction)} \\
     \texttt{character\_coverage} & OOV coverage & $0.9995$ & $1.0$ & --- \\
     \texttt{num\_threads} & parallelism & $16$ & $1$ & --- \\
-    pre-tokenization & string splitting & whitespace\,/\,script & Smirk Layer-A/B & --- \\
+    pre-tokenization & string splitting & whitespace\,/\,script & Smirk \texttt{split\_structure} (NMB/MB) & --- \\
     \bottomrule
   \end{tabular}
+  \begin{tablenotes}[flushleft]
+    \scriptsize\color{tblnote}\setlength{\itemsep}{1pt}
+    \item \emph{Notes.} Defaults (\textbf{bold} in ladders): SentencePiece \texttt{TrainerSpec} and subword-nmt (\texttt{-{}-min-frequency}); design-forced (\S\ref{ssec:training}), sweeps (\S\ref{ssec:sensitivity}).
+  \end{tablenotes}
+  \end{threeparttable}
 \end{table}

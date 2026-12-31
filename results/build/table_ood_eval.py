@@ -46,21 +46,17 @@ def write_tex_table() -> str:
     lines = [
         r"\begin{table}[htbp]",
         r"  \centering",
-        r"  \caption{Out-of-distribution generalization: the PubChem diverse-corpus "
-        r"generalist ($V{=}1024$, NMB) read on adversarial in-spec chemistry it was "
-        r"not fit to. Fertility is mean tokens per molecule; bootstrap CIs "
-        r"negligible at these $n$. rel$|\Delta f|$ is the cross-arm relative "
-        r"fertility gap (Eq.~\ref{eq:fertility}). The BPE-coarser / Unigram-finer "
-        r"divergence persists off-distribution, and atom-level OOV stays negligible "
-        r"(shared $165$-token base), so the contrast is genuine granularity, not "
-        r"coverage.}",
+        r"  \begin{threeparttable}",
+        r"  \caption{Out-of-distribution generalization of the PubChem "
+        r"generalist ($V{=}1024$, NMB).}",
         r"  \label{tab:ood-eval}",
-        r"  \small",
+        r"  \footnotesize",
+        r"  \renewcommand{\arraystretch}{1.12}",
         r"  \begin{tabular}{@{}l r rr r rr@{}}",
         r"    \toprule",
-        r"    & & \multicolumn{2}{c}{fertility} & & \multicolumn{2}{c}{atom OOV}\\",
+        r"    & & \multicolumn{2}{c}{Fertility} & & \multicolumn{2}{c}{Atom OOV}\\",
         r"    \cmidrule(lr){3-4}\cmidrule(lr){6-7}",
-        r"    corpus & $n$ & BPE & Unigram-LM & rel$|\Delta f|$ & BPE & Unigram-LM \\",
+        r"    Corpus & $n$ & BPE & Unigram-LM & rel$|\Delta f|$ & BPE & Unigram-LM \\",
         r"    \midrule",
     ]
     for corpus in OOD_CORPORA:
@@ -80,7 +76,20 @@ def write_tex_table() -> str:
             f"{gap * 100:.1f}\\% & {oov_bpe * 100:.3f}\\% & "
             f"{oov_ul * 100:.3f}\\% \\\\"
         )
-    lines += [r"    \bottomrule", r"  \end{tabular}", r"\end{table}", ""]
+    lines += [
+        r"    \bottomrule",
+        r"  \end{tabular}",
+        r"  \begin{tablenotes}[flushleft]",
+        r"    \scriptsize\color{tblnote}\setlength{\itemsep}{1pt}",
+        r"    \item \emph{Notes.} Mean tokens/molecule (95\% bootstrap CIs "
+        r"in deposit) and cross-arm gap $\mathrm{rel}|\Delta f|$ "
+        r"(Eq.~\ref{eq:fertility}). Negligible atom OOV reflects the shared "
+        r"$165$-token base.",
+        r"  \end{tablenotes}",
+        r"  \end{threeparttable}",
+        r"\end{table}",
+        "",
+    ]
 
     RESULTS_TABLES_DIR.mkdir(parents=True, exist_ok=True)
     path = RESULTS_TABLES_DIR / "ood_eval.tex"

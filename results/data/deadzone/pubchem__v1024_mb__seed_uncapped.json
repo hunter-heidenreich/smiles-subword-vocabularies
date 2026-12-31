@@ -17,12 +17,12 @@
     "arm": "unigram",
     "cell_id": "pubchem__smirk_unigram_v1024_mb_seed_uncapped",
     "clearance_by_n": {
-      "100": 0.9791907514450867,
-      "200": 0.9387283236994219,
-      "50": 0.9930635838150289
+      "100": 1.0,
+      "200": 1.0,
+      "50": 1.0
     },
     "embedding_tail_unsafe": false,
-    "headline_clearance": 0.9791907514450867,
+    "headline_clearance": 1.0,
     "n_non_atomic": 865,
     "training_corpus_sha": "d471aba7d34c2d2875e958d3df2abfcc",
     "v_observed": 1030

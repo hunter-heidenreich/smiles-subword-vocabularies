@@ -1,61 +1,61 @@
 {
-  "agree_cut_rate": 0.6691291248499871,
-  "agree_merge_rate": 0.04666038218434576,
+  "agree_cut_rate": 0.668919695122383,
+  "agree_merge_rate": 0.27423772150228354,
   "bootstrap_seed": 783708347,
   "boundary": "nmb",
-  "boundary_jaccard": 0.7018790705280178,
+  "boundary_jaccard": 0.9216787851071646,
   "boundary_jaccard_ci": [
-    0.7017011780063481,
-    0.7020685319507609
+    0.9215476173440033,
+    0.9218001579537802
   ],
   "bpe_cell_id": "pubchem__smirk_gpe_v1024_nmb",
   "bpe_training_corpus_sha": "d471aba7d34c2d2875e958d3df2abfcc",
-  "conflict_rate": 0.0007590467754320702,
+  "conflict_rate": 0.0009684765030361967,
   "conflict_rate_ci": [
-    0.0007482688023117029,
-    0.0007705081915555605
+    0.0009513310658283918,
+    0.0009878091555305592
   ],
-  "conflict_share_of_disagreement": 0.0026707204491699175,
+  "conflict_share_of_disagreement": 0.01703786924393133,
   "corpus": "pubchem",
   "cut_rate_by_class": {
-    "aromatic": 0.011798549153672976,
+    "aromatic": 0.0014717426241591957,
     "bracket": null,
-    "heteroatom": 0.08337218175717608,
-    "sat-C": 0.013331241510571273,
-    "unsat-C": 0.06537565734542312
+    "heteroatom": 0.007997171894207974,
+    "sat-C": 0.007662293220361665,
+    "unsat-C": 0.025331713084603257
   },
   "cut_through_by_class": {
-    "aromatic": 283,
+    "aromatic": 5349,
     "bracket": 0,
-    "heteroatom": 28078,
-    "sat-C": 3229,
-    "unsat-C": 4463
+    "heteroatom": 30042,
+    "sat-C": 4008,
+    "unsat-C": 7713
   },
   "emitted_by_class": {
-    "aromatic": 23986,
+    "aromatic": 3634467,
     "bracket": 0,
-    "heteroatom": 336779,
-    "sat-C": 242213,
-    "unsat-C": 68267
+    "heteroatom": 3756578,
+    "sat-C": 523081,
+    "unsat-C": 304480
   },
   "eval_split_sha": "7c52af1451b2e5c900acfc6d6f012489",
   "extras_kind": null,
   "extras_label": null,
   "missing_arm": null,
-  "n_agree_cut": 35058795,
-  "n_agree_merge": 2444755,
-  "n_conflict": 39770,
+  "n_agree_cut": 35047822,
+  "n_agree_merge": 14368593,
+  "n_conflict": 50743,
   "n_length_mismatch": 0,
   "n_molecules": 999289,
-  "n_nest": 14851343,
-  "n_nested_molecules": 969216,
+  "n_nest": 2927505,
+  "n_nested_molecules": 961294,
   "n_positions": 52394663,
   "n_resamples": 1000,
-  "nest_rate": 0.28345144619023505,
-  "nested_molecule_fraction": 0.9699056028836502,
+  "nest_rate": 0.05587410687229728,
+  "nested_molecule_fraction": 0.9619779663340635,
   "nested_molecule_fraction_ci": [
-    0.9696053894318861,
-    0.9702648583142615
+    0.9616127066344171,
+    0.9623822537824394
   ],
   "pair_key": "pubchem__v1024_nmb",
   "pair_status": "matched",

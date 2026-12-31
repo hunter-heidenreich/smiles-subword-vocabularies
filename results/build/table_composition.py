@@ -41,7 +41,7 @@ CLASSES = ("sat-C", "unsat-C", "aromatic", "heteroatom")
 def _classify(piece: GlyphTuple) -> str:
     """Priority partition: aromatic > heteroatom > unsaturated-C > saturated-C.
 
-    Bracket-internal pieces (any glyph with ``[``) do not occur under NMB.
+    Bracket-delimited pieces (any glyph with ``[`` or ``]``) do not occur under NMB.
     """
     glyphs = set(piece)
     if glyphs & AROMATIC:

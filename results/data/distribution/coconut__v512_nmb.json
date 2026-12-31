@@ -1,5 +1,5 @@
 {
-  "abs_delta_d": 0.05212789789725747,
+  "abs_delta_d": 0.032314929435681816,
   "boundary": "nmb",
   "bpe": {
     "arm": "bpe",
@@ -31,14 +31,13 @@
     "vocab_size": 514
   },
   "corpus": "coconut",
-  "delta_d": -0.05212789789725747,
+  "delta_d": -0.032314929435681816,
   "delta_d_exceeds_threshold": true,
-  "delta_eta": 0.08340539187447477,
-  "delta_renyi": 0.07378838009419664,
+  "delta_eta": 0.052280014423674304,
+  "delta_renyi": 0.0419895113136452,
   "extras_kind": null,
   "extras_label": null,
   "missing_arm": null,
-  "near_reference_threshold": false,
   "pair_key": "coconut__v512_nmb",
   "pair_status": "matched",
   "schema_version": 1,
@@ -48,26 +47,26 @@
     "bootstrap_seed": 2047870358,
     "boundary": "nmb",
     "cell_id": "coconut__smirk_unigram_v512_nmb",
-    "d": 0.9394955906713158,
+    "d": 0.9196826222097402,
     "d_ci": [
-      0.939260787897239,
-      0.9397128971155017
+      0.9193184862964364,
+      0.9200560504816521
     ],
-    "eta": 0.4293085780232964,
+    "eta": 0.4604339554740969,
     "eta_ci": [
-      0.4289100774032348,
-      0.4296654609168106
+      0.4598905063494237,
+      0.46088210994118906
     ],
     "eval_split_sha": "146cff0ba752459c61ed0bb687b06d73",
-    "live_token_count": 270,
+    "live_token_count": 353,
     "n_molecules": 36753,
     "n_resamples": 1000,
-    "renyi": 0.34193508370687753,
+    "renyi": 0.37373395248742897,
     "renyi_ci": [
-      0.341286787873735,
-      0.3425689395667472
+      0.3731003864032508,
+      0.37433044072689237
     ],
-    "total_tokens": 2726237,
+    "total_tokens": 2234202,
     "training_corpus_sha": "178da507a91243087b03cbd8e9c67409",
     "v_effective": 512,
     "vocab_size": 512

@@ -32,8 +32,8 @@ OUT = RESULTS_TABLES_DIR / "multiglyph_v256.tex"
 
 # (boundary_label, artifact suffix)
 BOUNDARIES = (
-    ("no-merge-brackets (NMB)", "nmb"),
-    ("merge-brackets (MB)", "mb"),
+    ("No-merge-brackets (NMB)", "nmb"),
+    ("Merge-brackets (MB)", "mb"),
 )
 
 

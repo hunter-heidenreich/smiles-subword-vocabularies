@@ -38,7 +38,6 @@
   "extras_kind": "merge_exhaustion",
   "extras_label": "merge_exhaustion",
   "missing_arm": "unigram",
-  "near_reference_threshold": null,
   "pair_key": "real_space__v50000_nmb__merge_exhaustion",
   "pair_status": "single_arm",
   "schema_version": 1,

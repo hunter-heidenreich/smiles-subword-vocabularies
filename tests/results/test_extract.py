@@ -484,7 +484,9 @@ def _join_tables(key: str = "pubchem__256_nmb") -> dict[str, Any]:
     coord["pair_key"] = key
     return {
         extract.DEADZONE_TABLE: _matched([{**coord, "headline_delta_f": 0.17}]),
-        extract.JACCARD_TABLE: _matched([{**coord, "jaccard": 0.30}]),
+        extract.JACCARD_TABLE: _matched(
+            [{**coord, "jaccard": 0.30, "weighted_jaccard": 0.65}]
+        ),
         extract.FERTILITY_TABLE: _matched(
             [
                 {
@@ -532,6 +534,7 @@ class TestMeasurementRowsJoin:
         (mr,) = extract.measurement_rows()
         assert mr.delta_f == 0.17  # deadzone
         assert mr.jaccard == 0.30  # jaccard
+        assert mr.weighted_jaccard == 0.65  # jaccard (weighted)
         assert mr.rel_fertility == 0.20  # fertility (relative)
         assert mr.abs_delta_d == 0.05  # distribution
         assert mr.delta_absorbed == 0.20  # absorption

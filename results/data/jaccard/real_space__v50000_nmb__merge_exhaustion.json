@@ -25,7 +25,6 @@
   "jaccard_minus_struct": null,
   "jaccard_struct": null,
   "missing_arm": "unigram",
-  "near_reference_threshold": null,
   "pair_key": "real_space__v50000_nmb__merge_exhaustion",
   "pair_status": "single_arm",
   "schema_version": 2,

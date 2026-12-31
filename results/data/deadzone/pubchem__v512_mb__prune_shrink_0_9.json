@@ -18,7 +18,7 @@
     "cell_id": "pubchem__smirk_unigram_v512_mb_prune_shrink_0_9",
     "clearance_by_n": {
       "100": 1.0,
-      "200": 0.9971671388101983,
+      "200": 1.0,
       "50": 1.0
     },
     "embedding_tail_unsafe": false,

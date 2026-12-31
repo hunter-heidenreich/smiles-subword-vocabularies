@@ -1,39 +1,47 @@
 \begin{table}[htbp]
   \centering
-  \caption{Cross-algorithm measurements per condition (point estimates). \emph{Direct contrasts:} $J$ vocabulary overlap (Jaccard), rel$|\Delta f|$ relative fertility gap, $|\Delta D|$ token-imbalance gap. \emph{Mechanism diagnostics:} $\Delta c_{100}$ dead-zone surplus (cross-arm clearance gap at the $F_{95\%,100}$ bar), $\Delta$abs whole-pretoken-absorption gap, $\Delta$scaf scaffold-fraction gap, $\Delta H_g$ segmentation-entropy gap per glyph. Two-sided $\Delta c_{100}$ and $\Delta$abs are signed BPE $-$ Unigram; one-sided $\Delta$scaf (BPE-only) and $\Delta H_g$ (Unigram-only) print the non-zero arm's magnitude. Bootstrap CIs for the held-out scalars are in the Appendix~\ref{app:tables} detail tables; the exact-set $J$ and $\Delta$scaf carry none. Largest rel$|\Delta f|$ in \textbf{bold}.}
+  \begin{threeparttable}
+  \caption{Cross-algorithm measurements per condition (point estimates).}
   \label{tab:results-seven}
   \footnotesize
-  \begin{tabular}{@{}l r l r r r r r r r@{}}
+  \renewcommand{\arraystretch}{1.08}
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{@{}l r l r r r r r r r r@{}}
     \toprule
-    & & & \multicolumn{3}{c}{Direct contrasts} & \multicolumn{4}{c}{Mechanism diagnostics} \\
-    \cmidrule(lr){4-6}\cmidrule(lr){7-10}
-    Corpus & $V$ & Bnd & $J$ & rel$|\Delta f|$ & $|\Delta D|$ & $\Delta c_{100}$ & $\Delta$abs & $\Delta$scaf & $\Delta H_g$ \\
+    & & & \multicolumn{4}{c}{Direct contrasts} & \multicolumn{4}{c}{Mechanism diagnostics} \\
+    \cmidrule(lr){4-7}\cmidrule(lr){8-11}
+    Corpus & $V$ & Bnd & $J$ & $J_{\mathrm{w}}$ & rel$|\Delta f|$ & $|\Delta D|$ & $\Delta c_{100}$ & $\Delta$abs & $\Delta$scaf & $\Delta H_g$ \\
     \midrule
-    PubChem & 256 & NMB & 0.054 & 32.0\% & 0.115 & $+0.000$ & $+0.228$ & $+0.004$ & $+0.009$ \\
-     & 256 & MB & 0.071 & 29.5\% & 0.105 & $-0.021$ & $+0.237$ & $+0.004$ & $+0.010$ \\
-     & 512 & NMB & 0.076 & 33.7\% & 0.089 & $+0.003$ & $+0.243$ & $+0.004$ & $+0.009$ \\
-     & 512 & MB & 0.091 & 31.6\% & 0.082 & $-0.006$ & $+0.255$ & $+0.006$ & $+0.010$ \\
-     & 1024 & NMB & 0.080 & 34.0\% & 0.068 & $+0.043$ & $+0.246$ & $+0.002$ & $+0.009$ \\
-     & 1024 & MB & 0.100 & 32.1\% & 0.065 & $+0.012$ & $+0.259$ & $+0.004$ & $+0.010$ \\
-     & 2048 & NMB & 0.090 & 34.2\% & 0.050 & $+0.429$ & $+0.247$ & $+0.004$ & $+0.009$ \\
-     & 2048 & MB & 0.100 & 32.3\% & 0.049 & $+0.339$ & $+0.260$ & $+0.001$ & $+0.010$ \\
+    \multirow{8}{*}{PubChem} & \multirow{2}{*}{256} & NMB & 0.420 & 0.566 & 6.2\% & 0.049 & $+0.000$ & $+0.062$ & 0.004 & 0.071 \\
+     &  & MB & 0.361 & 0.558 & 6.2\% & 0.051 & $-0.021$ & $+0.059$ & 0.004 & 0.070 \\
+     & \multirow{2}{*}{512} & NMB & 0.336 & 0.568 & 7.4\% & 0.044 & $+0.000$ & $+0.074$ & 0.004 & 0.070 \\
+     &  & MB & 0.301 & 0.567 & 7.6\% & 0.047 & $-0.006$ & $+0.073$ & 0.006 & 0.070 \\
+     & \multirow{2}{*}{1024} & NMB & 0.252 & 0.567 & 7.7\% & 0.035 & $+0.000$ & $+0.077$ & 0.002 & 0.070 \\
+     &  & MB & 0.261 & 0.569 & 8.0\% & 0.037 & $-0.009$ & $+0.076$ & 0.004 & 0.070 \\
+     & \multirow{2}{*}{2048} & NMB & 0.210 & 0.568 & 7.8\% & 0.026 & $+0.095$ & $+0.078$ & 0.004 & 0.070 \\
+     &  & MB & 0.227 & 0.570 & 8.2\% & 0.027 & $+0.025$ & $+0.078$ & 0.001 & 0.070 \\
     \addlinespace
-    ZINC-22 & 256 & NMB & 0.010 & 31.7\% & 0.109 & $+0.000$ & $+0.216$ & $+0.000$ & $+0.001$ \\
-     & 256 & MB & 0.021 & 35.5\% & 0.109 & $-0.041$ & $+0.266$ & $+0.000$ & $+0.001$ \\
-     & 512 & NMB & 0.028 & 33.1\% & 0.089 & $+0.432$ & $+0.229$ & $+0.000$ & $+0.001$ \\
-     & 512 & MB & 0.037 & 37.3\% & 0.092 & $+0.385$ & $+0.282$ & $+0.000$ & $+0.001$ \\
-     & 1024 & NMB & 0.092 & 33.2\% & 0.067 & $+0.431$ & $+0.231$ & $+0.000$ & $+0.001$ \\
-     & 1024 & MB & 0.115 & 37.5\% & 0.069 & $+0.398$ & $+0.284$ & $+0.000$ & $+0.001$ \\
+    \multirow{6}{*}{ZINC-22} & \multirow{2}{*}{256} & NMB & 0.477 & 0.590 & 6.4\% & 0.036 & $+0.000$ & $+0.057$ & 0.000 & 0.047 \\
+     &  & MB & 0.434 & 0.598 & 6.6\% & 0.039 & $-0.041$ & $+0.055$ & 0.000 & 0.047 \\
+     & \multirow{2}{*}{512} & NMB & 0.331 & 0.600 & 7.4\% & 0.031 & $+0.000$ & $+0.068$ & 0.000 & 0.046 \\
+     &  & MB & 0.323 & 0.609 & 8.0\% & 0.034 & $-0.023$ & $+0.068$ & 0.000 & 0.046 \\
+     & \multirow{2}{*}{1024} & NMB & 0.330 & 0.835 & 2.4\% & 0.015 & $+0.443$ & $+0.026$ & 0.000 & 0.075 \\
+     &  & MB & 0.313 & 0.806 & 3.1\% & 0.019 & $+0.446$ & $+0.031$ & 0.000 & 0.075 \\
     \addlinespace
-    COCONUT & 256 & NMB & 0.140 & 29.2\% & 0.074 & $+0.103$ & $+0.166$ & $+0.004$ & $+0.008$ \\
-     & 256 & MB & 0.161 & 33.7\% & 0.077 & $-0.021$ & $+0.266$ & $+0.004$ & $+0.009$ \\
-     & 512 & NMB & 0.101 & 29.8\% & 0.052 & $+0.722$ & $+0.171$ & $+0.000$ & $+0.009$ \\
-     & 512 & MB & 0.133 & 34.5\% & 0.054 & $+0.603$ & $+0.274$ & $+0.000$ & $+0.009$ \\
-     & 1024 & NMB & 0.102 & 29.9\% & 0.038 & $+0.415$ & $+0.173$ & $+0.004$ & $+0.009$ \\
-     & 1024 & MB & 0.119 & 34.8\% & 0.038 & $+0.408$ & $+0.275$ & $+0.002$ & $+0.009$ \\
+    \multirow{6}{*}{COCONUT} & \multirow{2}{*}{256} & NMB & 0.309 & 0.476 & 9.6\% & 0.045 & $+0.000$ & $+0.081$ & 0.004 & 0.024 \\
+     &  & MB & 0.318 & 0.562 & 9.2\% & 0.047 & $-0.021$ & $+0.075$ & 0.004 & 0.025 \\
+     & \multirow{2}{*}{512} & NMB & 0.227 & 0.479 & 10.1\% & 0.032 & $+0.470$ & $+0.086$ & 0.000 & 0.024 \\
+     &  & MB & 0.242 & 0.566 & 9.9\% & 0.034 & $+0.382$ & $+0.081$ & 0.000 & 0.025 \\
+     & \multirow{2}{*}{1024} & NMB & 0.204 & 0.507 & 9.5\% & 0.021 & $+0.333$ & $+0.080$ & 0.004 & 0.024 \\
+     &  & MB & 0.215 & 0.588 & 9.2\% & 0.022 & $+0.325$ & $+0.078$ & 0.002 & 0.025 \\
     \addlinespace
-    REAL-Space & 1024 & NMB & 0.105 & 36.7\% & 0.071 & $+0.296$ & $+0.262$ & $+0.000$ & $+0.001$ \\
-     & 1024 & MB & 0.110 & \textbf{41.0\%} & 0.072 & $+0.280$ & $+0.291$ & $+0.000$ & $+0.001$ \\
+    \multirow{2}{*}{REAL-Space} & \multirow{2}{*}{1024} & NMB & 0.344 & 0.778 & 3.5\% & 0.019 & $+0.180$ & $+0.036$ & 0.000 & 0.103 \\
+     &  & MB & 0.298 & 0.524 & 11.8\% & 0.029 & $+0.221$ & $+0.091$ & 0.000 & 0.061 \\
     \bottomrule
   \end{tabular}
+  \begin{tablenotes}[flushleft]
+    \scriptsize\color{tblnote}\setlength{\itemsep}{1pt}
+    \item \emph{Notes.} Direct contrasts: $J$ unweighted and $J_{\mathrm{w}}$ token-weighted Jaccard, $\mathrm{rel}|\Delta f|$ relative fertility gap, $|\Delta D|$ imbalance gap. Diagnostics: $\Delta c_{100}$ clearance gap and $\Delta$abs absorption gap (BPE $-$ UL); one-sided $\Delta$scaf (BPE) and $\Delta H_g$ (UL). Bootstrap CIs in Appendix~\ref{app:tables}.
+  \end{tablenotes}
+  \end{threeparttable}
 \end{table}

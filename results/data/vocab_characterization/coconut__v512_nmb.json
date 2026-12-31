@@ -1,5 +1,5 @@
 {
-  "jaccard": 0.10108864696734059,
+  "jaccard": 0.2270363951473137,
   "length_profile": {
     "bpe": {
       "histogram": {
@@ -35,25 +35,25 @@
     },
     "unigram": {
       "histogram": {
-        "10": 21,
-        "11": 15,
-        "12": 20,
-        "13": 17,
-        "14": 15,
-        "15": 18,
-        "16": 57,
-        "2": 26,
-        "3": 26,
-        "4": 48,
-        "5": 19,
-        "6": 20,
-        "7": 16,
+        "10": 13,
+        "11": 11,
+        "12": 7,
+        "13": 6,
+        "14": 7,
+        "15": 7,
+        "16": 18,
+        "2": 55,
+        "3": 64,
+        "4": 60,
+        "5": 44,
+        "6": 23,
+        "7": 11,
         "8": 14,
-        "9": 21
+        "9": 13
       },
       "max_length": 16,
-      "mean": 9.002832861189802,
-      "median": 9.0,
+      "mean": 5.977337110481586,
+      "median": 4.0,
       "n_pieces": 353
     }
   },
@@ -62,15 +62,11 @@
     "bpe_only": [
       "#C",
       "#CC",
-      "#N",
-      "%10",
+      "%1",
       "%11",
       "%12",
       "+2",
-      "-c",
-      "-n",
       "2H",
-      "=C",
       "=CC",
       "=CC=C",
       "=CC=CC",
@@ -87,6 +83,7 @@
       "=CCCCCCCCC",
       "=CCCN",
       "=CCN",
+      "=CCN=C",
       "=CCO",
       "=CCOC",
       "=CCOc",
@@ -95,31 +92,23 @@
       "=CO",
       "=COC",
       "=Cc",
-      "=N",
       "=NC",
-      "=NC=CC",
       "=NCC",
-      "=NCCc",
-      "=NN",
       "=NO",
       "=Nc",
-      "=O",
-      "=S",
       "=c",
+      "C#",
       "C#CC",
       "C#CC#",
       "C#CCC",
       "C#CCCC",
-      "C#CCc",
       "C#Cc",
-      "C#N",
-      "C+",
       "C-",
       "C=",
-      "C=C",
       "C=C=C",
       "C=CC",
       "C=CC=C",
+      "C=CC=CC",
       "C=CCC",
       "C=CCCC",
       "C=CCN",
@@ -136,8 +125,6 @@
       "C=c",
       "C@",
       "C@@",
-      "C@@H",
-      "C@H",
       "CBr",
       "CC",
       "CC#",
@@ -145,7 +132,6 @@
       "CC#CC",
       "CC#CC#",
       "CC#CO",
-      "CC#Cc",
       "CC#N",
       "CC=C",
       "CC=CC",
@@ -159,10 +145,8 @@
       "CCCC",
       "CCCC=C",
       "CCCC=CCC=CCC",
-      "CCCCC",
       "CCCCCC",
-      "CCCCCC=CCC=",
-      "CCCCCC=CCC=CCC=",
+      "CCCCCC=CCC=CCC",
       "CCCCCC=CCC=CCC=CCC=",
       "CCCCCC=CCC=CCC=CCC=CCCCC",
       "CCCCCC=CCC=CCCCCCCCC",
@@ -191,7 +175,6 @@
       "CCCCOC",
       "CCCCOc",
       "CCCCc",
-      "CCCN",
       "CCCNC",
       "CCCO",
       "CCCOC",
@@ -199,7 +182,6 @@
       "CCCS",
       "CCCc",
       "CCCn",
-      "CCN",
       "CCN=C",
       "CCNC",
       "CCNCC",
@@ -210,7 +192,6 @@
       "CCOCC",
       "CCOc",
       "CCS",
-      "CCSC",
       "CCSCC",
       "CCSS",
       "CCc",
@@ -232,35 +213,20 @@
       "COCCC",
       "COCCCCCCCCCCCCCCCCCC",
       "COCCCN",
-      "COCCN",
       "COCCNC",
-      "COCCn",
       "COCO",
       "COCc",
       "COS",
-      "COc",
       "CS",
-      "CSC",
-      "CSCC",
       "CSCCC",
       "CSSCC",
-      "CSc",
       "Cc",
-      "Cl-",
       "Clc",
       "Cn",
-      "H+",
       "H-",
-      "N#Cc",
-      "N+",
-      "N=C",
-      "N=C=S",
-      "N=N",
-      "N=c",
+      "N#",
       "N@",
-      "N@+",
       "N@@",
-      "N@@+",
       "NC",
       "NC=O",
       "NCC",
@@ -268,26 +234,19 @@
       "NCCCC",
       "NCCCCC",
       "NCCCCCC",
+      "NCCCCN",
       "NCCCO",
       "NCCCc",
-      "NCCN",
+      "NCCNC",
       "NCCO",
-      "NCCc",
-      "NCCn",
       "NCc",
-      "NH+",
       "NN",
       "NNC",
       "NO",
-      "Na+",
       "Nc",
-      "O+",
-      "O-",
       "O=",
       "O=C",
       "O=Cc",
-      "O=S",
-      "O=c",
       "OC",
       "OC=C",
       "OC=O",
@@ -310,58 +269,49 @@
       "ON",
       "OO",
       "OOC",
-      "OS",
       "Oc",
-      "P@",
-      "P@@",
-      "S+",
       "S@",
-      "S@+",
       "S@@",
-      "S@@+",
       "SC",
       "SCC",
       "SCc",
       "Sc",
-      "c-",
-      "cc",
-      "cc-",
-      "ccccn",
-      "cccnc",
-      "ccncc",
-      "cn",
+      "cccn",
       "cncc",
       "cnccc",
-      "cnccn",
-      "cncnc",
       "co",
       "cocc",
-      "cs",
-      "n+",
-      "nH",
-      "nH+",
-      "nc",
-      "nc-",
       "ncc",
-      "ncccc",
-      "ncccn",
-      "nccs",
-      "nnnn",
-      "o+",
       "occ",
-      "sc"
+      "occc"
     ],
     "shared": [
-      "%1",
+      "#N",
+      "%10",
+      "-c",
+      "-n",
+      "=C",
       "=CC=NC",
       "=CCN=",
-      "=CCN=C",
-      "C#",
+      "=N",
+      "=NC=CC",
+      "=NCCc",
+      "=NN",
+      "=O",
+      "=S",
       "C#C",
       "C#CC#C",
       "C#CCN",
-      "C=CC=CC",
-      "CCCCCC=CCC=CCC",
+      "C#CCc",
+      "C#N",
+      "C+",
+      "C=C",
+      "C@@H",
+      "C@H",
+      "CC#Cc",
+      "CCCCC",
+      "CCCCCC=CCC=",
+      "CCCCCC=CCC=CCC=",
       "CCCCCCC",
       "CCCCCCCC",
       "CCCCCCCCC",
@@ -372,100 +322,136 @@
       "CCCCCCCCCCCCCC",
       "CCCCCCCCCCCCCCC",
       "CCCCCCCCCCCCCCCC",
+      "CCCN",
       "CCCN=C",
+      "CCN",
+      "CCSC",
+      "COCCN",
+      "COCCn",
       "COP",
+      "COc",
+      "CSC",
+      "CSCC",
       "CSS",
       "CSSC",
-      "N#",
+      "CSc",
+      "Cl-",
+      "H+",
       "N#C",
-      "NCCCCN",
+      "N#Cc",
+      "N+",
+      "N=C",
+      "N=C=S",
+      "N=N",
+      "N=c",
+      "N@+",
+      "N@@+",
       "NCCCCNC",
       "NCCCN",
-      "NCCNC",
+      "NCCN",
       "NCCS",
+      "NCCc",
+      "NCCn",
+      "NH+",
       "NS",
+      "Na+",
+      "O+",
+      "O-",
       "O=P",
+      "O=S",
+      "O=c",
       "OP",
+      "OS",
+      "P@",
+      "P@@",
+      "S+",
+      "S@+",
+      "S@@+",
       "SCCNC",
       "SS",
       "SSC",
+      "c-",
+      "cc",
+      "cc-",
       "ccc",
       "cccc",
       "ccccc",
-      "cccn",
+      "ccccn",
+      "cccnc",
       "ccco",
       "cccs",
       "ccn",
       "ccnc",
+      "ccncc",
       "ccoc",
       "ccsc",
+      "cn",
       "cnc",
+      "cnccn",
       "cncn",
+      "cncnc",
       "cnn",
       "coc",
+      "cs",
       "csc",
+      "n+",
+      "nH",
+      "nH+",
+      "nc",
+      "nc-",
       "nccc",
+      "ncccc",
+      "ncccn",
       "nccn",
+      "nccs",
       "ncn",
       "ncnc",
       "nn",
       "nnc",
       "nnnc",
+      "nnnn",
       "no",
       "noc",
+      "o+",
       "oc",
-      "occc",
       "on",
-      "onc"
+      "onc",
+      "sc"
     ],
     "unigram_only": [
-      "#CC#CC#CC#CC#CC#",
-      "#CC#CC#CCCCCCCC#",
-      "#CC#CCC=CCCCCCCC",
-      "#CC#CCCCCCCCCC#C",
-      "#CCCCC#CCCCC#CC",
-      "#CCCCC#CCCCCCCCC",
-      "#CCCCCCC#",
-      "#CCCCCCCCCCCC#",
-      "#CCCOCCC#C",
-      "#CCS",
-      "111In",
-      "123I",
-      "131I",
-      "177Lu",
-      "223Ra",
+      "%20",
+      "%30",
+      "11CH3",
+      "13CH2",
+      "13CH3",
+      "14cH",
       "=C=C=C=C=C=C=C=C",
-      "=CC=CC#CC#CC=CCO",
-      "=CC=CC=C",
       "=CC=CC=CC=CC=C",
-      "=CC=CC=CC=CC=CC=",
-      "=CCC=CCC=CCC=CCC",
-      "=CCC=CCC=CCCC",
-      "=CCC=CCCCCCC",
-      "=CCCC=CC=CC#CCCC",
-      "=CCCCCC=CCCCCC#C",
-      "=CCCCCC=CCCCCC=C",
-      "=CCCCCCCC#CCCCCC",
-      "=CN=C",
-      "=CSCCCCCCS",
-      "=NC=C",
-      "=NC=N",
+      "=CCC=N",
+      "=CN=CC",
+      "=NC=",
       "=NC=NC",
+      "=NCC=",
+      "=NCCC=",
       "=NCCCCCN",
+      "=NCCCCNC",
       "=NCCN",
       "=NCCNC",
       "=NCCS",
-      "=NCN=",
+      "=NCN=C",
       "=NN=C",
-      "Al+",
+      "=NNc",
+      "=NOS",
+      "=NP",
+      "Al+3",
+      "As+",
+      "B-",
+      "B@@-",
+      "Br-",
       "C#CC#CC#C",
       "C#CC#CC#CC#C",
-      "C#CC#CC#CC#CC#C",
-      "C#CC#CC#CCCCCC#C",
-      "C#CC#CC#CCCCCCC#",
       "C#CC#CC#CCO",
       "C#CC#CC=C=C",
-      "C#CC#CC=C=CCCCCC",
       "C#CC#CC=CCO",
       "C#CC#CCCC",
       "C#CC#CCCCC#CC#C",
@@ -474,239 +460,187 @@
       "C#CC#CCCCCCCCC",
       "C#CC#CCCCO",
       "C#CC#CCO",
-      "C#CC=CC",
-      "C#CCC#CC",
-      "C#CCC=CCCCCCCCCO",
       "C#CCCC#C",
       "C#CCCCC",
-      "C#CCCCC#CC#C",
       "C#CCCCCCC",
       "C#CCCCCCCCC",
-      "C#CCCCCCCCCC",
       "C#CCCCCCCCCCCC",
-      "C#CCCNC",
-      "C=C=C=C=C=C",
-      "C=CC#CC#C",
-      "C=CC#CC#CC#CC#C",
+      "C#CCOc",
+      "C#CCSc",
+      "C=C=CBr",
       "C=CC#CC#CC=CC",
-      "C=CC#CC#CC=CC=CC",
-      "C=CC#CCC=CCCCCCC",
-      "C=CC=CC#CC",
-      "C=CC=CC=C",
       "C=CC=CC=CC",
-      "C=CC=CC=CC=C",
-      "C=CC=CC=CC=CC",
       "C=CC=CC=CC=CC=CC",
-      "C=CC=CCC=CCCCC",
-      "C=CC=CCCC=CC=CC",
-      "C=CC=CCCCCC",
-      "C=CC=CCCCCCCCC",
-      "C=CCCC=CC=C",
-      "C=CCCC=CCCC=CCCC",
-      "C=CCCCCCC#CC#C",
-      "C=CCCCCCC#CC#CCO",
-      "C=CCCCCCCCC#CC#C",
-      "C=CCSS",
-      "C=CCSSSSCC=C",
-      "C=CCSSSSSSC",
+      "C=CCC=CCC=CCCCCC",
+      "C=CCCCCCCC#CCCCC",
       "CC#CC#CC#C",
-      "CC#CC#CC#CC=C",
+      "CC#CC#CC#CC#CC#C",
       "CC#CC#CC=C",
-      "CC=CC=CCCC=C",
-      "CC=CCC=CCC=CCC=C",
+      "CC#CCn",
+      "CC#COc",
       "CC=CCC=CCC=CCCCC",
-      "CC=CCC=CCCC",
       "CC=CCC=CCCCCCCCC",
-      "CC=CCCC=CCCC=CC",
-      "CCC#CC#CC#CCCCCC",
-      "CCC=CCC=CC=CC",
-      "CCC=CCC=CCC=CCC",
-      "CCC=CCCCCN",
-      "CCC=NN",
+      "CCC=CCC=CCC=CCC=",
+      "CCC=CCC=CCC=CCCC",
+      "CCC=CCC=CCCC",
+      "CCC=CCCCC",
+      "CCC=CCCCCCC",
+      "CCCC#CBr",
       "CCCC#CC#C",
       "CCCC#CC#CCCCC",
-      "CCCC#CC#CCCCCCCC",
+      "CCCC#CC#CCCCCCC",
       "CCCC#CC=C",
-      "CCCC#CCCCC#CC",
-      "CCCC=CC#CC#CCCCC",
-      "CCCC=CC#CC=C",
-      "CCCC=CC=CC=CC",
-      "CCCC=CCC=CC=CC=C",
-      "CCCC=CCCCCC#C",
-      "CCCCC#CC#CC#CCCC",
-      "CCCCC#CCC#CCCCCC",
-      "CCCCC=CC#CCCCCCC",
-      "CCCCC=CCC#CC#C",
+      "CCCCC#C",
+      "CCCCC#CCC#CC",
+      "CCCCC#CCCCCCCCCc",
       "CCCCC=CCC=CCCCCC",
-      "CCCCC=CCCC=CCCCC",
       "CCCCC=CCCCCCCCC",
-      "CCCCCC#C",
-      "CCCCCC#CC",
       "CCCCCC#CC#C",
       "CCCCCC#CCCCCCCCC",
-      "CCCCCC=CC=C",
       "CCCCCC=CC=CC",
-      "CCCCCC=CCC=C",
-      "CCCCCC=CCC=CCC=C",
       "CCCCCC=CCC=CCCCC",
       "CCCCCC=CCCCCCCCC",
       "CCCCCCC#CC",
-      "CCCCCCC#CC#CCCC",
-      "CCCCCCC#CC#CCOCC",
-      "CCCCCCC=CC=CC=CO",
-      "CCCCCCC=CCC#CC#C",
-      "CCCCCCC=CCCCC",
-      "CCCCCCC=CCCCCCC",
-      "CCCCCCCC#CC#C",
-      "CCCCCCCC#CC=C",
-      "CCCCCCCC=C=CCCCC",
-      "CCCCCCCC=CC=CC",
-      "CCCCCCCC=CCC#C",
+      "CCCCCCCC#CC#CCO",
       "CCCCCCCC=CCCCC",
       "CCCCCCCC=CCCCCCC",
-      "CCCCCCCCC#CC",
-      "CCCCCCCCC#CC#CCO",
-      "CCCCCCCCCC#CCCCC",
-      "CCCCCCCCCC=CC#CC",
-      "CCCCCCCCCC=CCCCC",
-      "CCCCCCCCCCC#CCC",
-      "CCCCCCCCCCCCN=C",
-      "CCCCCCCSSCCCCCCC",
+      "CCCCCCCCC#CCCC",
+      "CCCCCCNCCOc",
       "CCCCNCCCN",
-      "CCCCOCCCN",
-      "CCCNCCCCCCCNCCCN",
-      "CCCNCCCCNCCC",
+      "CCCCNS",
+      "CCCCOCCCNC",
+      "CCCCP",
+      "CCCN=C=S",
       "CCCNCCCNCCCNCCCN",
-      "CCCNCCCS",
-      "CCCNCCNCCCNC",
-      "CCCSCCSCCCN",
+      "CCCNCCNCCCNCC",
       "CCNCCNCCNC",
-      "CCOCCOCCN",
-      "CCOCCOCCOCC",
-      "CCOCCOCCOCCN",
-      "CNCCNCCCNCCN",
-      "CNCCSSC",
+      "CH-",
+      "CNCCC#C",
+      "CNCCNCC",
+      "CNCCNCCCN",
       "COCC#CC",
-      "COCCOCCOCCOCCOCC",
-      "COSCCCCCCN",
-      "CSCCCCCC",
-      "CSCCCCCC#",
-      "CSCCCCCCC#",
-      "CSCCCCCCN",
-      "CSCCCNC",
-      "CSCCNCCSC",
+      "COCCCNC",
+      "COCCCS",
+      "CP",
+      "CSCN",
       "CSCS",
-      "CSSCCCO",
+      "CSSCCCOc",
+      "CSSCNc",
       "CSSSC",
-      "CSSSCSS",
+      "Ca+2",
+      "Cl+3",
       "Co+",
-      "Co-",
-      "Cr+",
-      "Cu+",
+      "Co-3",
       "Fe+",
-      "Fe-",
-      "Hg+",
-      "Mg+",
-      "Mn+",
-      "N#CC#CC#",
+      "Fe+2",
+      "Fe+3",
+      "I-",
+      "K+",
+      "Mg+2",
+      "Mg-2",
+      "N#CC",
       "N#CCCN",
-      "N#CCS",
-      "N#CS",
-      "N=CC=C",
-      "N=CC=N",
-      "N=CN=C",
-      "NCCC#C",
+      "N#CCOc",
+      "N-",
+      "N=",
+      "N=CCS",
+      "N=Nc",
       "NCCCC=CCCC",
-      "NCCCCCCC#CCCCCCC",
-      "NCCCCCCN",
+      "NCCCCCCCl",
       "NCCCCCCNC",
-      "NCCCCCCNCCCCCCN",
       "NCCCCCN",
       "NCCCCCNC",
       "NCCCCCNCCCNC",
-      "NCCCCNCCCCNCCCCN",
-      "NCCCCNCCCCNCCCN",
+      "NCCCCN=C",
       "NCCCCNCCCN",
       "NCCCCNCCCNC",
-      "NCCCCNCCCNCCCN",
-      "NCCCNCCCCCNC",
       "NCCCNCCCCN",
-      "NCCCNCCCCNCCCCN",
       "NCCCNCCCCNCCCN",
       "NCCCNCCCN",
       "NCCCNCCCNCCCN",
-      "NCCCNCCCNCCCNCCC",
-      "NCCCNCCNCCCN",
-      "NCCCOCCOCCOCCCN",
-      "NCCCSCCCSCCCN",
-      "NCCNCCN",
+      "NCCCn",
+      "NCCN=C",
       "NCCNCCNCCN",
-      "NCCNCCNCCNCCN",
-      "NCCOCCOCCN",
-      "NCCSCCCSC",
-      "NCCSCCSCCN",
+      "NCCSCc",
       "NCCSSCCNC",
       "NCSS",
       "NCSSCCCCC",
-      "Ni+",
-      "OCCOCCOCCO",
+      "NCSSCCCCCC",
+      "NH-",
+      "NP",
+      "Ni+2",
+      "OB",
+      "OCCOCCOC",
       "OCCOCCOCCOCCO",
       "OCCOCCOCCOCCOCCO",
+      "OCCOCCOCCOc",
+      "OCCOCCOc",
+      "OH-",
+      "P+",
+      "PH",
+      "S-",
       "S=C=N",
-      "S=C=NCCCCS",
+      "S=c",
+      "S@@H+",
+      "S@H+",
+      "SC#N",
+      "SCC#N",
       "SCCCCS",
       "SCCCS",
-      "SCCN",
-      "SCCN=C",
-      "SCCOCCS",
       "SCCS",
-      "SCSCS",
-      "SCSSCS",
+      "SCSS",
+      "SH",
+      "SH+",
+      "SP",
       "SSCCCCC",
       "SSCCCCCC",
-      "SSCCNC",
-      "SSCN",
-      "SSCSSCSS",
-      "SSCSSS",
+      "SSCCNCCO",
+      "SSCNc",
       "SSS",
       "SSSS",
       "SSSSS",
-      "SSSSSS",
-      "SSSSSSS",
       "SeH",
-      "Sn+",
-      "TlH2",
-      "Zn+",
+      "Zn+2",
+      "cH-",
+      "cccc-",
+      "ccnc-",
       "ccnn",
       "ccno",
-      "ccon",
-      "ccs",
+      "cn-",
+      "cncc-",
       "cnco",
+      "cnnc-",
       "cnnn",
       "cnon",
+      "csc-",
+      "cscn",
+      "csnn",
       "cssc",
-      "ncco",
+      "n-",
+      "nccc-",
+      "nccnc",
+      "ncnc-",
       "ncnn",
-      "ncoc",
       "ncon",
+      "ncsc",
+      "nncc-",
       "nncn",
-      "nnco",
+      "nncs",
       "nnn",
-      "nnoc",
-      "nnon",
-      "nns",
+      "nnsc",
       "nonc",
       "nsc",
-      "ocnc",
+      "nsnc",
+      "oc-",
       "oncc",
-      "oncn",
       "onnc",
-      "pp",
-      "scn",
-      "snc",
-      "snn",
+      "s+",
+      "sccc",
+      "sccn",
+      "scnc",
+      "snnc",
       "ss",
-      "ssc"
+      "sscc-"
     ]
   },
   "rank_frequency": {
@@ -4256,3535 +4190,3535 @@
     ],
     "unigram_holdout": [
       {
-        "freq": 14385,
-        "piece": "ccc",
+        "freq": 71049,
+        "piece": "C@H",
         "rank": 1
+      },
+      {
+        "freq": 68344,
+        "piece": "=O",
+        "rank": 2
+      },
+      {
+        "freq": 65591,
+        "piece": "C@@H",
+        "rank": 3
+      },
+      {
+        "freq": 25997,
+        "piece": "C=C",
+        "rank": 4
+      },
+      {
+        "freq": 23718,
+        "piece": "cc",
+        "rank": 5
+      },
+      {
+        "freq": 15011,
+        "piece": "=C",
+        "rank": 6
+      },
+      {
+        "freq": 14423,
+        "piece": "ccc",
+        "rank": 7
       },
       {
         "freq": 9253,
         "piece": "ccccc",
-        "rank": 2
-      },
-      {
-        "freq": 3280,
-        "piece": "oc",
-        "rank": 3
-      },
-      {
-        "freq": 2843,
-        "piece": "CCCCCCCCCCCCCCCC",
-        "rank": 4
-      },
-      {
-        "freq": 2578,
-        "piece": "cccc",
-        "rank": 5
-      },
-      {
-        "freq": 1366,
-        "piece": "CCCCCCCC",
-        "rank": 6
-      },
-      {
-        "freq": 1002,
-        "piece": "CCCCCCC",
-        "rank": 7
-      },
-      {
-        "freq": 851,
-        "piece": "CCCCCCCCC",
         "rank": 8
       },
       {
-        "freq": 803,
-        "piece": "ccnc",
+        "freq": 5842,
+        "piece": "COc",
         "rank": 9
       },
       {
-        "freq": 756,
-        "piece": "C#C",
+        "freq": 4302,
+        "piece": "CCCCC",
         "rank": 10
       },
       {
-        "freq": 721,
-        "piece": "CCCCCCCCCCCCC",
+        "freq": 3739,
+        "piece": "-c",
         "rank": 11
       },
       {
-        "freq": 701,
-        "piece": "CCCCCCCCCCC",
+        "freq": 3362,
+        "piece": "oc",
         "rank": 12
+      },
+      {
+        "freq": 2833,
+        "piece": "CCCCCCCCCCCCCCCC",
+        "rank": 13
+      },
+      {
+        "freq": 2572,
+        "piece": "cccc",
+        "rank": 14
+      },
+      {
+        "freq": 2483,
+        "piece": "nH",
+        "rank": 15
+      },
+      {
+        "freq": 2425,
+        "piece": "CCN",
+        "rank": 16
+      },
+      {
+        "freq": 1770,
+        "piece": "nc",
+        "rank": 17
+      },
+      {
+        "freq": 1616,
+        "piece": "=N",
+        "rank": 18
+      },
+      {
+        "freq": 1429,
+        "piece": "CCCN",
+        "rank": 19
+      },
+      {
+        "freq": 1396,
+        "piece": "CCCCCCCC",
+        "rank": 20
+      },
+      {
+        "freq": 1303,
+        "piece": "N=C",
+        "rank": 21
+      },
+      {
+        "freq": 1075,
+        "piece": "O-",
+        "rank": 22
+      },
+      {
+        "freq": 982,
+        "piece": "CCCCCCC",
+        "rank": 23
+      },
+      {
+        "freq": 940,
+        "piece": "N+",
+        "rank": 24
+      },
+      {
+        "freq": 844,
+        "piece": "CCCCCCCCC",
+        "rank": 25
+      },
+      {
+        "freq": 747,
+        "piece": "CCCCCCCCCCCCC",
+        "rank": 26
+      },
+      {
+        "freq": 703,
+        "piece": "CCCCCCCCCCC",
+        "rank": 27
       },
       {
         "freq": 677,
         "piece": "COP",
-        "rank": 13
+        "rank": 28
       },
       {
-        "freq": 555,
+        "freq": 670,
+        "piece": "C#C",
+        "rank": 29
+      },
+      {
+        "freq": 551,
         "piece": "CCCCCCCCCCCCCCC",
-        "rank": 14
+        "rank": 30
       },
       {
-        "freq": 534,
+        "freq": 541,
         "piece": "CCCCCCCCCCCC",
-        "rank": 15
+        "rank": 31
       },
       {
-        "freq": 521,
+        "freq": 511,
         "piece": "CCCCCCCCCCCCCC",
-        "rank": 16
+        "rank": 32
       },
       {
         "freq": 493,
         "piece": "ccoc",
-        "rank": 17
+        "rank": 33
       },
       {
-        "freq": 476,
+        "freq": 477,
         "piece": "coc",
-        "rank": 18
+        "rank": 34
       },
       {
-        "freq": 474,
+        "freq": 461,
         "piece": "CCCCCCCCCC",
-        "rank": 19
+        "rank": 35
       },
       {
-        "freq": 368,
+        "freq": 380,
         "piece": "cnc",
-        "rank": 20
+        "rank": 36
       },
       {
-        "freq": 270,
-        "piece": "%1",
-        "rank": 21
+        "freq": 371,
+        "piece": "OS",
+        "rank": 37
       },
       {
-        "freq": 244,
-        "piece": "cccn",
-        "rank": 22
+        "freq": 369,
+        "piece": "cccnc",
+        "rank": 38
+      },
+      {
+        "freq": 356,
+        "piece": "cn",
+        "rank": 39
+      },
+      {
+        "freq": 348,
+        "piece": "O=c",
+        "rank": 40
+      },
+      {
+        "freq": 312,
+        "piece": "NCCc",
+        "rank": 41
+      },
+      {
+        "freq": 304,
+        "piece": "ccnc",
+        "rank": 42
       },
       {
         "freq": 240,
         "piece": "ccco",
-        "rank": 23
+        "rank": 43
       },
       {
-        "freq": 218,
-        "piece": "C#",
-        "rank": 24
+        "freq": 212,
+        "piece": "C#N",
+        "rank": 44
       },
       {
         "freq": 200,
         "piece": "OP",
-        "rank": 25
+        "rank": 45
       },
       {
         "freq": 195,
         "piece": "cccs",
-        "rank": 26
+        "rank": 46
       },
       {
         "freq": 194,
         "piece": "nn",
-        "rank": 27
+        "rank": 47
       },
       {
-        "freq": 171,
-        "piece": "nccc",
-        "rank": 28
+        "freq": 188,
+        "piece": "ccccn",
+        "rank": 48
       },
       {
-        "freq": 167,
-        "piece": "csc",
-        "rank": 29
-      },
-      {
-        "freq": 163,
-        "piece": "CSSC",
-        "rank": 30
+        "freq": 180,
+        "piece": "=S",
+        "rank": 49
       },
       {
         "freq": 157,
-        "piece": "ncnc",
-        "rank": 31
+        "piece": "CSSC",
+        "rank": 50
       },
       {
-        "freq": 142,
+        "freq": 156,
+        "piece": "%10",
+        "rank": 51
+      },
+      {
+        "freq": 153,
+        "piece": "csc",
+        "rank": 52
+      },
+      {
+        "freq": 144,
+        "piece": "Na+",
+        "rank": 53
+      },
+      {
+        "freq": 144,
+        "piece": "n+",
+        "rank": 54
+      },
+      {
+        "freq": 137,
         "piece": "NS",
-        "rank": 32
+        "rank": 55
       },
       {
-        "freq": 126,
+        "freq": 133,
+        "piece": "ncnc",
+        "rank": 56
+      },
+      {
+        "freq": 129,
+        "piece": "COCCN",
+        "rank": 57
+      },
+      {
+        "freq": 129,
+        "piece": "sc",
+        "rank": 58
+      },
+      {
+        "freq": 128,
+        "piece": "ccncc",
+        "rank": 59
+      },
+      {
+        "freq": 127,
+        "piece": "-n",
+        "rank": 60
+      },
+      {
+        "freq": 125,
         "piece": "no",
-        "rank": 33
-      },
-      {
-        "freq": 122,
-        "piece": "nnc",
-        "rank": 34
+        "rank": 61
       },
       {
         "freq": 121,
         "piece": "ccn",
-        "rank": 35
+        "rank": 62
+      },
+      {
+        "freq": 118,
+        "piece": "CSC",
+        "rank": 63
+      },
+      {
+        "freq": 118,
+        "piece": "nnc",
+        "rank": 64
+      },
+      {
+        "freq": 115,
+        "piece": "noc",
+        "rank": 65
       },
       {
         "freq": 114,
-        "piece": "noc",
-        "rank": 36
+        "piece": "nccc",
+        "rank": 66
       },
       {
-        "freq": 89,
+        "freq": 113,
+        "piece": "CSCC",
+        "rank": 67
+      },
+      {
+        "freq": 99,
+        "piece": "o+",
+        "rank": 68
+      },
+      {
+        "freq": 96,
+        "piece": "CSc",
+        "rank": 69
+      },
+      {
+        "freq": 90,
         "piece": "ncn",
-        "rank": 37
+        "rank": 70
       },
       {
-        "freq": 86,
-        "piece": "N#C",
-        "rank": 38
+        "freq": 88,
+        "piece": "NCCN",
+        "rank": 71
       },
       {
-        "freq": 79,
-        "piece": "occc",
-        "rank": 39
+        "freq": 82,
+        "piece": "CCC=CCC=CCC=CCC=",
+        "rank": 72
       },
       {
         "freq": 75,
-        "piece": "CCCCCCCC=CCCCCCC",
-        "rank": 40
+        "piece": "nH+",
+        "rank": 73
       },
       {
-        "freq": 66,
-        "piece": "C#CC#C",
-        "rank": 41
+        "freq": 74,
+        "piece": "CCSC",
+        "rank": 74
       },
       {
-        "freq": 66,
+        "freq": 72,
+        "piece": "cs",
+        "rank": 75
+      },
+      {
+        "freq": 69,
+        "piece": "c-",
+        "rank": 76
+      },
+      {
+        "freq": 68,
         "piece": "on",
-        "rank": 42
+        "rank": 77
       },
       {
-        "freq": 65,
+        "freq": 67,
+        "piece": "C#CC#C",
+        "rank": 78
+      },
+      {
+        "freq": 66,
+        "piece": "CCCCCCCC=CCCCCCC",
+        "rank": 79
+      },
+      {
+        "freq": 63,
         "piece": "CCCN=C",
-        "rank": 43
+        "rank": 80
       },
       {
-        "freq": 60,
+        "freq": 63,
         "piece": "CSS",
-        "rank": 44
+        "rank": 81
       },
       {
-        "freq": 59,
-        "piece": "CC=CCC=CCC=CCC=C",
-        "rank": 45
+        "freq": 55,
+        "piece": "CC#Cc",
+        "rank": 82
       },
       {
-        "freq": 43,
+        "freq": 54,
+        "piece": "N@@+",
+        "rank": 83
+      },
+      {
+        "freq": 51,
+        "piece": "O=S",
+        "rank": 84
+      },
+      {
+        "freq": 49,
+        "piece": "N@+",
+        "rank": 85
+      },
+      {
+        "freq": 48,
+        "piece": "=NN",
+        "rank": 86
+      },
+      {
+        "freq": 45,
         "piece": "SSC",
-        "rank": 46
+        "rank": 87
       },
       {
-        "freq": 42,
+        "freq": 45,
         "piece": "cnn",
-        "rank": 47
+        "rank": 88
+      },
+      {
+        "freq": 44,
+        "piece": "ncccc",
+        "rank": 89
       },
       {
         "freq": 42,
-        "piece": "nccn",
-        "rank": 48
+        "piece": "N=c",
+        "rank": 90
       },
       {
-        "freq": 41,
-        "piece": "NCCCN",
-        "rank": 49
+        "freq": 40,
+        "piece": "N#Cc",
+        "rank": 91
       },
       {
         "freq": 39,
-        "piece": "nnn",
-        "rank": 50
+        "piece": "CCCCCC=CCCCCCCCC",
+        "rank": 92
+      },
+      {
+        "freq": 39,
+        "piece": "NCCCN",
+        "rank": 93
+      },
+      {
+        "freq": 38,
+        "piece": "N=N",
+        "rank": 94
       },
       {
         "freq": 37,
-        "piece": "CC=CCC=CCC=CCCCC",
-        "rank": 51
-      },
-      {
-        "freq": 37,
-        "piece": "ccs",
-        "rank": 52
-      },
-      {
-        "freq": 36,
-        "piece": "=CN=C",
-        "rank": 53
+        "piece": "nccs",
+        "rank": 95
       },
       {
         "freq": 36,
         "piece": "NCCS",
-        "rank": 54
+        "rank": 96
       },
       {
         "freq": 34,
         "piece": "C#CCN",
-        "rank": 55
+        "rank": 97
       },
       {
-        "freq": 34,
-        "piece": "CCCCCC=CCC=CCCCC",
-        "rank": 56
+        "freq": 33,
+        "piece": "S+",
+        "rank": 98
       },
       {
         "freq": 33,
         "piece": "ccsc",
-        "rank": 57
+        "rank": 99
+      },
+      {
+        "freq": 33,
+        "piece": "cnccn",
+        "rank": 100
+      },
+      {
+        "freq": 32,
+        "piece": "CCCCCC=CCC=CCCCC",
+        "rank": 101
       },
       {
         "freq": 31,
         "piece": "nnnc",
-        "rank": 58
+        "rank": 102
+      },
+      {
+        "freq": 31,
+        "piece": "nnnn",
+        "rank": 103
       },
       {
         "freq": 30,
         "piece": "SS",
-        "rank": 59
-      },
-      {
-        "freq": 29,
-        "piece": "CCCCCC=CCCCCCCCC",
-        "rank": 60
+        "rank": 104
       },
       {
         "freq": 27,
-        "piece": "C=CC=CC",
-        "rank": 61
+        "piece": "=CCN=",
+        "rank": 105
       },
       {
-        "freq": 27,
-        "piece": "NCCNC",
-        "rank": 62
+        "freq": 26,
+        "piece": "CCC=CCC=CCC=CCCC",
+        "rank": 106
+      },
+      {
+        "freq": 26,
+        "piece": "P@@",
+        "rank": 107
+      },
+      {
+        "freq": 25,
+        "piece": "Cl-",
+        "rank": 108
+      },
+      {
+        "freq": 25,
+        "piece": "N#C",
+        "rank": 109
       },
       {
         "freq": 24,
-        "piece": "=NC=C",
-        "rank": 63
+        "piece": "C#CCc",
+        "rank": 110
+      },
+      {
+        "freq": 24,
+        "piece": "O+",
+        "rank": 111
+      },
+      {
+        "freq": 24,
+        "piece": "P@",
+        "rank": 112
+      },
+      {
+        "freq": 24,
+        "piece": "cncnc",
+        "rank": 113
       },
       {
         "freq": 23,
         "piece": "O=P",
-        "rank": 64
+        "rank": 114
       },
       {
         "freq": 21,
-        "piece": "CCC=CCC=CCC=CCC",
-        "rank": 65
+        "piece": "N#CC",
+        "rank": 115
       },
       {
         "freq": 21,
         "piece": "NCCCCNC",
-        "rank": 66
+        "rank": 116
       },
       {
         "freq": 21,
         "piece": "SCCNC",
-        "rank": 67
+        "rank": 117
+      },
+      {
+        "freq": 20,
+        "piece": "N=C=S",
+        "rank": 118
+      },
+      {
+        "freq": 19,
+        "piece": "CCC=CCC=CCCC",
+        "rank": 119
+      },
+      {
+        "freq": 19,
+        "piece": "NCCn",
+        "rank": 120
+      },
+      {
+        "freq": 19,
+        "piece": "cc-",
+        "rank": 121
       },
       {
         "freq": 19,
         "piece": "cncn",
-        "rank": 68
+        "rank": 122
+      },
+      {
+        "freq": 19,
+        "piece": "nc-",
+        "rank": 123
       },
       {
         "freq": 18,
-        "piece": "=CCC=CCC=CCCC",
-        "rank": 69
+        "piece": "CCCCCC=CCC=CCC=",
+        "rank": 124
       },
       {
-        "freq": 18,
-        "piece": "=CCN=",
-        "rank": 70
+        "freq": 17,
+        "piece": "=NC=CC",
+        "rank": 125
+      },
+      {
+        "freq": 17,
+        "piece": "CP",
+        "rank": 126
+      },
+      {
+        "freq": 16,
+        "piece": "I-",
+        "rank": 127
+      },
+      {
+        "freq": 15,
+        "piece": "C+",
+        "rank": 128
+      },
+      {
+        "freq": 15,
+        "piece": "COCCCNC",
+        "rank": 129
+      },
+      {
+        "freq": 14,
+        "piece": "NCCCn",
+        "rank": 130
+      },
+      {
+        "freq": 14,
+        "piece": "ncccn",
+        "rank": 131
+      },
+      {
+        "freq": 14,
+        "piece": "onc",
+        "rank": 132
       },
       {
         "freq": 13,
-        "piece": "onc",
-        "rank": 71
+        "piece": "=CN=CC",
+        "rank": 133
+      },
+      {
+        "freq": 13,
+        "piece": "CCC=CCCCC",
+        "rank": 134
+      },
+      {
+        "freq": 13,
+        "piece": "COCCn",
+        "rank": 135
+      },
+      {
+        "freq": 13,
+        "piece": "NCCCNCCCCN",
+        "rank": 136
+      },
+      {
+        "freq": 13,
+        "piece": "S@+",
+        "rank": 137
+      },
+      {
+        "freq": 13,
+        "piece": "S@@+",
+        "rank": 138
       },
       {
         "freq": 12,
         "piece": "=CC=NC",
-        "rank": 72
+        "rank": 139
       },
       {
         "freq": 12,
-        "piece": "=CCC=CCCCCCC",
-        "rank": 73
+        "piece": "CC=CCC=CCC=CCCCC",
+        "rank": 140
       },
       {
         "freq": 12,
-        "piece": "NCCCNCCCCN",
-        "rank": 74
+        "piece": "CCC=CCCCCCC",
+        "rank": 141
+      },
+      {
+        "freq": 12,
+        "piece": "NH+",
+        "rank": 142
       },
       {
         "freq": 11,
-        "piece": "NCCCCN",
-        "rank": 75
+        "piece": "C=C=CBr",
+        "rank": 143
       },
       {
         "freq": 10,
-        "piece": "CCCCCC=CCC=CCC=C",
-        "rank": 76
+        "piece": "C#CCCCC",
+        "rank": 144
+      },
+      {
+        "freq": 10,
+        "piece": "K+",
+        "rank": 145
       },
       {
         "freq": 10,
         "piece": "NCCCCCNC",
-        "rank": 77
+        "rank": 146
       },
       {
         "freq": 9,
-        "piece": "=CCN=C",
-        "rank": 78
+        "piece": "CCCCC#C",
+        "rank": 147
       },
       {
         "freq": 9,
-        "piece": "C#CCCCC",
-        "rank": 79
+        "piece": "N-",
+        "rank": 148
       },
       {
         "freq": 9,
         "piece": "NCCSSCCNC",
-        "rank": 80
+        "rank": 149
+      },
+      {
+        "freq": 9,
+        "piece": "S@@H+",
+        "rank": 150
       },
       {
         "freq": 8,
-        "piece": "=CC=CC=C",
-        "rank": 81
+        "piece": "=NC=",
+        "rank": 151
+      },
+      {
+        "freq": 8,
+        "piece": "CC#CC#CC#C",
+        "rank": 152
       },
       {
         "freq": 8,
         "piece": "CCCCC=CCCCCCCCC",
-        "rank": 82
+        "rank": 153
       },
       {
         "freq": 8,
-        "piece": "CCCCCC=CCC=CCC",
-        "rank": 83
+        "piece": "Ca+2",
+        "rank": 154
       },
       {
         "freq": 8,
         "piece": "cnco",
-        "rank": 84
+        "rank": 155
+      },
+      {
+        "freq": 8,
+        "piece": "nnn",
+        "rank": 156
       },
       {
         "freq": 7,
-        "piece": "=NCN=",
-        "rank": 85
+        "piece": "=CCC=N",
+        "rank": 157
       },
       {
         "freq": 7,
-        "piece": "Fe+",
-        "rank": 86
+        "piece": "=NCN=C",
+        "rank": 158
+      },
+      {
+        "freq": 7,
+        "piece": "CCCCC=CCC=CCCCCC",
+        "rank": 159
+      },
+      {
+        "freq": 7,
+        "piece": "S@H+",
+        "rank": 160
       },
       {
         "freq": 7,
         "piece": "SSSS",
-        "rank": 87
+        "rank": 161
+      },
+      {
+        "freq": 7,
+        "piece": "csc-",
+        "rank": 162
+      },
+      {
+        "freq": 7,
+        "piece": "n-",
+        "rank": 163
       },
       {
         "freq": 6,
-        "piece": "C#CCCCCCC",
-        "rank": 88
+        "piece": "=NCCc",
+        "rank": 164
       },
       {
         "freq": 6,
-        "piece": "CC#CC#CC#C",
-        "rank": 89
+        "piece": "Br-",
+        "rank": 165
       },
       {
         "freq": 6,
         "piece": "COCC#CC",
-        "rank": 90
+        "rank": 166
       },
       {
         "freq": 6,
-        "piece": "N=CC=C",
-        "rank": 91
+        "piece": "CSCN",
+        "rank": 167
+      },
+      {
+        "freq": 6,
+        "piece": "Fe+3",
+        "rank": 168
+      },
+      {
+        "freq": 6,
+        "piece": "N=",
+        "rank": 169
+      },
+      {
+        "freq": 6,
+        "piece": "NH-",
+        "rank": 170
       },
       {
         "freq": 6,
         "piece": "SCCS",
-        "rank": 92
+        "rank": 171
+      },
+      {
+        "freq": 6,
+        "piece": "cccc-",
+        "rank": 172
+      },
+      {
+        "freq": 6,
+        "piece": "nccn",
+        "rank": 173
       },
       {
         "freq": 5,
         "piece": "=NC=NC",
-        "rank": 93
+        "rank": 174
+      },
+      {
+        "freq": 5,
+        "piece": "=NCC=",
+        "rank": 175
       },
       {
         "freq": 5,
         "piece": "=NCCNC",
-        "rank": 94
+        "rank": 176
+      },
+      {
+        "freq": 5,
+        "piece": "=NNc",
+        "rank": 177
+      },
+      {
+        "freq": 5,
+        "piece": "=NOS",
+        "rank": 178
       },
       {
         "freq": 5,
         "piece": "C#CC#CCCC",
-        "rank": 95
+        "rank": 179
+      },
+      {
+        "freq": 5,
+        "piece": "C#CCCCCCC",
+        "rank": 180
       },
       {
         "freq": 5,
         "piece": "C#CCCCCCCCCCCC",
-        "rank": 96
+        "rank": 181
       },
       {
         "freq": 5,
-        "piece": "CCCCC=CCC=CCCCCC",
-        "rank": 97
+        "piece": "C#CCOc",
+        "rank": 182
+      },
+      {
+        "freq": 5,
+        "piece": "CSSCNc",
+        "rank": 183
+      },
+      {
+        "freq": 5,
+        "piece": "N=Nc",
+        "rank": 184
       },
       {
         "freq": 5,
         "piece": "SSS",
-        "rank": 98
+        "rank": 185
+      },
+      {
+        "freq": 5,
+        "piece": "cH-",
+        "rank": 186
+      },
+      {
+        "freq": 4,
+        "piece": "#N",
+        "rank": 187
       },
       {
         "freq": 4,
         "piece": "C#CC#CC#C",
-        "rank": 99
+        "rank": 188
       },
       {
         "freq": 4,
         "piece": "C#CC#CC#CCO",
-        "rank": 100
+        "rank": 189
       },
       {
         "freq": 4,
         "piece": "C#CC#CCCCO",
-        "rank": 101
+        "rank": 190
+      },
+      {
+        "freq": 4,
+        "piece": "C#CCCCCCCCC",
+        "rank": 191
       },
       {
         "freq": 4,
         "piece": "C=CC=CC=CC",
-        "rank": 102
-      },
-      {
-        "freq": 4,
-        "piece": "C=CCSS",
-        "rank": 103
+        "rank": 192
       },
       {
         "freq": 4,
         "piece": "CCCC#CC#C",
-        "rank": 104
-      },
-      {
-        "freq": 4,
-        "piece": "CCCCC=CCCC=CCCCC",
-        "rank": 105
+        "rank": 193
       },
       {
         "freq": 4,
         "piece": "CCCCNCCCN",
-        "rank": 106
+        "rank": 194
       },
       {
         "freq": 4,
         "piece": "CSCS",
-        "rank": 107
+        "rank": 195
       },
       {
         "freq": 4,
-        "piece": "CSSCCCO",
-        "rank": 108
+        "piece": "CSSCCCOc",
+        "rank": 196
       },
       {
         "freq": 4,
         "piece": "CSSSC",
-        "rank": 109
+        "rank": 197
       },
       {
         "freq": 4,
-        "piece": "NCSSCCCCC",
-        "rank": 110
+        "piece": "Cl+3",
+        "rank": 198
+      },
+      {
+        "freq": 4,
+        "piece": "NCCN=C",
+        "rank": 199
+      },
+      {
+        "freq": 4,
+        "piece": "NCSSCCCCCC",
+        "rank": 200
+      },
+      {
+        "freq": 4,
+        "piece": "SC#N",
+        "rank": 201
+      },
+      {
+        "freq": 4,
+        "piece": "SH",
+        "rank": 202
       },
       {
         "freq": 4,
         "piece": "ccnn",
-        "rank": 111
+        "rank": 203
       },
       {
         "freq": 4,
         "piece": "cnnn",
-        "rank": 112
+        "rank": 204
       },
       {
         "freq": 4,
         "piece": "cnon",
-        "rank": 113
+        "rank": 205
       },
       {
         "freq": 4,
-        "piece": "ncoc",
-        "rank": 114
-      },
-      {
-        "freq": 4,
-        "piece": "snc",
-        "rank": 115
-      },
-      {
-        "freq": 4,
-        "piece": "snn",
-        "rank": 116
+        "piece": "ncsc",
+        "rank": 206
       },
       {
         "freq": 3,
         "piece": "=C=C=C=C=C=C=C=C",
-        "rank": 117
-      },
-      {
-        "freq": 3,
-        "piece": "=CCC=CCC=CCC=CCC",
-        "rank": 118
-      },
-      {
-        "freq": 3,
-        "piece": "=NC=N",
-        "rank": 119
+        "rank": 207
       },
       {
         "freq": 3,
         "piece": "=NN=C",
-        "rank": 120
+        "rank": 208
       },
       {
         "freq": 3,
-        "piece": "C#CC=CC",
-        "rank": 121
+        "piece": "C#CC#CC#CC#C",
+        "rank": 209
       },
       {
         "freq": 3,
         "piece": "CC#CC#CC=C",
-        "rank": 122
+        "rank": 210
       },
       {
         "freq": 3,
-        "piece": "CCCCCC#CC",
-        "rank": 123
+        "piece": "CCCC#CBr",
+        "rank": 211
       },
       {
         "freq": 3,
-        "piece": "Mg+",
-        "rank": 124
+        "piece": "CCCCCC#CC#C",
+        "rank": 212
       },
       {
         "freq": 3,
-        "piece": "N=CN=C",
-        "rank": 125
+        "piece": "CCCCCCC#CC",
+        "rank": 213
+      },
+      {
+        "freq": 3,
+        "piece": "CCCCP",
+        "rank": 214
+      },
+      {
+        "freq": 3,
+        "piece": "Mg+2",
+        "rank": 215
       },
       {
         "freq": 3,
         "piece": "NCSS",
-        "rank": 126
+        "rank": 216
+      },
+      {
+        "freq": 3,
+        "piece": "OCCOCCOc",
+        "rank": 217
       },
       {
         "freq": 3,
         "piece": "S=C=N",
-        "rank": 127
+        "rank": 218
+      },
+      {
+        "freq": 3,
+        "piece": "cscn",
+        "rank": 219
+      },
+      {
+        "freq": 3,
+        "piece": "csnn",
+        "rank": 220
+      },
+      {
+        "freq": 3,
+        "piece": "nccnc",
+        "rank": 221
       },
       {
         "freq": 3,
         "piece": "nonc",
-        "rank": 128
+        "rank": 222
       },
       {
         "freq": 3,
-        "piece": "ocnc",
-        "rank": 129
+        "piece": "oc-",
+        "rank": 223
       },
       {
         "freq": 3,
-        "piece": "scn",
-        "rank": 130
+        "piece": "sccc",
+        "rank": 224
       },
       {
         "freq": 3,
-        "piece": "ssc",
-        "rank": 131
+        "piece": "scnc",
+        "rank": 225
+      },
+      {
+        "freq": 3,
+        "piece": "ss",
+        "rank": 226
       },
       {
         "freq": 2,
         "piece": "=NCCCCCN",
-        "rank": 132
+        "rank": 227
       },
       {
         "freq": 2,
         "piece": "=NCCN",
-        "rank": 133
-      },
-      {
-        "freq": 2,
-        "piece": "C#CC#CC#CC#C",
-        "rank": 134
+        "rank": 228
       },
       {
         "freq": 2,
         "piece": "C#CC#CC=C=C",
-        "rank": 135
+        "rank": 229
       },
       {
         "freq": 2,
         "piece": "C#CC#CCCCC#CC#C",
-        "rank": 136
+        "rank": 230
       },
       {
         "freq": 2,
         "piece": "C#CC#CCO",
-        "rank": 137
+        "rank": 231
       },
       {
         "freq": 2,
-        "piece": "C#CCCCCCCCC",
-        "rank": 138
+        "piece": "CC#CCn",
+        "rank": 232
       },
       {
         "freq": 2,
-        "piece": "C#CCCCCCCCCC",
-        "rank": 139
+        "piece": "CCCCCCCCC#CCCC",
+        "rank": 233
       },
       {
         "freq": 2,
-        "piece": "C=CC=CC=C",
-        "rank": 140
-      },
-      {
-        "freq": 2,
-        "piece": "CCC=CCCCCN",
-        "rank": 141
-      },
-      {
-        "freq": 2,
-        "piece": "CCC=NN",
-        "rank": 142
-      },
-      {
-        "freq": 2,
-        "piece": "CCCCCC#CCCCCCCCC",
-        "rank": 143
-      },
-      {
-        "freq": 2,
-        "piece": "CCCCCCC#CC",
-        "rank": 144
+        "piece": "CCCCNS",
+        "rank": 234
       },
       {
         "freq": 2,
         "piece": "Co+",
-        "rank": 145
-      },
-      {
-        "freq": 2,
-        "piece": "Fe-",
-        "rank": 146
-      },
-      {
-        "freq": 2,
-        "piece": "NCCC#C",
-        "rank": 147
+        "rank": 235
       },
       {
         "freq": 2,
         "piece": "NCCCCCCNC",
-        "rank": 148
+        "rank": 236
+      },
+      {
+        "freq": 2,
+        "piece": "NCCCCN=C",
+        "rank": 237
       },
       {
         "freq": 2,
         "piece": "NCCCCNCCCN",
-        "rank": 149
+        "rank": 238
       },
       {
         "freq": 2,
         "piece": "NCCCCNCCCNC",
-        "rank": 150
+        "rank": 239
       },
       {
         "freq": 2,
         "piece": "NCCCNCCCCNCCCN",
-        "rank": 151
+        "rank": 240
       },
       {
         "freq": 2,
         "piece": "NCCCNCCCN",
-        "rank": 152
+        "rank": 241
+      },
+      {
+        "freq": 2,
+        "piece": "NP",
+        "rank": 242
       },
       {
         "freq": 2,
         "piece": "OCCOCCOCCOCCO",
-        "rank": 153
+        "rank": 243
       },
       {
         "freq": 2,
-        "piece": "SCCN",
-        "rank": 154
+        "piece": "PH",
+        "rank": 244
+      },
+      {
+        "freq": 2,
+        "piece": "S=c",
+        "rank": 245
       },
       {
         "freq": 2,
         "piece": "SSCCCCC",
-        "rank": 155
+        "rank": 246
       },
       {
         "freq": 2,
         "piece": "SSCCCCCC",
-        "rank": 156
+        "rank": 247
       },
       {
         "freq": 2,
-        "piece": "SSCN",
-        "rank": 157
+        "piece": "SSCNc",
+        "rank": 248
       },
       {
         "freq": 2,
         "piece": "SSSSS",
-        "rank": 158
+        "rank": 249
       },
       {
         "freq": 2,
         "piece": "ccno",
-        "rank": 159
-      },
-      {
-        "freq": 2,
-        "piece": "ccon",
-        "rank": 160
+        "rank": 250
       },
       {
         "freq": 2,
         "piece": "ncon",
-        "rank": 161
+        "rank": 251
       },
       {
         "freq": 2,
         "piece": "nncn",
-        "rank": 162
+        "rank": 252
       },
       {
         "freq": 2,
-        "piece": "nns",
-        "rank": 163
+        "piece": "nsnc",
+        "rank": 253
       },
       {
         "freq": 2,
-        "piece": "oncc",
-        "rank": 164
-      },
-      {
-        "freq": 2,
-        "piece": "ss",
-        "rank": 165
+        "piece": "sscc-",
+        "rank": 254
       },
       {
         "freq": 1,
-        "piece": "Al+",
-        "rank": 166
+        "piece": "=NCCC=",
+        "rank": 255
+      },
+      {
+        "freq": 1,
+        "piece": "Al+3",
+        "rank": 256
+      },
+      {
+        "freq": 1,
+        "piece": "B-",
+        "rank": 257
       },
       {
         "freq": 1,
         "piece": "C#CCCC#C",
-        "rank": 167
+        "rank": 258
       },
       {
         "freq": 1,
-        "piece": "C#CCCCC#CC#C",
-        "rank": 168
+        "piece": "CCCCC#CCCCCCCCCc",
+        "rank": 259
       },
       {
         "freq": 1,
-        "piece": "C#CCCNC",
-        "rank": 169
+        "piece": "CCCCCC#CCCCCCCCC",
+        "rank": 260
       },
       {
         "freq": 1,
-        "piece": "C=C=C=C=C=C",
-        "rank": 170
-      },
-      {
-        "freq": 1,
-        "piece": "C=CC#CC#CC#CC#C",
-        "rank": 171
-      },
-      {
-        "freq": 1,
-        "piece": "C=CC=CC#CC",
-        "rank": 172
-      },
-      {
-        "freq": 1,
-        "piece": "C=CC=CCC=CCCCC",
-        "rank": 173
-      },
-      {
-        "freq": 1,
-        "piece": "C=CC=CCCCCC",
-        "rank": 174
-      },
-      {
-        "freq": 1,
-        "piece": "C=CCCCCCC#CC#C",
-        "rank": 175
-      },
-      {
-        "freq": 1,
-        "piece": "CC#CC#CC#CC=C",
-        "rank": 176
-      },
-      {
-        "freq": 1,
-        "piece": "CC=CCC=CCCC",
-        "rank": 177
-      },
-      {
-        "freq": 1,
-        "piece": "CCC#CC#CC#CCCCCC",
-        "rank": 178
-      },
-      {
-        "freq": 1,
-        "piece": "CCCC#CC#CCCCCCCC",
-        "rank": 179
-      },
-      {
-        "freq": 1,
-        "piece": "CCCC=CC#CC=C",
-        "rank": 180
-      },
-      {
-        "freq": 1,
-        "piece": "CCCC=CC=CC=CC",
-        "rank": 181
-      },
-      {
-        "freq": 1,
-        "piece": "CCCCCC#C",
-        "rank": 182
-      },
-      {
-        "freq": 1,
-        "piece": "CCCCCCC=CCCCCCC",
-        "rank": 183
-      },
-      {
-        "freq": 1,
-        "piece": "CCCCCCCC#CC#C",
-        "rank": 184
-      },
-      {
-        "freq": 1,
-        "piece": "CCCCCCCC=C=CCCCC",
-        "rank": 185
+        "piece": "CCCCCCCC#CC#CCO",
+        "rank": 261
       },
       {
         "freq": 1,
         "piece": "CCCCCCCC=CCCCC",
-        "rank": 186
+        "rank": 262
       },
       {
         "freq": 1,
-        "piece": "CCCCCCCCC#CC",
-        "rank": 187
+        "piece": "CCCCCCNCCOc",
+        "rank": 263
       },
       {
         "freq": 1,
-        "piece": "CCCCCCCCC#CC#CCO",
-        "rank": 188
-      },
-      {
-        "freq": 1,
-        "piece": "CCCCCCCCCC#CCCCC",
-        "rank": 189
-      },
-      {
-        "freq": 1,
-        "piece": "CCCCCCCCCCCCN=C",
-        "rank": 190
-      },
-      {
-        "freq": 1,
-        "piece": "CCCCOCCCN",
-        "rank": 191
+        "piece": "CCCCOCCCNC",
+        "rank": 264
       },
       {
         "freq": 1,
         "piece": "CCCNCCCNCCCNCCCN",
-        "rank": 192
+        "rank": 265
       },
       {
         "freq": 1,
-        "piece": "CCOCCOCCN",
-        "rank": 193
+        "piece": "CH-",
+        "rank": 266
       },
       {
         "freq": 1,
-        "piece": "CNCCSSC",
-        "rank": 194
+        "piece": "CNCCC#C",
+        "rank": 267
       },
       {
         "freq": 1,
-        "piece": "CSCCCNC",
-        "rank": 195
+        "piece": "CNCCNCC",
+        "rank": 268
       },
       {
         "freq": 1,
-        "piece": "N#CS",
-        "rank": 196
+        "piece": "CNCCNCCCN",
+        "rank": 269
+      },
+      {
+        "freq": 1,
+        "piece": "Fe+2",
+        "rank": 270
+      },
+      {
+        "freq": 1,
+        "piece": "N#CCOc",
+        "rank": 271
+      },
+      {
+        "freq": 1,
+        "piece": "N=CCS",
+        "rank": 272
       },
       {
         "freq": 1,
         "piece": "NCCCC=CCCC",
-        "rank": 197
-      },
-      {
-        "freq": 1,
-        "piece": "NCCCCCCC#CCCCCCC",
-        "rank": 198
-      },
-      {
-        "freq": 1,
-        "piece": "NCCCCCCN",
-        "rank": 199
-      },
-      {
-        "freq": 1,
-        "piece": "NCCCNCCCCNCCCCN",
-        "rank": 200
-      },
-      {
-        "freq": 1,
-        "piece": "NCCNCCN",
-        "rank": 201
+        "rank": 273
       },
       {
         "freq": 1,
         "piece": "NCCNCCNCCN",
-        "rank": 202
+        "rank": 274
       },
       {
         "freq": 1,
-        "piece": "Ni+",
-        "rank": 203
+        "piece": "Ni+2",
+        "rank": 275
       },
       {
         "freq": 1,
-        "piece": "OCCOCCOCCO",
-        "rank": 204
+        "piece": "OB",
+        "rank": 276
+      },
+      {
+        "freq": 1,
+        "piece": "OCCOCCOC",
+        "rank": 277
       },
       {
         "freq": 1,
         "piece": "OCCOCCOCCOCCOCCO",
-        "rank": 205
+        "rank": 278
+      },
+      {
+        "freq": 1,
+        "piece": "OCCOCCOCCOc",
+        "rank": 279
+      },
+      {
+        "freq": 1,
+        "piece": "P+",
+        "rank": 280
+      },
+      {
+        "freq": 1,
+        "piece": "S-",
+        "rank": 281
+      },
+      {
+        "freq": 1,
+        "piece": "SCC#N",
+        "rank": 282
       },
       {
         "freq": 1,
         "piece": "SCCCCS",
-        "rank": 206
+        "rank": 283
       },
       {
         "freq": 1,
         "piece": "SCCCS",
-        "rank": 207
+        "rank": 284
       },
       {
         "freq": 1,
-        "piece": "SCCN=C",
-        "rank": 208
+        "piece": "SCSS",
+        "rank": 285
+      },
+      {
+        "freq": 1,
+        "piece": "ccnc-",
+        "rank": 286
+      },
+      {
+        "freq": 1,
+        "piece": "cn-",
+        "rank": 287
+      },
+      {
+        "freq": 1,
+        "piece": "cncc-",
+        "rank": 288
+      },
+      {
+        "freq": 1,
+        "piece": "cnnc-",
+        "rank": 289
       },
       {
         "freq": 1,
         "piece": "cssc",
-        "rank": 209
+        "rank": 290
       },
       {
         "freq": 1,
         "piece": "ncnn",
-        "rank": 210
+        "rank": 291
+      },
+      {
+        "freq": 1,
+        "piece": "nncs",
+        "rank": 292
       },
       {
         "freq": 1,
         "piece": "nsc",
-        "rank": 211
-      },
-      {
-        "freq": 0,
-        "piece": "#CC#CC#CC#CC#CC#",
-        "rank": 212
-      },
-      {
-        "freq": 0,
-        "piece": "#CC#CC#CCCCCCCC#",
-        "rank": 213
-      },
-      {
-        "freq": 0,
-        "piece": "#CC#CCC=CCCCCCCC",
-        "rank": 214
-      },
-      {
-        "freq": 0,
-        "piece": "#CC#CCCCCCCCCC#C",
-        "rank": 215
-      },
-      {
-        "freq": 0,
-        "piece": "#CCCCC#CCCCC#CC",
-        "rank": 216
-      },
-      {
-        "freq": 0,
-        "piece": "#CCCCC#CCCCCCCCC",
-        "rank": 217
-      },
-      {
-        "freq": 0,
-        "piece": "#CCCCCCC#",
-        "rank": 218
-      },
-      {
-        "freq": 0,
-        "piece": "#CCCCCCCCCCCC#",
-        "rank": 219
-      },
-      {
-        "freq": 0,
-        "piece": "#CCCOCCC#C",
-        "rank": 220
-      },
-      {
-        "freq": 0,
-        "piece": "#CCS",
-        "rank": 221
-      },
-      {
-        "freq": 0,
-        "piece": "111In",
-        "rank": 222
-      },
-      {
-        "freq": 0,
-        "piece": "123I",
-        "rank": 223
-      },
-      {
-        "freq": 0,
-        "piece": "131I",
-        "rank": 224
-      },
-      {
-        "freq": 0,
-        "piece": "177Lu",
-        "rank": 225
-      },
-      {
-        "freq": 0,
-        "piece": "223Ra",
-        "rank": 226
-      },
-      {
-        "freq": 0,
-        "piece": "=CC=CC#CC#CC=CCO",
-        "rank": 227
-      },
-      {
-        "freq": 0,
-        "piece": "=CC=CC=CC=CC=C",
-        "rank": 228
-      },
-      {
-        "freq": 0,
-        "piece": "=CC=CC=CC=CC=CC=",
-        "rank": 229
-      },
-      {
-        "freq": 0,
-        "piece": "=CCCC=CC=CC#CCCC",
-        "rank": 230
-      },
-      {
-        "freq": 0,
-        "piece": "=CCCCCC=CCCCCC#C",
-        "rank": 231
-      },
-      {
-        "freq": 0,
-        "piece": "=CCCCCC=CCCCCC=C",
-        "rank": 232
-      },
-      {
-        "freq": 0,
-        "piece": "=CCCCCCCC#CCCCCC",
-        "rank": 233
-      },
-      {
-        "freq": 0,
-        "piece": "=CSCCCCCCS",
-        "rank": 234
-      },
-      {
-        "freq": 0,
-        "piece": "=NCCS",
-        "rank": 235
-      },
-      {
-        "freq": 0,
-        "piece": "C#CC#CC#CC#CC#C",
-        "rank": 236
-      },
-      {
-        "freq": 0,
-        "piece": "C#CC#CC#CCCCCC#C",
-        "rank": 237
-      },
-      {
-        "freq": 0,
-        "piece": "C#CC#CC#CCCCCCC#",
-        "rank": 238
-      },
-      {
-        "freq": 0,
-        "piece": "C#CC#CC=C=CCCCCC",
-        "rank": 239
-      },
-      {
-        "freq": 0,
-        "piece": "C#CC#CC=CCO",
-        "rank": 240
-      },
-      {
-        "freq": 0,
-        "piece": "C#CC#CCCCCCC",
-        "rank": 241
-      },
-      {
-        "freq": 0,
-        "piece": "C#CC#CCCCCCCC#C",
-        "rank": 242
-      },
-      {
-        "freq": 0,
-        "piece": "C#CC#CCCCCCCCC",
-        "rank": 243
-      },
-      {
-        "freq": 0,
-        "piece": "C#CCC#CC",
-        "rank": 244
-      },
-      {
-        "freq": 0,
-        "piece": "C#CCC=CCCCCCCCCO",
-        "rank": 245
-      },
-      {
-        "freq": 0,
-        "piece": "C=CC#CC#C",
-        "rank": 246
-      },
-      {
-        "freq": 0,
-        "piece": "C=CC#CC#CC=CC",
-        "rank": 247
-      },
-      {
-        "freq": 0,
-        "piece": "C=CC#CC#CC=CC=CC",
-        "rank": 248
-      },
-      {
-        "freq": 0,
-        "piece": "C=CC#CCC=CCCCCCC",
-        "rank": 249
-      },
-      {
-        "freq": 0,
-        "piece": "C=CC=CC=CC=C",
-        "rank": 250
-      },
-      {
-        "freq": 0,
-        "piece": "C=CC=CC=CC=CC",
-        "rank": 251
-      },
-      {
-        "freq": 0,
-        "piece": "C=CC=CC=CC=CC=CC",
-        "rank": 252
-      },
-      {
-        "freq": 0,
-        "piece": "C=CC=CCCC=CC=CC",
-        "rank": 253
-      },
-      {
-        "freq": 0,
-        "piece": "C=CC=CCCCCCCCC",
-        "rank": 254
-      },
-      {
-        "freq": 0,
-        "piece": "C=CCCC=CC=C",
-        "rank": 255
-      },
-      {
-        "freq": 0,
-        "piece": "C=CCCC=CCCC=CCCC",
-        "rank": 256
-      },
-      {
-        "freq": 0,
-        "piece": "C=CCCCCCC#CC#CCO",
-        "rank": 257
-      },
-      {
-        "freq": 0,
-        "piece": "C=CCCCCCCCC#CC#C",
-        "rank": 258
-      },
-      {
-        "freq": 0,
-        "piece": "C=CCSSSSCC=C",
-        "rank": 259
-      },
-      {
-        "freq": 0,
-        "piece": "C=CCSSSSSSC",
-        "rank": 260
-      },
-      {
-        "freq": 0,
-        "piece": "CC=CC=CCCC=C",
-        "rank": 261
-      },
-      {
-        "freq": 0,
-        "piece": "CC=CCC=CCCCCCCCC",
-        "rank": 262
-      },
-      {
-        "freq": 0,
-        "piece": "CC=CCCC=CCCC=CC",
-        "rank": 263
-      },
-      {
-        "freq": 0,
-        "piece": "CCC=CCC=CC=CC",
-        "rank": 264
-      },
-      {
-        "freq": 0,
-        "piece": "CCCC#CC#CCCCC",
-        "rank": 265
-      },
-      {
-        "freq": 0,
-        "piece": "CCCC#CC=C",
-        "rank": 266
-      },
-      {
-        "freq": 0,
-        "piece": "CCCC#CCCCC#CC",
-        "rank": 267
-      },
-      {
-        "freq": 0,
-        "piece": "CCCC=CC#CC#CCCCC",
-        "rank": 268
-      },
-      {
-        "freq": 0,
-        "piece": "CCCC=CCC=CC=CC=C",
-        "rank": 269
-      },
-      {
-        "freq": 0,
-        "piece": "CCCC=CCCCCC#C",
-        "rank": 270
-      },
-      {
-        "freq": 0,
-        "piece": "CCCCC#CC#CC#CCCC",
-        "rank": 271
-      },
-      {
-        "freq": 0,
-        "piece": "CCCCC#CCC#CCCCCC",
-        "rank": 272
-      },
-      {
-        "freq": 0,
-        "piece": "CCCCC=CC#CCCCCCC",
-        "rank": 273
-      },
-      {
-        "freq": 0,
-        "piece": "CCCCC=CCC#CC#C",
-        "rank": 274
-      },
-      {
-        "freq": 0,
-        "piece": "CCCCCC#CC#C",
-        "rank": 275
-      },
-      {
-        "freq": 0,
-        "piece": "CCCCCC=CC=C",
-        "rank": 276
-      },
-      {
-        "freq": 0,
-        "piece": "CCCCCC=CC=CC",
-        "rank": 277
-      },
-      {
-        "freq": 0,
-        "piece": "CCCCCC=CCC=C",
-        "rank": 278
-      },
-      {
-        "freq": 0,
-        "piece": "CCCCCCC#CC#CCCC",
-        "rank": 279
-      },
-      {
-        "freq": 0,
-        "piece": "CCCCCCC#CC#CCOCC",
-        "rank": 280
-      },
-      {
-        "freq": 0,
-        "piece": "CCCCCCC=CC=CC=CO",
-        "rank": 281
-      },
-      {
-        "freq": 0,
-        "piece": "CCCCCCC=CCC#CC#C",
-        "rank": 282
-      },
-      {
-        "freq": 0,
-        "piece": "CCCCCCC=CCCCC",
-        "rank": 283
-      },
-      {
-        "freq": 0,
-        "piece": "CCCCCCCC#CC=C",
-        "rank": 284
-      },
-      {
-        "freq": 0,
-        "piece": "CCCCCCCC=CC=CC",
-        "rank": 285
-      },
-      {
-        "freq": 0,
-        "piece": "CCCCCCCC=CCC#C",
-        "rank": 286
-      },
-      {
-        "freq": 0,
-        "piece": "CCCCCCCCCC=CC#CC",
-        "rank": 287
-      },
-      {
-        "freq": 0,
-        "piece": "CCCCCCCCCC=CCCCC",
-        "rank": 288
-      },
-      {
-        "freq": 0,
-        "piece": "CCCCCCCCCCC#CCC",
-        "rank": 289
-      },
-      {
-        "freq": 0,
-        "piece": "CCCCCCCSSCCCCCCC",
-        "rank": 290
-      },
-      {
-        "freq": 0,
-        "piece": "CCCNCCCCCCCNCCCN",
-        "rank": 291
-      },
-      {
-        "freq": 0,
-        "piece": "CCCNCCCCNCCC",
-        "rank": 292
-      },
-      {
-        "freq": 0,
-        "piece": "CCCNCCCS",
         "rank": 293
       },
       {
-        "freq": 0,
-        "piece": "CCCNCCNCCCNC",
+        "freq": 1,
+        "piece": "oncc",
         "rank": 294
       },
       {
-        "freq": 0,
-        "piece": "CCCSCCSCCCN",
+        "freq": 1,
+        "piece": "snnc",
         "rank": 295
       },
       {
         "freq": 0,
-        "piece": "CCNCCNCCNC",
+        "piece": "%20",
         "rank": 296
       },
       {
         "freq": 0,
-        "piece": "CCOCCOCCOCC",
+        "piece": "%30",
         "rank": 297
       },
       {
         "freq": 0,
-        "piece": "CCOCCOCCOCCN",
+        "piece": "11CH3",
         "rank": 298
       },
       {
         "freq": 0,
-        "piece": "CNCCNCCCNCCN",
+        "piece": "13CH2",
         "rank": 299
       },
       {
         "freq": 0,
-        "piece": "COCCOCCOCCOCCOCC",
+        "piece": "13CH3",
         "rank": 300
       },
       {
         "freq": 0,
-        "piece": "COSCCCCCCN",
+        "piece": "14cH",
         "rank": 301
       },
       {
         "freq": 0,
-        "piece": "CSCCCCCC",
+        "piece": "=CC=CC=CC=CC=C",
         "rank": 302
       },
       {
         "freq": 0,
-        "piece": "CSCCCCCC#",
+        "piece": "=NCCCCNC",
         "rank": 303
       },
       {
         "freq": 0,
-        "piece": "CSCCCCCCC#",
+        "piece": "=NCCS",
         "rank": 304
       },
       {
         "freq": 0,
-        "piece": "CSCCCCCCN",
+        "piece": "=NP",
         "rank": 305
       },
       {
         "freq": 0,
-        "piece": "CSCCNCCSC",
+        "piece": "As+",
         "rank": 306
       },
       {
         "freq": 0,
-        "piece": "CSSSCSS",
+        "piece": "B@@-",
         "rank": 307
       },
       {
         "freq": 0,
-        "piece": "Co-",
+        "piece": "C#CC#CC=CCO",
         "rank": 308
       },
       {
         "freq": 0,
-        "piece": "Cr+",
+        "piece": "C#CC#CCCCCCC",
         "rank": 309
       },
       {
         "freq": 0,
-        "piece": "Cu+",
+        "piece": "C#CC#CCCCCCCC#C",
         "rank": 310
       },
       {
         "freq": 0,
-        "piece": "Hg+",
+        "piece": "C#CC#CCCCCCCCC",
         "rank": 311
       },
       {
         "freq": 0,
-        "piece": "Mn+",
+        "piece": "C#CCSc",
         "rank": 312
       },
       {
         "freq": 0,
-        "piece": "N#",
+        "piece": "C=CC#CC#CC=CC",
         "rank": 313
       },
       {
         "freq": 0,
-        "piece": "N#CC#CC#",
+        "piece": "C=CC=CC=CC=CC=CC",
         "rank": 314
       },
       {
         "freq": 0,
-        "piece": "N#CCCN",
+        "piece": "C=CCC=CCC=CCCCCC",
         "rank": 315
       },
       {
         "freq": 0,
-        "piece": "N#CCS",
+        "piece": "C=CCCCCCCC#CCCCC",
         "rank": 316
       },
       {
         "freq": 0,
-        "piece": "N=CC=N",
+        "piece": "CC#CC#CC#CC#CC#C",
         "rank": 317
       },
       {
         "freq": 0,
-        "piece": "NCCCCCCNCCCCCCN",
+        "piece": "CC#COc",
         "rank": 318
       },
       {
         "freq": 0,
-        "piece": "NCCCCCN",
+        "piece": "CC=CCC=CCCCCCCCC",
         "rank": 319
       },
       {
         "freq": 0,
-        "piece": "NCCCCCNCCCNC",
+        "piece": "CCCC#CC#CCCCC",
         "rank": 320
       },
       {
         "freq": 0,
-        "piece": "NCCCCNCCCCNCCCCN",
+        "piece": "CCCC#CC#CCCCCCC",
         "rank": 321
       },
       {
         "freq": 0,
-        "piece": "NCCCCNCCCCNCCCN",
+        "piece": "CCCC#CC=C",
         "rank": 322
       },
       {
         "freq": 0,
-        "piece": "NCCCCNCCCNCCCN",
+        "piece": "CCCCC#CCC#CC",
         "rank": 323
       },
       {
         "freq": 0,
-        "piece": "NCCCNCCCCCNC",
+        "piece": "CCCCCC=CC=CC",
         "rank": 324
       },
       {
         "freq": 0,
-        "piece": "NCCCNCCCNCCCN",
+        "piece": "CCCCCC=CCC=",
         "rank": 325
       },
       {
         "freq": 0,
-        "piece": "NCCCNCCCNCCCNCCC",
+        "piece": "CCCN=C=S",
         "rank": 326
       },
       {
         "freq": 0,
-        "piece": "NCCCNCCNCCCN",
+        "piece": "CCCNCCNCCCNCC",
         "rank": 327
       },
       {
         "freq": 0,
-        "piece": "NCCCOCCOCCOCCCN",
+        "piece": "CCNCCNCCNC",
         "rank": 328
       },
       {
         "freq": 0,
-        "piece": "NCCCSCCCSCCCN",
+        "piece": "COCCCS",
         "rank": 329
       },
       {
         "freq": 0,
-        "piece": "NCCNCCNCCNCCN",
+        "piece": "Co-3",
         "rank": 330
       },
       {
         "freq": 0,
-        "piece": "NCCOCCOCCN",
+        "piece": "Fe+",
         "rank": 331
       },
       {
         "freq": 0,
-        "piece": "NCCSCCCSC",
+        "piece": "H+",
         "rank": 332
       },
       {
         "freq": 0,
-        "piece": "NCCSCCSCCN",
+        "piece": "Mg-2",
         "rank": 333
       },
       {
         "freq": 0,
-        "piece": "S=C=NCCCCS",
+        "piece": "N#CCCN",
         "rank": 334
       },
       {
         "freq": 0,
-        "piece": "SCCOCCS",
+        "piece": "NCCCCCCCl",
         "rank": 335
       },
       {
         "freq": 0,
-        "piece": "SCSCS",
+        "piece": "NCCCCCN",
         "rank": 336
       },
       {
         "freq": 0,
-        "piece": "SCSSCS",
+        "piece": "NCCCCCNCCCNC",
         "rank": 337
       },
       {
         "freq": 0,
-        "piece": "SSCCNC",
+        "piece": "NCCCNCCCNCCCN",
         "rank": 338
       },
       {
         "freq": 0,
-        "piece": "SSCSSCSS",
+        "piece": "NCCSCc",
         "rank": 339
       },
       {
         "freq": 0,
-        "piece": "SSCSSS",
+        "piece": "NCSSCCCCC",
         "rank": 340
       },
       {
         "freq": 0,
-        "piece": "SSSSSS",
+        "piece": "OH-",
         "rank": 341
       },
       {
         "freq": 0,
-        "piece": "SSSSSSS",
+        "piece": "SH+",
         "rank": 342
       },
       {
         "freq": 0,
-        "piece": "SeH",
+        "piece": "SP",
         "rank": 343
       },
       {
         "freq": 0,
-        "piece": "Sn+",
+        "piece": "SSCCNCCO",
         "rank": 344
       },
       {
         "freq": 0,
-        "piece": "TlH2",
+        "piece": "SeH",
         "rank": 345
       },
       {
         "freq": 0,
-        "piece": "Zn+",
+        "piece": "Zn+2",
         "rank": 346
       },
       {
         "freq": 0,
-        "piece": "ncco",
+        "piece": "nccc-",
         "rank": 347
       },
       {
         "freq": 0,
-        "piece": "nnco",
+        "piece": "ncnc-",
         "rank": 348
       },
       {
         "freq": 0,
-        "piece": "nnoc",
+        "piece": "nncc-",
         "rank": 349
       },
       {
         "freq": 0,
-        "piece": "nnon",
+        "piece": "nnsc",
         "rank": 350
       },
       {
         "freq": 0,
-        "piece": "oncn",
+        "piece": "onnc",
         "rank": 351
       },
       {
         "freq": 0,
-        "piece": "onnc",
+        "piece": "s+",
         "rank": 352
       },
       {
         "freq": 0,
-        "piece": "pp",
+        "piece": "sccn",
         "rank": 353
       }
     ],
     "unigram_train": [
       {
         "freq": 278837,
-        "piece": "ccc",
+        "piece": "C@H",
         "rank": 1
       },
       {
         "freq": 172563,
-        "piece": "ccccc",
+        "piece": "=O",
         "rank": 2
       },
       {
         "freq": 62375,
-        "piece": "oc",
+        "piece": "C@@H",
         "rank": 3
       },
       {
         "freq": 54705,
-        "piece": "CCCCCCCCCCCCCCCC",
+        "piece": "cc",
         "rank": 4
       },
       {
         "freq": 48641,
-        "piece": "cccc",
+        "piece": "ccc",
         "rank": 5
       },
       {
         "freq": 25702,
-        "piece": "CCCCCCCC",
+        "piece": "C=C",
         "rank": 6
       },
       {
         "freq": 18823,
-        "piece": "CCCCCCC",
+        "piece": "=C",
         "rank": 7
       },
       {
         "freq": 15553,
-        "piece": "ccnc",
+        "piece": "-c",
         "rank": 8
       },
       {
         "freq": 15455,
-        "piece": "CCCCCCCCC",
+        "piece": "CCN",
         "rank": 9
       },
       {
         "freq": 14171,
-        "piece": "C#C",
+        "piece": "oc",
         "rank": 10
       },
       {
         "freq": 13616,
-        "piece": "CCCCCCCCCCCCC",
+        "piece": "ccccc",
         "rank": 11
       },
       {
         "freq": 12776,
-        "piece": "COP",
+        "piece": "CCCCC",
         "rank": 12
       },
       {
         "freq": 12773,
-        "piece": "CCCCCCCCCCC",
+        "piece": "COc",
         "rank": 13
       },
       {
         "freq": 10287,
-        "piece": "CCCCCCCCCCCCCCC",
+        "piece": "CCCCCCCCCCCCCCCC",
         "rank": 14
       },
       {
         "freq": 9977,
-        "piece": "CCCCCCCCCCCC",
+        "piece": "nH",
         "rank": 15
       },
       {
         "freq": 9581,
-        "piece": "CCCCCCCCCCCCCC",
+        "piece": "=N",
         "rank": 16
       },
       {
         "freq": 9312,
-        "piece": "ccoc",
+        "piece": "CCCCCCCC",
         "rank": 17
       },
       {
         "freq": 9186,
-        "piece": "coc",
+        "piece": "O-",
         "rank": 18
       },
       {
         "freq": 9051,
-        "piece": "CCCCCCCCCC",
+        "piece": "cccc",
         "rank": 19
       },
       {
         "freq": 8006,
-        "piece": "cnc",
+        "piece": "nc",
         "rank": 20
       },
       {
         "freq": 5484,
-        "piece": "%1",
+        "piece": "N=C",
         "rank": 21
       },
       {
         "freq": 4692,
-        "piece": "ccco",
+        "piece": "CCCCCCCCCCCCC",
         "rank": 22
       },
       {
         "freq": 4142,
-        "piece": "C#",
+        "piece": "CCCCCCC",
         "rank": 23
       },
       {
         "freq": 4135,
-        "piece": "cccn",
+        "piece": "CCCCCCCCCCC",
         "rank": 24
       },
       {
         "freq": 3890,
-        "piece": "OP",
+        "piece": "N+",
         "rank": 25
       },
       {
         "freq": 3686,
-        "piece": "nn",
+        "piece": "C#C",
         "rank": 26
       },
       {
         "freq": 3485,
-        "piece": "cccs",
+        "piece": "CCCN",
         "rank": 27
       },
       {
         "freq": 3397,
-        "piece": "CSSC",
+        "piece": "CCCCCCCCC",
         "rank": 28
       },
       {
         "freq": 3235,
-        "piece": "ncnc",
+        "piece": "CCCCCCCCCCCCCCC",
         "rank": 29
       },
       {
         "freq": 3175,
-        "piece": "nccc",
+        "piece": "cnc",
         "rank": 30
       },
       {
         "freq": 2961,
-        "piece": "csc",
+        "piece": "COP",
         "rank": 31
       },
       {
         "freq": 2815,
-        "piece": "NS",
+        "piece": "CCCCCCCCCCCC",
         "rank": 32
       },
       {
         "freq": 2381,
-        "piece": "nnc",
+        "piece": "CCCCCCCCCCCCCC",
         "rank": 33
       },
       {
         "freq": 2109,
-        "piece": "noc",
+        "piece": "coc",
         "rank": 34
       },
       {
         "freq": 2088,
-        "piece": "no",
+        "piece": "ccoc",
         "rank": 35
       },
       {
         "freq": 2017,
-        "piece": "ccn",
+        "piece": "CCCCCCCCCC",
         "rank": 36
       },
       {
         "freq": 1901,
-        "piece": "ncn",
+        "piece": "cccnc",
         "rank": 37
       },
       {
         "freq": 1562,
-        "piece": "CCCCCCCC=CCCCCCC",
+        "piece": "=S",
         "rank": 38
       },
       {
         "freq": 1552,
-        "piece": "N#C",
+        "piece": "O=c",
         "rank": 39
       },
       {
         "freq": 1300,
-        "piece": "occc",
+        "piece": "nn",
         "rank": 40
       },
       {
         "freq": 1288,
-        "piece": "C#CC#C",
+        "piece": "cn",
         "rank": 41
       },
       {
         "freq": 1228,
-        "piece": "CC=CCC=CCC=CCC=C",
+        "piece": "cccs",
         "rank": 42
       },
       {
         "freq": 1140,
-        "piece": "CCCN=C",
+        "piece": "C#N",
         "rank": 43
       },
       {
         "freq": 1124,
-        "piece": "CSS",
+        "piece": "OS",
         "rank": 44
       },
       {
         "freq": 1078,
-        "piece": "nccn",
+        "piece": "ccco",
         "rank": 45
       },
       {
         "freq": 1056,
-        "piece": "on",
+        "piece": "OP",
         "rank": 46
       },
       {
         "freq": 941,
-        "piece": "CCCCCC=CCC=CCCCC",
+        "piece": "ccncc",
         "rank": 47
       },
       {
         "freq": 906,
-        "piece": "NCCCN",
+        "piece": "ccccn",
         "rank": 48
       },
       {
         "freq": 814,
-        "piece": "SSC",
+        "piece": "NCCc",
         "rank": 49
       },
       {
         "freq": 799,
-        "piece": "CC=CCC=CCC=CCCCC",
+        "piece": "ncnc",
         "rank": 50
       },
       {
         "freq": 759,
-        "piece": "cnn",
+        "piece": "csc",
         "rank": 51
       },
       {
         "freq": 703,
-        "piece": "ccs",
+        "piece": "%10",
         "rank": 52
       },
       {
         "freq": 679,
-        "piece": "SS",
+        "piece": "ccnc",
         "rank": 53
       },
       {
         "freq": 676,
-        "piece": "=CN=C",
+        "piece": "NS",
         "rank": 54
       },
       {
         "freq": 665,
-        "piece": "nnn",
+        "piece": "n+",
         "rank": 55
       },
       {
         "freq": 595,
-        "piece": "C#CCN",
+        "piece": "o+",
         "rank": 56
       },
       {
         "freq": 588,
-        "piece": "nnnc",
+        "piece": "no",
         "rank": 57
       },
       {
         "freq": 563,
-        "piece": "NCCS",
+        "piece": "Na+",
         "rank": 58
       },
       {
         "freq": 535,
-        "piece": "=NC=C",
+        "piece": "ncn",
         "rank": 59
       },
       {
         "freq": 509,
-        "piece": "CCCCCC=CCCCCCCCC",
+        "piece": "-n",
         "rank": 60
       },
       {
         "freq": 509,
-        "piece": "NCCNC",
+        "piece": "C#CC#C",
         "rank": 61
       },
       {
         "freq": 509,
-        "piece": "ccsc",
+        "piece": "SS",
         "rank": 62
       },
       {
         "freq": 493,
-        "piece": "CCC=CCC=CCC=CCC",
+        "piece": "CSSC",
         "rank": 63
       },
       {
         "freq": 480,
-        "piece": "SCCNC",
+        "piece": "nnc",
         "rank": 64
       },
       {
         "freq": 444,
-        "piece": "O=P",
+        "piece": "CSC",
         "rank": 65
       },
       {
         "freq": 442,
-        "piece": "C=CC=CC",
+        "piece": "CSS",
         "rank": 66
       },
       {
         "freq": 435,
-        "piece": "=CCC=CCC=CCCC",
+        "piece": "CSCC",
         "rank": 67
       },
       {
         "freq": 429,
-        "piece": "NCCCCNC",
+        "piece": "cs",
         "rank": 68
       },
       {
         "freq": 419,
-        "piece": "onc",
+        "piece": "CSc",
         "rank": 69
       },
       {
         "freq": 382,
-        "piece": "=CCN=",
+        "piece": "sc",
         "rank": 70
       },
       {
         "freq": 332,
-        "piece": "cncn",
+        "piece": "on",
         "rank": 71
       },
       {
         "freq": 298,
-        "piece": "=CC=NC",
+        "piece": "nccc",
         "rank": 72
       },
       {
         "freq": 270,
-        "piece": "CCCCCC=CCC=CCC=C",
+        "piece": "CCC=CCC=CCC=CCC=",
         "rank": 73
       },
       {
         "freq": 269,
-        "piece": "=CCN=C",
+        "piece": "N#Cc",
         "rank": 74
       },
       {
         "freq": 210,
-        "piece": "=CCC=CCCCCCC",
+        "piece": "CC#Cc",
         "rank": 75
       },
       {
         "freq": 186,
-        "piece": "ccnn",
+        "piece": "CCSC",
         "rank": 76
       },
       {
         "freq": 180,
-        "piece": "COCC#CC",
+        "piece": "N=c",
         "rank": 77
       },
       {
         "freq": 179,
-        "piece": "C#CCCCC",
+        "piece": "CCCCCC=CCC=CCCCC",
         "rank": 78
       },
       {
         "freq": 166,
-        "piece": "NCCCCN",
+        "piece": "nH+",
         "rank": 79
       },
       {
         "freq": 163,
-        "piece": "CCCCCC=CCC=CCC",
+        "piece": "N@+",
         "rank": 80
       },
       {
         "freq": 159,
-        "piece": "cnco",
+        "piece": "COCCN",
         "rank": 81
       },
       {
         "freq": 153,
-        "piece": "CC#CC#CC#C",
+        "piece": "cnn",
         "rank": 82
       },
       {
         "freq": 150,
-        "piece": "CCCCC=CCCCCCCCC",
+        "piece": "ccn",
         "rank": 83
       },
       {
         "freq": 146,
-        "piece": "N=CC=C",
+        "piece": "NCCN",
         "rank": 84
       },
       {
         "freq": 141,
-        "piece": "Fe+",
+        "piece": "CCCCCC=CCCCCCCCC",
         "rank": 85
       },
       {
         "freq": 139,
-        "piece": "=NCN=",
+        "piece": "SSC",
         "rank": 86
       },
       {
         "freq": 132,
-        "piece": "C#CCCCCCC",
+        "piece": "N#C",
         "rank": 87
       },
       {
         "freq": 132,
-        "piece": "cnnn",
+        "piece": "P@@",
         "rank": 88
       },
       {
         "freq": 127,
-        "piece": "=NC=NC",
+        "piece": "O+",
         "rank": 89
       },
       {
         "freq": 124,
-        "piece": "NCCCCCNC",
+        "piece": "ncccc",
         "rank": 90
       },
       {
         "freq": 123,
-        "piece": "C#CC#CCCC",
+        "piece": "N@@+",
         "rank": 91
       },
       {
         "freq": 123,
-        "piece": "NCCCCCN",
+        "piece": "nnnc",
         "rank": 92
       },
       {
         "freq": 119,
-        "piece": "NCCCNCCCCN",
+        "piece": "cnccn",
         "rank": 93
       },
       {
         "freq": 114,
-        "piece": "SSS",
+        "piece": "nccs",
         "rank": 94
       },
       {
         "freq": 103,
-        "piece": "C#CC#CC#C",
+        "piece": "CCCCCCCC=CCCCCCC",
         "rank": 95
       },
       {
         "freq": 103,
-        "piece": "ncnn",
+        "piece": "N=N",
         "rank": 96
       },
       {
         "freq": 94,
-        "piece": "SSCN",
+        "piece": "CCC=CCC=CCC=CCCC",
         "rank": 97
       },
       {
         "freq": 94,
-        "piece": "ccno",
+        "piece": "S+",
         "rank": 98
       },
       {
         "freq": 93,
-        "piece": "SSSS",
+        "piece": "CCCN=C",
         "rank": 99
       },
       {
         "freq": 87,
-        "piece": "=CC=CC=C",
+        "piece": "C#CCN",
         "rank": 100
       },
       {
         "freq": 86,
-        "piece": "C=CC=CC=CC",
+        "piece": "NH+",
         "rank": 101
       },
       {
         "freq": 84,
-        "piece": "C#CC#CCO",
+        "piece": "NCCn",
         "rank": 102
       },
       {
         "freq": 81,
-        "piece": "=NN=C",
+        "piece": "=CCN=",
         "rank": 103
       },
       {
         "freq": 81,
-        "piece": "snn",
+        "piece": "nnnn",
         "rank": 104
       },
       {
         "freq": 80,
-        "piece": "ocnc",
+        "piece": "CCCCC=CCC=CCCCCC",
         "rank": 105
       },
       {
         "freq": 78,
-        "piece": "=NCCNC",
+        "piece": "=CN=CC",
         "rank": 106
       },
       {
         "freq": 78,
-        "piece": "NCSS",
+        "piece": "O=S",
         "rank": 107
       },
       {
         "freq": 77,
-        "piece": "=NCCN",
+        "piece": "C+",
         "rank": 108
       },
       {
         "freq": 77,
-        "piece": "CCCC#CC#C",
+        "piece": "NCCS",
         "rank": 109
       },
       {
         "freq": 77,
-        "piece": "CSSCCCO",
+        "piece": "nccn",
         "rank": 110
       },
       {
         "freq": 73,
-        "piece": "CCCCC=CCC=CCCCCC",
+        "piece": "cncnc",
         "rank": 111
       },
       {
         "freq": 73,
-        "piece": "ncoc",
+        "piece": "noc",
         "rank": 112
       },
       {
         "freq": 72,
-        "piece": "oncc",
+        "piece": "=CC=NC",
         "rank": 113
       },
       {
         "freq": 70,
-        "piece": "SCCN",
+        "piece": "NCCCCNC",
         "rank": 114
       },
       {
         "freq": 68,
-        "piece": "Mg+",
+        "piece": "O=P",
         "rank": 115
       },
       {
         "freq": 68,
-        "piece": "OCCOCCOCCOCCOCCO",
+        "piece": "SCCNC",
         "rank": 116
       },
       {
         "freq": 67,
-        "piece": "NCSSCCCCC",
+        "piece": "P@",
         "rank": 117
       },
       {
         "freq": 66,
-        "piece": "CSSSC",
+        "piece": "S@@+",
         "rank": 118
       },
       {
         "freq": 64,
-        "piece": "=NCCS",
+        "piece": "nnn",
         "rank": 119
       },
       {
         "freq": 63,
-        "piece": "C#CC#CC#CC#C",
+        "piece": "ccsc",
         "rank": 120
       },
       {
         "freq": 62,
-        "piece": "NCCCCNCCCNC",
+        "piece": "S@+",
         "rank": 121
       },
       {
         "freq": 62,
-        "piece": "SCCS",
+        "piece": "nc-",
         "rank": 122
       },
       {
         "freq": 61,
-        "piece": "C#CC#CCCCO",
+        "piece": "CCC=CCC=CCCC",
         "rank": 123
       },
       {
         "freq": 61,
-        "piece": "NCCCNCCCCNCCCN",
+        "piece": "CCCCC=CCCCCCCCC",
         "rank": 124
       },
       {
         "freq": 61,
-        "piece": "nonc",
+        "piece": "N=C=S",
         "rank": 125
       },
       {
         "freq": 58,
-        "piece": "CCCCCC#C",
+        "piece": "=NC=CC",
         "rank": 126
       },
       {
         "freq": 58,
-        "piece": "CCCCOCCCN",
+        "piece": "CC=CCC=CCC=CCCCC",
         "rank": 127
       },
       {
         "freq": 58,
-        "piece": "OCCOCCOCCO",
+        "piece": "onc",
         "rank": 128
       },
       {
         "freq": 57,
-        "piece": "SSCCCCCC",
+        "piece": "cc-",
         "rank": 129
       },
       {
         "freq": 56,
-        "piece": "C#CCCCCCCCCC",
+        "piece": "CCCCCC=CCC=CCC=",
         "rank": 130
       },
       {
         "freq": 56,
-        "piece": "CCCCCCCC=CCCCC",
+        "piece": "NCCCN",
         "rank": 131
       },
       {
         "freq": 56,
-        "piece": "snc",
+        "piece": "S@@H+",
         "rank": 132
       },
       {
         "freq": 53,
-        "piece": "C#CCCCCCCCC",
+        "piece": "COCCn",
         "rank": 133
       },
       {
         "freq": 53,
-        "piece": "C=CCSS",
+        "piece": "N=",
         "rank": 134
       },
       {
         "freq": 53,
-        "piece": "NCCSSCCNC",
+        "piece": "ncccn",
         "rank": 135
       },
       {
         "freq": 49,
-        "piece": "C=CC=CC=C",
+        "piece": "CP",
         "rank": 136
       },
       {
         "freq": 47,
-        "piece": "nns",
+        "piece": "C#CCc",
         "rank": 137
       },
       {
         "freq": 47,
-        "piece": "nsc",
+        "piece": "Cl-",
         "rank": 138
       },
       {
         "freq": 47,
-        "piece": "ssc",
+        "piece": "cncn",
         "rank": 139
       },
       {
         "freq": 43,
-        "piece": "scn",
+        "piece": "CCC=CCCCC",
         "rank": 140
       },
       {
         "freq": 41,
-        "piece": "S=C=N",
+        "piece": "I-",
         "rank": 141
       },
       {
         "freq": 40,
-        "piece": "C#CCCCCCCCCCCC",
+        "piece": "CC#CC#CC#C",
         "rank": 142
       },
       {
         "freq": 40,
-        "piece": "ccon",
+        "piece": "n-",
         "rank": 143
       },
       {
         "freq": 38,
-        "piece": "C#CC=CC",
+        "piece": "csc-",
         "rank": 144
       },
       {
         "freq": 37,
-        "piece": "C=CC#CC#C",
+        "piece": "COCC#CC",
         "rank": 145
       },
       {
         "freq": 36,
-        "piece": "NCCC#C",
+        "piece": "nccnc",
         "rank": 146
       },
       {
         "freq": 35,
-        "piece": "CCCCCCC#CC",
+        "piece": "C#CCCCCCC",
         "rank": 147
       },
       {
         "freq": 35,
-        "piece": "CCCCNCCCN",
+        "piece": "cnco",
         "rank": 148
       },
       {
         "freq": 33,
-        "piece": "#CCS",
+        "piece": "Br-",
         "rank": 149
       },
       {
         "freq": 33,
-        "piece": "C#CC#CC#CCO",
+        "piece": "C#CCCCC",
         "rank": 150
       },
       {
         "freq": 32,
-        "piece": "CCCCCC#CC",
+        "piece": "cH-",
         "rank": 151
       },
       {
         "freq": 31,
-        "piece": "Ni+",
+        "piece": "N#CC",
         "rank": 152
       },
       {
         "freq": 30,
-        "piece": "CCC=NN",
+        "piece": "=NC=",
         "rank": 153
       },
       {
         "freq": 30,
-        "piece": "SCCCS",
+        "piece": "SSCNc",
         "rank": 154
       },
       {
         "freq": 29,
-        "piece": "=CCC=CCC=CCC=CCC",
+        "piece": "C=C=CBr",
         "rank": 155
       },
       {
         "freq": 29,
-        "piece": "NCCCCCCN",
+        "piece": "K+",
         "rank": 156
       },
       {
         "freq": 29,
-        "piece": "NCCCNCCCN",
+        "piece": "N-",
         "rank": 157
       },
       {
         "freq": 29,
-        "piece": "SSCCCCC",
+        "piece": "c-",
         "rank": 158
       },
       {
         "freq": 29,
-        "piece": "nncn",
+        "piece": "ncsc",
         "rank": 159
       },
       {
         "freq": 28,
-        "piece": "onnc",
+        "piece": "oc-",
         "rank": 160
       },
       {
         "freq": 27,
-        "piece": "NCCCCCCNC",
+        "piece": "cccc-",
         "rank": 161
       },
       {
         "freq": 26,
-        "piece": "CC#CC#CC=C",
+        "piece": "=NCCc",
         "rank": 162
       },
       {
         "freq": 26,
-        "piece": "NCCCCNCCCN",
+        "piece": "S@H+",
         "rank": 163
       },
       {
         "freq": 25,
-        "piece": "C#CC#CCCCCCC",
+        "piece": "C#CC#CC#C",
         "rank": 164
       },
       {
         "freq": 25,
-        "piece": "CCCCCC#CC#C",
+        "piece": "SSS",
         "rank": 165
       },
       {
         "freq": 25,
-        "piece": "CCCCCC#CCCCCCCCC",
+        "piece": "cnnn",
         "rank": 166
       },
       {
         "freq": 24,
-        "piece": "Co+",
+        "piece": "#N",
         "rank": 167
       },
       {
         "freq": 24,
-        "piece": "OCCOCCOCCOCCO",
+        "piece": "=NCN=C",
         "rank": 168
       },
       {
         "freq": 24,
-        "piece": "Zn+",
+        "piece": "CSCN",
         "rank": 169
       },
       {
         "freq": 23,
-        "piece": "C#CC#CCCCC#CC#C",
+        "piece": "=NC=NC",
         "rank": 170
       },
       {
         "freq": 23,
-        "piece": "CCCC#CC=C",
+        "piece": "C#CC#CC#CC#C",
         "rank": 171
       },
       {
         "freq": 23,
-        "piece": "CCCCCC=CC=CC",
+        "piece": "C#CC#CCCC",
         "rank": 172
       },
       {
         "freq": 23,
-        "piece": "CSCS",
+        "piece": "CCCCC#C",
         "rank": 173
       },
       {
         "freq": 23,
-        "piece": "N#",
+        "piece": "CCCCCCCC=CCCCC",
         "rank": 174
       },
       {
         "freq": 23,
-        "piece": "N=CN=C",
+        "piece": "N=Nc",
         "rank": 175
       },
       {
         "freq": 23,
-        "piece": "nnoc",
+        "piece": "NCCCNCCCCN",
         "rank": 176
       },
       {
         "freq": 22,
-        "piece": "C#CC#CC=C=C",
+        "piece": "Fe+3",
         "rank": 177
       },
       {
         "freq": 21,
-        "piece": "C#CC#CCCCCCCCC",
+        "piece": "CCC=CCCCCCC",
         "rank": 178
       },
       {
         "freq": 21,
-        "piece": "CC=CCC=CCCCCCCCC",
+        "piece": "COCCCNC",
         "rank": 179
       },
       {
         "freq": 20,
-        "piece": "=NCCCCCN",
+        "piece": "NCCCCCN",
         "rank": 180
       },
       {
         "freq": 20,
-        "piece": "C#CC#CC#CC#CC#C",
+        "piece": "NCSSCCCCCC",
         "rank": 181
       },
       {
         "freq": 20,
-        "piece": "CCCC#CC#CCCCC",
+        "piece": "NP",
         "rank": 182
       },
       {
         "freq": 19,
-        "piece": "C=CC#CC#CC=CC",
+        "piece": "C=CCC=CCC=CCCCCC",
         "rank": 183
       },
       {
         "freq": 19,
-        "piece": "C=CC=CC=CC=CC",
+        "piece": "CCCCCC=CCC=",
         "rank": 184
       },
       {
         "freq": 19,
-        "piece": "CSCCCCCC",
+        "piece": "NCCCn",
         "rank": 185
       },
       {
         "freq": 19,
-        "piece": "cssc",
+        "piece": "NCSS",
         "rank": 186
       },
       {
         "freq": 18,
-        "piece": "CCCCCCCC=CC=CC",
+        "piece": "=NCCS",
         "rank": 187
       },
       {
         "freq": 18,
-        "piece": "CCCCCCCCC#CC",
+        "piece": "CCCCP",
         "rank": 188
       },
       {
         "freq": 18,
-        "piece": "CCCCCCCCCCCCN=C",
+        "piece": "CSSSC",
         "rank": 189
       },
       {
         "freq": 18,
-        "piece": "SeH",
+        "piece": "NCCSSCCNC",
         "rank": 190
       },
       {
         "freq": 17,
-        "piece": "C#CCCC#C",
+        "piece": "=NCC=",
         "rank": 191
       },
       {
         "freq": 17,
-        "piece": "CCCC#CC#CCCCCCCC",
+        "piece": "NH-",
         "rank": 192
       },
       {
         "freq": 17,
-        "piece": "CCCCCCCCC#CC#CCO",
+        "piece": "PH",
         "rank": 193
       },
       {
         "freq": 17,
-        "piece": "Co-",
+        "piece": "SCCS",
         "rank": 194
       },
       {
         "freq": 17,
-        "piece": "N#CCCN",
+        "piece": "SSSS",
         "rank": 195
       },
       {
         "freq": 17,
-        "piece": "SSSSS",
+        "piece": "cn-",
         "rank": 196
       },
       {
         "freq": 17,
-        "piece": "ncon",
+        "piece": "sccc",
         "rank": 197
       },
       {
         "freq": 16,
-        "piece": "=NC=N",
+        "piece": "C=CC=CC=CC",
         "rank": 198
       },
       {
         "freq": 16,
-        "piece": "Al+",
+        "piece": "NCCCCCNC",
         "rank": 199
       },
       {
         "freq": 16,
-        "piece": "CCCCCCCC#CC#C",
+        "piece": "NCCCCNCCCNC",
         "rank": 200
       },
       {
         "freq": 16,
-        "piece": "CCCCCCCCCC#CCCCC",
+        "piece": "NCCN=C",
         "rank": 201
       },
       {
         "freq": 16,
-        "piece": "Fe-",
+        "piece": "ccnn",
         "rank": 202
       },
       {
         "freq": 15,
-        "piece": "CCOCCOCCN",
+        "piece": "C#CC#CCO",
         "rank": 203
       },
       {
         "freq": 15,
-        "piece": "CNCCSSC",
+        "piece": "CCCCNS",
         "rank": 204
       },
       {
         "freq": 15,
-        "piece": "NCCCC=CCCC",
+        "piece": "nsnc",
         "rank": 205
       },
       {
         "freq": 14,
-        "piece": "=CCCCCCCC#CCCCCC",
+        "piece": "=CCC=N",
         "rank": 206
       },
       {
         "freq": 14,
-        "piece": "C#CC#CCCCCCCC#C",
+        "piece": "=NN",
         "rank": 207
       },
       {
         "freq": 14,
-        "piece": "C#CCCNC",
+        "piece": "=NOS",
         "rank": 208
       },
       {
         "freq": 14,
-        "piece": "CC=CCC=CCCC",
+        "piece": "C#CCCCCCCCC",
         "rank": 209
       },
       {
         "freq": 14,
-        "piece": "CCCC=CC=CC=CC",
+        "piece": "C#CCOc",
         "rank": 210
       },
       {
         "freq": 14,
-        "piece": "CCCCCC=CCC=C",
+        "piece": "CCCCNCCCN",
         "rank": 211
       },
       {
         "freq": 14,
-        "piece": "CCNCCNCCNC",
+        "piece": "CSSCCCOc",
         "rank": 212
       },
       {
         "freq": 14,
-        "piece": "N#CS",
+        "piece": "NCCCNCCCCNCCCN",
         "rank": 213
       },
       {
         "freq": 14,
-        "piece": "N=CC=N",
+        "piece": "OCCOCCOCCOCCOCCO",
         "rank": 214
       },
       {
         "freq": 14,
-        "piece": "cnon",
+        "piece": "csnn",
         "rank": 215
       },
       {
         "freq": 13,
-        "piece": "C=CC=CCCCCC",
+        "piece": "Cl+3",
         "rank": 216
       },
       {
         "freq": 13,
-        "piece": "CCC=CCCCCN",
+        "piece": "Mg+2",
         "rank": 217
       },
       {
         "freq": 13,
-        "piece": "CCCCCCC=CCCCCCC",
+        "piece": "S=C=N",
         "rank": 218
       },
       {
         "freq": 13,
-        "piece": "CCCCCCCCCC=CCCCC",
+        "piece": "SH",
         "rank": 219
       },
       {
         "freq": 13,
-        "piece": "CCCNCCCNCCCNCCCN",
+        "piece": "ccno",
         "rank": 220
       },
       {
         "freq": 13,
-        "piece": "CCCNCCNCCCNC",
+        "piece": "ncnn",
         "rank": 221
       },
       {
         "freq": 13,
-        "piece": "Cu+",
+        "piece": "nonc",
         "rank": 222
       },
       {
         "freq": 13,
-        "piece": "SCCN=C",
+        "piece": "scnc",
         "rank": 223
       },
       {
         "freq": 12,
-        "piece": "C=CC#CC#CC#CC#C",
+        "piece": "C#CC#CCCCO",
         "rank": 224
       },
       {
         "freq": 12,
-        "piece": "CC#CC#CC#CC=C",
+        "piece": "Ca+2",
         "rank": 225
       },
       {
         "freq": 11,
-        "piece": "=C=C=C=C=C=C=C=C",
+        "piece": "=NCCN",
         "rank": 226
       },
       {
         "freq": 11,
-        "piece": "=CC=CC=CC=CC=CC=",
+        "piece": "=NCCNC",
         "rank": 227
       },
       {
         "freq": 11,
-        "piece": "C#CC#CC=CCO",
+        "piece": "NCCCCN=C",
         "rank": 228
       },
       {
         "freq": 11,
-        "piece": "C=CC=CC=CC=CC=CC",
+        "piece": "SSCCCCCC",
         "rank": 229
       },
       {
         "freq": 11,
-        "piece": "CSCCCNC",
+        "piece": "nsc",
         "rank": 230
       },
       {
         "freq": 11,
-        "piece": "oncn",
+        "piece": "oncc",
         "rank": 231
       },
       {
         "freq": 10,
-        "piece": "CCCCC#CC#CC#CCCC",
+        "piece": "=NNc",
         "rank": 232
       },
       {
         "freq": 10,
-        "piece": "CCCCCC=CC=C",
+        "piece": "CCCC#CC#C",
         "rank": 233
       },
       {
         "freq": 10,
-        "piece": "ncco",
+        "piece": "CSSCNc",
         "rank": 234
       },
       {
         "freq": 10,
-        "piece": "nnco",
+        "piece": "P+",
         "rank": 235
       },
       {
         "freq": 10,
-        "piece": "ss",
+        "piece": "ncnc-",
         "rank": 236
       },
       {
         "freq": 9,
-        "piece": "CCCNCCCCNCCC",
+        "piece": "CC=CCC=CCCCCCCCC",
         "rank": 237
       },
       {
         "freq": 9,
-        "piece": "N#CCS",
+        "piece": "CCCN=C=S",
         "rank": 238
       },
       {
         "freq": 9,
-        "piece": "NCCCCCNCCCNC",
+        "piece": "NCCCCNCCCN",
         "rank": 239
       },
       {
         "freq": 9,
-        "piece": "NCCNCCN",
+        "piece": "OB",
         "rank": 240
       },
       {
         "freq": 9,
-        "piece": "NCCNCCNCCN",
+        "piece": "SC#N",
         "rank": 241
       },
       {
         "freq": 9,
-        "piece": "SCCCCS",
+        "piece": "ccnc-",
         "rank": 242
       },
       {
         "freq": 8,
-        "piece": "C=CC=CC=CC=C",
+        "piece": "%20",
         "rank": 243
       },
       {
         "freq": 8,
-        "piece": "C=CC=CCCCCCCCC",
+        "piece": "=NN=C",
         "rank": 244
       },
       {
         "freq": 8,
-        "piece": "CCC=CCC=CC=CC",
+        "piece": "B-",
         "rank": 245
       },
       {
         "freq": 8,
-        "piece": "CCCCCCC=CCCCC",
+        "piece": "C#CCSc",
         "rank": 246
       },
       {
         "freq": 8,
-        "piece": "CCCCCCCCCCC#CCC",
+        "piece": "CNCCNCC",
         "rank": 247
       },
       {
         "freq": 8,
-        "piece": "CCOCCOCCOCC",
+        "piece": "SCCCS",
         "rank": 248
       },
       {
         "freq": 8,
-        "piece": "CCOCCOCCOCCN",
+        "piece": "cscn",
         "rank": 249
       },
       {
         "freq": 8,
-        "piece": "CSCCCCCCN",
+        "piece": "sscc-",
         "rank": 250
       },
       {
         "freq": 7,
-        "piece": "=CC=CC#CC#CC=CCO",
+        "piece": "C#CC#CC#CCO",
         "rank": 251
       },
       {
         "freq": 7,
-        "piece": "=CC=CC=CC=CC=C",
+        "piece": "C#CC#CC=C=C",
         "rank": 252
       },
       {
         "freq": 7,
-        "piece": "=CCCCCC=CCCCCC#C",
+        "piece": "C#CCCCCCCCCCCC",
         "rank": 253
       },
       {
         "freq": 7,
-        "piece": "CCCC=CC#CC#CCCCC",
+        "piece": "CC#COc",
         "rank": 254
       },
       {
         "freq": 7,
-        "piece": "CCCCC=CC#CCCCCCC",
+        "piece": "CCCCCC#CC#C",
         "rank": 255
       },
       {
         "freq": 7,
-        "piece": "CCCCCCCCCC=CC#CC",
+        "piece": "CCCCCCC#CC",
         "rank": 256
       },
       {
         "freq": 7,
-        "piece": "CCCNCCCS",
+        "piece": "CCCCOCCCNC",
         "rank": 257
       },
       {
         "freq": 7,
-        "piece": "CCCSCCSCCCN",
+        "piece": "NCCCNCCCN",
         "rank": 258
       },
       {
         "freq": 7,
-        "piece": "Hg+",
+        "piece": "Ni+2",
         "rank": 259
       },
       {
         "freq": 7,
-        "piece": "Mn+",
+        "piece": "SSCCCCC",
         "rank": 260
       },
       {
         "freq": 7,
-        "piece": "NCCCCNCCCNCCCN",
+        "piece": "nccc-",
         "rank": 261
       },
       {
         "freq": 7,
-        "piece": "SSCCNC",
+        "piece": "nnsc",
         "rank": 262
       },
       {
         "freq": 6,
-        "piece": "131I",
+        "piece": "13CH2",
         "rank": 263
       },
       {
         "freq": 6,
-        "piece": "C#CCC#CC",
+        "piece": "C=CC=CC=CC=CC=CC",
         "rank": 264
       },
       {
         "freq": 6,
-        "piece": "C=CCCC=CC=C",
+        "piece": "CC#CC#CC=C",
         "rank": 265
       },
       {
         "freq": 6,
-        "piece": "C=CCCCCCC#CC#CCO",
+        "piece": "CNCCC#C",
         "rank": 266
       },
       {
         "freq": 6,
-        "piece": "CCC#CC#CC#CCCCCC",
+        "piece": "CSCS",
         "rank": 267
       },
       {
         "freq": 6,
-        "piece": "CCCC=CC#CC=C",
+        "piece": "Fe+2",
         "rank": 268
       },
       {
         "freq": 6,
-        "piece": "CCCCC=CCCC=CCCCC",
+        "piece": "OCCOCCOC",
         "rank": 269
       },
       {
         "freq": 6,
-        "piece": "CCCCCCCC=C=CCCCC",
+        "piece": "OCCOCCOCCOc",
         "rank": 270
       },
       {
         "freq": 6,
-        "piece": "COCCOCCOCCOCCOCC",
+        "piece": "cncc-",
         "rank": 271
       },
       {
         "freq": 6,
-        "piece": "NCCOCCOCCN",
+        "piece": "onnc",
         "rank": 272
       },
       {
         "freq": 6,
-        "piece": "SSSSSS",
+        "piece": "snnc",
         "rank": 273
       },
       {
         "freq": 5,
-        "piece": "C=CC#CC#CC=CC=CC",
+        "piece": "As+",
         "rank": 274
       },
       {
         "freq": 5,
-        "piece": "C=CC=CCC=CCCCC",
+        "piece": "C#CC#CCCCC#CC#C",
         "rank": 275
       },
       {
         "freq": 5,
-        "piece": "CC=CC=CCCC=C",
+        "piece": "C#CC#CCCCCCCCC",
         "rank": 276
       },
       {
         "freq": 5,
-        "piece": "CCCC#CCCCC#CC",
+        "piece": "CH-",
         "rank": 277
       },
       {
         "freq": 5,
-        "piece": "CCCC=CCC=CC=CC=C",
+        "piece": "COCCCS",
         "rank": 278
       },
       {
         "freq": 5,
-        "piece": "CCCC=CCCCCC#C",
+        "piece": "NCCCCCCNC",
         "rank": 279
       },
       {
         "freq": 5,
-        "piece": "CCCCC#CCC#CCCCCC",
+        "piece": "NCCSCc",
         "rank": 280
       },
       {
         "freq": 5,
-        "piece": "CCCCCCC#CC#CCCC",
+        "piece": "OCCOCCOc",
         "rank": 281
       },
       {
         "freq": 5,
-        "piece": "CCCCCCC=CCC#CC#C",
+        "piece": "S-",
         "rank": 282
       },
       {
         "freq": 5,
-        "piece": "NCCCCNCCCCNCCCCN",
+        "piece": "S=c",
         "rank": 283
       },
       {
         "freq": 5,
-        "piece": "NCCCNCCCCNCCCCN",
+        "piece": "Zn+2",
         "rank": 284
       },
       {
         "freq": 5,
-        "piece": "NCCCNCCCNCCCN",
+        "piece": "nncn",
         "rank": 285
       },
       {
         "freq": 5,
-        "piece": "SCSSCS",
+        "piece": "sccn",
         "rank": 286
       },
       {
         "freq": 4,
-        "piece": "#CCCOCCC#C",
+        "piece": "=NCCCCCN",
         "rank": 287
       },
       {
         "freq": 4,
-        "piece": "111In",
+        "piece": "C#CC#CCCCCCC",
         "rank": 288
       },
       {
         "freq": 4,
-        "piece": "C#CC#CC=C=CCCCCC",
+        "piece": "C#CCCC#C",
         "rank": 289
       },
       {
         "freq": 4,
-        "piece": "C=CCCC=CCCC=CCCC",
+        "piece": "C=CC#CC#CC=CC",
         "rank": 290
       },
       {
         "freq": 4,
-        "piece": "C=CCCCCCC#CC#C",
+        "piece": "CC#CCn",
         "rank": 291
       },
       {
         "freq": 4,
-        "piece": "C=CCCCCCCCC#CC#C",
+        "piece": "CCCC#CC#CCCCCCC",
         "rank": 292
       },
       {
         "freq": 4,
-        "piece": "CCCCCCC#CC#CCOCC",
+        "piece": "CCCCCC=CC=CC",
         "rank": 293
       },
       {
         "freq": 4,
-        "piece": "CCCCCCCC#CC=C",
+        "piece": "Mg-2",
         "rank": 294
       },
       {
         "freq": 4,
-        "piece": "CCCCCCCC=CCC#C",
+        "piece": "N=CCS",
         "rank": 295
       },
       {
         "freq": 4,
-        "piece": "CCCNCCCCCCCNCCCN",
+        "piece": "NCSSCCCCC",
         "rank": 296
       },
       {
         "freq": 4,
-        "piece": "CNCCNCCCNCCN",
+        "piece": "OCCOCCOCCOCCO",
         "rank": 297
       },
       {
         "freq": 4,
-        "piece": "COSCCCCCCN",
+        "piece": "SP",
         "rank": 298
       },
       {
         "freq": 4,
-        "piece": "NCCCNCCCNCCCNCCC",
+        "piece": "SSSSS",
         "rank": 299
       },
       {
         "freq": 4,
-        "piece": "NCCCOCCOCCOCCCN",
+        "piece": "SeH",
         "rank": 300
       },
       {
         "freq": 4,
-        "piece": "Sn+",
+        "piece": "s+",
         "rank": 301
       },
       {
         "freq": 3,
-        "piece": "#CC#CC#CC#CC#CC#",
+        "piece": "14cH",
         "rank": 302
       },
       {
         "freq": 3,
-        "piece": "#CC#CC#CCCCCCCC#",
+        "piece": "=NCCCCNC",
         "rank": 303
       },
       {
         "freq": 3,
-        "piece": "#CC#CCC=CCCCCCCC",
+        "piece": "Al+3",
         "rank": 304
       },
       {
         "freq": 3,
-        "piece": "#CC#CCCCCCCCCC#C",
+        "piece": "C#CC#CCCCCCCC#C",
         "rank": 305
       },
       {
         "freq": 3,
-        "piece": "#CCCCC#CCCCCCCCC",
+        "piece": "CC#CC#CC#CC#CC#C",
         "rank": 306
       },
       {
         "freq": 3,
-        "piece": "#CCCCCCCCCCCC#",
+        "piece": "CCCC#CBr",
         "rank": 307
       },
       {
         "freq": 3,
-        "piece": "123I",
+        "piece": "CCCC#CC#CCCCC",
         "rank": 308
       },
       {
         "freq": 3,
-        "piece": "=CCCC=CC=CC#CCCC",
+        "piece": "CCCC#CC=C",
         "rank": 309
       },
       {
         "freq": 3,
-        "piece": "=CCCCCC=CCCCCC=C",
+        "piece": "CCCCCC#CCCCCCCCC",
         "rank": 310
       },
       {
         "freq": 3,
-        "piece": "C#CC#CC#CCCCCC#C",
+        "piece": "CCCCCCCC#CC#CCO",
         "rank": 311
       },
       {
         "freq": 3,
-        "piece": "C#CC#CC#CCCCCCC#",
+        "piece": "CCCCCCCCC#CCCC",
         "rank": 312
       },
       {
         "freq": 3,
-        "piece": "C#CCCCC#CC#C",
+        "piece": "CCCNCCNCCCNCC",
         "rank": 313
       },
       {
         "freq": 3,
-        "piece": "C=CC#CCC=CCCCCCC",
+        "piece": "CCNCCNCCNC",
         "rank": 314
       },
       {
         "freq": 3,
-        "piece": "C=CC=CC#CC",
+        "piece": "Co+",
         "rank": 315
       },
       {
         "freq": 3,
-        "piece": "CCCCCCC=CC=CC=CO",
+        "piece": "N#CCCN",
         "rank": 316
       },
       {
         "freq": 3,
-        "piece": "N#CC#CC#",
+        "piece": "N#CCOc",
         "rank": 317
       },
       {
         "freq": 3,
-        "piece": "NCCCCCCC#CCCCCCC",
+        "piece": "NCCCNCCCNCCCN",
         "rank": 318
       },
       {
         "freq": 3,
-        "piece": "NCCCNCCCCCNC",
+        "piece": "OH-",
         "rank": 319
       },
       {
         "freq": 3,
-        "piece": "NCCCNCCNCCCN",
+        "piece": "SH+",
         "rank": 320
       },
       {
         "freq": 3,
-        "piece": "NCCCSCCCSCCCN",
+        "piece": "cnnc-",
         "rank": 321
       },
       {
         "freq": 3,
-        "piece": "NCCSCCSCCN",
+        "piece": "cnon",
         "rank": 322
       },
       {
         "freq": 3,
-        "piece": "SCCOCCS",
+        "piece": "cssc",
         "rank": 323
       },
       {
         "freq": 3,
-        "piece": "SCSCS",
+        "piece": "ncon",
         "rank": 324
       },
       {
         "freq": 3,
-        "piece": "SSSSSSS",
+        "piece": "nncc-",
         "rank": 325
       },
       {
         "freq": 3,
-        "piece": "nnon",
+        "piece": "nncs",
         "rank": 326
       },
       {
         "freq": 2,
-        "piece": "#CCCCCCC#",
+        "piece": "%30",
         "rank": 327
       },
       {
         "freq": 2,
-        "piece": "177Lu",
+        "piece": "11CH3",
         "rank": 328
       },
       {
         "freq": 2,
-        "piece": "223Ra",
+        "piece": "13CH3",
         "rank": 329
       },
       {
         "freq": 2,
-        "piece": "=CSCCCCCCS",
+        "piece": "=C=C=C=C=C=C=C=C",
         "rank": 330
       },
       {
         "freq": 2,
-        "piece": "C#CCC=CCCCCCCCCO",
+        "piece": "=CC=CC=CC=CC=C",
         "rank": 331
       },
       {
         "freq": 2,
-        "piece": "C=C=C=C=C=C",
+        "piece": "=NCCC=",
         "rank": 332
       },
       {
         "freq": 2,
-        "piece": "C=CC=CCCC=CC=CC",
+        "piece": "=NP",
         "rank": 333
       },
       {
         "freq": 2,
-        "piece": "C=CCSSSSCC=C",
+        "piece": "C#CC#CC=CCO",
         "rank": 334
       },
       {
         "freq": 2,
-        "piece": "C=CCSSSSSSC",
+        "piece": "C=CCCCCCCC#CCCCC",
         "rank": 335
       },
       {
         "freq": 2,
-        "piece": "CC=CCCC=CCCC=CC",
+        "piece": "CCCCC#CCC#CC",
         "rank": 336
       },
       {
         "freq": 2,
-        "piece": "CCCCC=CCC#CC#C",
+        "piece": "CCCCC#CCCCCCCCCc",
         "rank": 337
       },
       {
         "freq": 2,
-        "piece": "CCCCCCCSSCCCCCCC",
+        "piece": "CCCCCCNCCOc",
         "rank": 338
       },
       {
         "freq": 2,
-        "piece": "CSCCCCCC#",
+        "piece": "CCCNCCCNCCCNCCCN",
         "rank": 339
       },
       {
         "freq": 2,
-        "piece": "CSCCCCCCC#",
+        "piece": "CNCCNCCCN",
         "rank": 340
       },
       {
         "freq": 2,
-        "piece": "CSCCNCCSC",
+        "piece": "Co-3",
         "rank": 341
       },
       {
         "freq": 2,
-        "piece": "CSSSCSS",
+        "piece": "Fe+",
         "rank": 342
       },
       {
         "freq": 2,
-        "piece": "Cr+",
+        "piece": "H+",
         "rank": 343
       },
       {
         "freq": 2,
-        "piece": "NCCCCCCNCCCCCCN",
+        "piece": "NCCCC=CCCC",
         "rank": 344
       },
       {
         "freq": 2,
-        "piece": "NCCCCNCCCCNCCCN",
+        "piece": "NCCCCCCCl",
         "rank": 345
       },
       {
         "freq": 2,
-        "piece": "NCCNCCNCCNCCN",
+        "piece": "NCCCCCNCCCNC",
         "rank": 346
       },
       {
         "freq": 2,
-        "piece": "NCCSCCCSC",
+        "piece": "NCCNCCNCCN",
         "rank": 347
       },
       {
         "freq": 2,
-        "piece": "S=C=NCCCCS",
+        "piece": "SCC#N",
         "rank": 348
       },
       {
         "freq": 2,
-        "piece": "SSCSSCSS",
+        "piece": "SCSS",
         "rank": 349
       },
       {
         "freq": 2,
-        "piece": "SSCSSS",
+        "piece": "SSCCNCCO",
         "rank": 350
       },
       {
         "freq": 2,
-        "piece": "TlH2",
+        "piece": "ss",
         "rank": 351
       },
       {
         "freq": 1,
-        "piece": "#CCCCC#CCCCC#CC",
+        "piece": "B@@-",
         "rank": 352
       },
       {
         "freq": 1,
-        "piece": "pp",
+        "piece": "SCCCCS",
         "rank": 353
       }
     ]

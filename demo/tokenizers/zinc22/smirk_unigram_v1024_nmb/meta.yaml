@@ -1,6 +1,6 @@
 name: smirk_unigram_v1024_nmb
 base_kind: smirk_unigram
-vocab_size: 469
+vocab_size: 1024
 training_corpus_sha: 2604e603ded8e77654016cd7b3f38cec
 n_merges: null
 merge_brackets: false

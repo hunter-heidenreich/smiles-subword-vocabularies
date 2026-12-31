@@ -1,22 +1,15 @@
-"""Render the graphical abstract: same molecules, two segmentations.
+"""Render the v2 graphical abstract: backbone convergence vs tail divergence.
 
-For two pinned molecules (nicotine and serotonin), draws each with RDKit twice,
-once segmented by Smirk-GPE (BPE) and once by Unigram-LM. Hue encodes the *arm*
-(the paper-wide palette: BPE blue, Unigram-LM warm vermillion), and within each
-hue the shade depth encodes the *size* of the piece covering an atom (atoms per
-piece) on a shared size scale, so "darker = larger piece" reads the same in both
-columns. BPE paints a few large, dark regions (whole rings, chains) while
-Unigram-LM stays near-atomic, a scatter of small beads. The eye reads the
-fertility gap at a glance: same atoms, different pieces. Hue marks the arm, not
-piece identity, so same-hue pieces across rows are not the same vocabulary piece
-(the two vocabularies are near-disjoint).
-Emits ``results/figures/graphical_abstract.pdf``.
+Two-panel overview pinned to the PubChem ``V=1024`` merge-brackets pair:
+- Panel (a): nicotine and serotonin drawn once each, with shared pieces shaded
+  in slate (darker = larger), BPE-only merges in blue, and Unigram-LM cuts
+  overlaid as vermillion ticks on the exact differing bonds.
+- Panel (b): horizontal staircase comparing type overlap ``J``, held-out
+  token-weighted overlap ``J_w``, and cut alignment ``J_partial``, paired with
+  representative multi-glyph pieces from each set.
 
-Molecules are canonicalised (RDKit) to match the corpus form the tokenizers saw.
-Pinned to the committed ``V=1024`` merge-brackets tokenizers, so re-running
-reproduces the figure from the deposited artifacts. Needs the ``figures`` extra
-(matplotlib) and RDKit; if RDKit or the trained tokenizers are absent, the step
-skips cleanly (returns 0) so ``make figures`` still completes the other panels.
+Reads the committed tokenizers and the ``jaccard`` / ``nestedness`` deposits.
+Skips cleanly when RDKit or the tokenizers are absent.
 
 Usage::
 
@@ -26,6 +19,8 @@ Usage::
 from __future__ import annotations
 
 import io
+import json
+import math
 import sys
 from collections import Counter
 
@@ -33,80 +28,73 @@ import matplotlib as mpl
 
 mpl.use("Agg")
 
+import matplotlib.gridspec as gridspec
 import matplotlib.pyplot as plt
 from matplotlib.colors import to_rgb
+from matplotlib.lines import Line2D
+from matplotlib.patches import Patch, Rectangle
 
 try:
     from rdkit import Chem
     from rdkit.Chem.Draw import rdMolDraw2D
-except ImportError:  # rdkit is heavy and platform-gated; degrade to a clean skip
+except ImportError:
     Chem = None
-    rdMolDraw2D = None  # noqa: N816  # mirrors the rdkit import name for the None fallback
+    rdMolDraw2D = None  # noqa: N816
 
 import style
 from abstract import assign_atoms_to_pieces
 
 from smiles_subword.config import cell_artifact_name
-from smiles_subword.paths import RESULTS_FIGURES_DIR, tokenizer_artifact_dir
+from smiles_subword.paths import (
+    RESULTS_DATA_DIR,
+    RESULTS_FIGURES_DIR,
+    tokenizer_artifact_dir,
+)
 from smiles_subword.tokenize.adapters.smirk import SmirkAdapter
 from smiles_subword.tokenize.adapters.smirk_unigram import UnigramSmirkAdapter
+from smiles_subword.tokenize.measure.jaccard.runner import glyph_tuple_map
 
-BPE_DIR = tokenizer_artifact_dir("pubchem", cell_artifact_name("bpe", 1024, "mb"))
-UL_DIR = tokenizer_artifact_dir("pubchem", cell_artifact_name("unigram", 1024, "mb"))
+CORPUS = "pubchem"
+V = 1024
+BOUNDARY = "mb"
+PAIR_KEY = f"{CORPUS}__v{V}_{BOUNDARY}"
+
+BPE_DIR = tokenizer_artifact_dir(CORPUS, cell_artifact_name("bpe", V, BOUNDARY))
+UL_DIR = tokenizer_artifact_dir(CORPUS, cell_artifact_name("unigram", V, BOUNDARY))
+JACCARD_JSON = RESULTS_DATA_DIR / "jaccard" / f"{PAIR_KEY}.json"
+NESTEDNESS_JSON = RESULTS_DATA_DIR / "nestedness" / f"{PAIR_KEY}.json"
 OUT = RESULTS_FIGURES_DIR / "graphical_abstract.pdf"
 
 MOLECULES = (
-    ("Nicotine", "CN1CCCC1c1cccnc1"),
-    ("Serotonin", "NCCc1c[nH]c2ccc(O)cc12"),
+    ("Nicotine", "CN1CCCC1c1cccnc1", "CN", "C|N"),
+    ("Serotonin", "NCCc1c[nH]c2ccc(O)cc12", "NCCc", "NC|C|c"),
 )
 
-# Hue encodes the *arm* (the paper-wide convention: BPE blue, Unigram-LM warm
-# vermillion; see style.ARM_COLOR), and intensity within each hue encodes piece
-# size. This makes the two columns read as two distinct colours rather than one
-# bland blue, ties the figure to the arm palette used in every other panel, and
-# lets the warm Unigram side stay visible where pale blue washed out. Piece
-# boundaries survive same-colour neighbours because inter-piece bonds are left
-# unhighlighted (a visible seam), and atom labels are drawn black (B/W palette)
-# so they stay legible across the ramp.
-_BPE_HUE = style.BPE_COLOR
-_UL_HUE = style.UNIGRAM_COLOR
-# Raster the RDKit panels well above the embedded print size and save at high
-# DPI so the molecules stay crisp (RDKit emits raster only; no SVG->PDF tool is
-# available here). The text labels are matplotlib vector regardless.
-_PANEL_W = 1600  # landscape canvas: both molecules are wider than tall, so a
-_PANEL_H = 920  # non-square canvas trims the vertical whitespace around them
+_SHARED_EXAMPLES = ("=O", "CCCC", "cccnc", "[nH]", "cc", "NC")
+_BPE_EXAMPLES = ("CN", "NCCc", "CC", "CO", "C=")
+_UL_EXAMPLES = ("O=C=NC", "N#CCNC", "NCCCCn", "OCCCBr")
+
+_NAVY = "#1A4B7C"
+_PANEL_W = 1400
+_PANEL_H = 680
 _SAVE_DPI = 600
-style.apply_base_style()
 _SAVE_METADATA = {"CreationDate": None}
+
+style.apply_base_style()
 
 
 def _tint(hex_color: str, weight: float = 0.55) -> tuple[float, float, float]:
-    """Blend a hue toward white so highlights are pastel (atom labels readable)."""
     r, g, b = to_rgb(hex_color)
-    return (
-        1 - weight * (1 - r),
-        1 - weight * (1 - g),
-        1 - weight * (1 - b),
-    )
+    return (1 - weight * (1 - r), 1 - weight * (1 - g), 1 - weight * (1 - b))
 
 
-def _size_cmap(hue: str) -> mpl.colors.LinearSegmentedColormap:
-    """Pale-to-saturated ramp in one arm's hue: pale = singleton, dark = large.
-
-    The floor is lifted well above white so even size-1 pieces read as a clearly
-    tinted bead: on the near-atomic Unigram-LM side every atom is its own piece,
-    and at a near-white floor those beads blended into the white inter-piece
-    seams, leaving that panel looking faintly uncoloured rather than finely
-    chopped. A visible floor makes "many small beads + white seams" the legible
-    signal; the dark ceiling keeps BPE's few large pieces standing out.
-    """
+def _slate_cmap() -> mpl.colors.LinearSegmentedColormap:
     return mpl.colors.LinearSegmentedColormap.from_list(
-        f"piece_size_{hue}", [_tint(hue, 0.34), _tint(hue, 0.82)]
+        "shared_slate", [_tint(style.REF_GRAY, 0.26), _tint(style.REF_GRAY, 0.62)]
     )
 
 
 def _canon(smiles: str) -> str:
-    """Canonicalise to the form the tokenizers saw at training (corpus prep)."""
     return Chem.MolToSmiles(Chem.MolFromSmiles(smiles))
 
 
@@ -114,56 +102,91 @@ def _surface(adapter: SmirkAdapter | UnigramSmirkAdapter, smiles: str) -> list[s
     return [adapter.id_to_token(i) for i in adapter.encode(smiles)]
 
 
-def _panel_png(
+def _analyze_molecule(
+    smiles: str, bpe: SmirkAdapter, ul: UnigramSmirkAdapter
+) -> dict[str, object]:
+    bpe_pieces = _surface(bpe, smiles)
+    ul_pieces = _surface(ul, smiles)
+    bpe_ap = assign_atoms_to_pieces(smiles, bpe_pieces)
+    ul_ap = assign_atoms_to_pieces(smiles, ul_pieces)
+
+    bpe_groups: dict[int, set[int]] = {}
+    for a, pid in enumerate(bpe_ap):
+        bpe_groups.setdefault(pid, set()).add(a)
+    ul_groups: dict[int, set[int]] = {}
+    for a, pid in enumerate(ul_ap):
+        ul_groups.setdefault(pid, set()).add(a)
+
+    shared_atoms = {
+        a
+        for a in range(len(bpe_ap))
+        if bpe_pieces[bpe_ap[a]] == ul_pieces[ul_ap[a]]
+        and bpe_groups[bpe_ap[a]] == ul_groups[ul_ap[a]]
+    }
+    bpe_sizes = Counter(bpe_ap)
+    return {
+        "smiles": smiles,
+        "bpe_pieces": bpe_pieces,
+        "ul_pieces": ul_pieces,
+        "bpe_ap": bpe_ap,
+        "ul_ap": ul_ap,
+        "shared_atoms": shared_atoms,
+        "bpe_sizes": bpe_sizes,
+    }
+
+
+def _render_mol_panel(
     smiles: str,
-    atom_piece: list[int],
-    piece_color: dict[int, tuple[float, float, float]],
-) -> bytes:
-    """Draw the molecule with each piece shaded by its size (``piece_color``)."""
+    bpe_ap: list[int],
+    ul_ap: list[int],
+    shared_atoms: set[int],
+    bpe_sizes: Counter[int],
+    norm: mpl.colors.Normalize,
+    slate_cmap: mpl.colors.LinearSegmentedColormap,
+) -> tuple[bytes, list[tuple[float, float, float, float]]]:
     mol = Chem.MolFromSmiles(smiles)
-    if len(atom_piece) != mol.GetNumAtoms():
+    n_atoms = mol.GetNumAtoms()
+    if len(bpe_ap) != n_atoms or len(ul_ap) != n_atoms:
         msg = (
             f"atom-mapping mismatch for {smiles!r}: "
-            f"{len(atom_piece)} mapped vs {mol.GetNumAtoms()} atoms"
+            f"({len(bpe_ap)}, {len(ul_ap)}) vs {n_atoms}"
         )
         raise ValueError(msg)
 
-    atoms = list(range(mol.GetNumAtoms()))
-    # Every atom takes its piece colour, so the disc shade honours the size
-    # encoding (lightening labelled atoms would read as a false seam in a solid
-    # piece and would fade the heteroatom beads on the near-atomic Unigram side).
-    # Heteroatom legibility comes instead from a larger font and a ramp ceiling
-    # kept below pure-dark, so black labels still read on the largest pieces.
-    atom_colors = {a: piece_color[atom_piece[a]] for a in atoms}
+    bpe_diff_color = _tint(style.BPE_COLOR, 0.54)
+    atoms = list(range(n_atoms))
+    atom_colors = {
+        a: (
+            slate_cmap(norm(bpe_sizes[bpe_ap[a]]))[:3]
+            if a in shared_atoms
+            else bpe_diff_color
+        )
+        for a in atoms
+    }
     bonds: list[int] = []
     bond_colors: dict[int, tuple[float, float, float]] = {}
+    diff_bonds: list[tuple[int, int]] = []
     for bond in mol.GetBonds():
         a1, a2 = bond.GetBeginAtomIdx(), bond.GetEndAtomIdx()
-        if atom_piece[a1] == atom_piece[a2]:  # intra-piece bond -> share colour
+        same_bpe = bpe_ap[a1] == bpe_ap[a2]
+        same_ul = ul_ap[a1] == ul_ap[a2]
+        if same_bpe:
             bonds.append(bond.GetIdx())
-            bond_colors[bond.GetIdx()] = piece_color[atom_piece[a1]]
+            if a1 in shared_atoms and a2 in shared_atoms:
+                bond_colors[bond.GetIdx()] = slate_cmap(norm(bpe_sizes[bpe_ap[a1]]))[:3]
+            else:
+                bond_colors[bond.GetIdx()] = bpe_diff_color
+            if not same_ul:
+                diff_bonds.append((a1, a2))
 
     drawer = rdMolDraw2D.MolDraw2DCairo(_PANEL_W, _PANEL_H)
     opts = drawer.drawOptions()
     opts.clearBackground = False
-    opts.useBWAtomPalette()  # black atom labels stay legible over the colour ramp
-    opts.bondLineWidth = 7  # bold skeleton bonds, so the chemistry reads through
-    # Slightly larger atom labels so heteroatoms (N, O, H) read clearly: nudge the
-    # pixel cap up from its default 40 (fully uncapping it makes the letters
-    # gigantic and collide with the skeleton).
-    opts.baseFontSize = 1.2
+    opts.useBWAtomPalette()
+    opts.bondLineWidth = 7
+    opts.baseFontSize = 1.25
     opts.maxFontSize = 90
-    opts.padding = 0.02  # let the molecule fill more of the panel
-    # Sharpen the piece boundaries. The seam between two pieces is the
-    # unhighlighted bond between them, so a piece reads as crisp only if its
-    # shaded region stops short of that bond. Two levers do that: a tighter atom
-    # highlight radius (0.24 vs the 0.3 default) keeps boundary-atom discs from
-    # bleeding across the seam, so the near-atomic Unigram-LM side reads as a
-    # scatter of distinct beads rather than a pale wash; and a thinner highlight
-    # ribbon (5x bondLineWidth, down from 7x) lets the bolder black skeleton show
-    # through at every seam, so adjacent same-size pieces (identical hue, since
-    # shade encodes size) stay separated by a visible break. BPE's multi-atom
-    # pieces still read as solid contiguous regions.
+    opts.padding = 0.04
     opts.highlightRadius = 0.24
     opts.highlightBondWidthMultiplier = 5
     rdMolDraw2D.PrepareAndDrawMolecule(
@@ -175,7 +198,124 @@ def _panel_png(
         highlightBondColors=bond_colors,
     )
     drawer.FinishDrawing()
-    return drawer.GetDrawingText()
+
+    ticks: list[tuple[float, float, float, float]] = []
+    for a1, a2 in diff_bonds:
+        p1, p2 = drawer.GetDrawCoords(a1), drawer.GetDrawCoords(a2)
+        dx, dy = p2.x - p1.x, p2.y - p1.y
+        dist = math.hypot(dx, dy)
+        if dist <= 0:
+            continue
+        mx, my = 0.5 * (p1.x + p2.x), 0.5 * (p1.y + p2.y)
+        nx, ny = -dy / dist, dx / dist
+        half_len = min(72.0, max(42.0, 0.32 * dist))
+        ticks.append(
+            (
+                mx - nx * half_len,
+                my - ny * half_len,
+                mx + nx * half_len,
+                my + ny * half_len,
+            )
+        )
+
+    return drawer.GetDrawingText(), ticks
+
+
+def _load_vocab_sets() -> tuple[set[str], set[str], set[str]]:
+    bpe_map = glyph_tuple_map(BPE_DIR, "bpe")
+    ul_map = glyph_tuple_map(UL_DIR, "unigram")
+    bpe_m = {"".join(t) for t in bpe_map.values() if len(t) >= 2}
+    ul_m = {"".join(t) for t in ul_map.values() if len(t) >= 2}
+    return bpe_m & ul_m, bpe_m - ul_m, ul_m - bpe_m
+
+
+def _verify_examples(shared: set[str], bpe_only: set[str], ul_only: set[str]) -> None:
+    checks = (
+        ("shared", _SHARED_EXAMPLES, shared),
+        ("bpe_only", _BPE_EXAMPLES, bpe_only),
+        ("ul_only", _UL_EXAMPLES, ul_only),
+    )
+    for label, examples, bucket in checks:
+        missing = [p for p in examples if p not in bucket]
+        if missing:
+            msg = f"example pieces missing from {label}: {missing}"
+            raise ValueError(msg)
+
+
+def _draw_examples(
+    ax: mpl.axes.Axes,
+    n_shared: int,
+    n_bpe_only: int,
+    n_ul_only: int,
+) -> None:
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax.set_axis_off()
+    total = n_shared + n_bpe_only + n_ul_only
+    ax.text(
+        0.0,
+        0.99,
+        f"Representative pieces ({total:,} in union)",
+        fontsize=7.3,
+        fontweight="bold",
+        color=style.MUTED_INK,
+        va="top",
+        ha="left",
+    )
+
+    rows = (
+        (0.64, style.REF_GRAY, f"Shared ({n_shared}):", _SHARED_EXAMPLES, ""),
+        (
+            0.35,
+            style.BPE_COLOR,
+            f"BPE-only ({n_bpe_only}):",
+            _BPE_EXAMPLES,
+            "greedy, uncapped",
+        ),
+        (
+            0.06,
+            style.UNIGRAM_COLOR,
+            f"UL-only ({n_ul_only}):",
+            _UL_EXAMPLES,
+            r"$\leq$16 glyphs",
+        ),
+    )
+    for y, color, label, pieces, note in rows:
+        ax.add_patch(
+            Rectangle((0.0, y - 0.04), 0.011, 0.20, facecolor=color, edgecolor="none")
+        )
+        ax.text(
+            0.028,
+            y + 0.06,
+            label,
+            fontsize=6.9,
+            fontweight="bold",
+            color=color,
+            va="center",
+            ha="left",
+        )
+        ax.text(
+            0.275,
+            y + 0.06,
+            "  ".join(pieces),
+            fontsize=6.65,
+            family="monospace",
+            color=style.INK,
+            va="center",
+            ha="left",
+            parse_math=False,
+        )
+        if note:
+            ax.text(
+                0.995,
+                y + 0.06,
+                note,
+                fontsize=6.1,
+                style="italic",
+                color=style.REF_GRAY,
+                va="center",
+                ha="right",
+            )
 
 
 def main() -> int:
@@ -188,116 +328,308 @@ def main() -> int:
             f"{BPE_DIR.parent} (deposited to Zenodo, not committed)"
         )
         return 0
+
     bpe = SmirkAdapter.load(BPE_DIR)
     ul = UnigramSmirkAdapter.load(UL_DIR)
-    arms = (("Smirk-GPE (BPE)", bpe), ("Unigram-LM", ul))
 
-    # First pass: segment every (molecule, arm) and record piece sizes (atoms
-    # per piece) so the colour scale can be shared across all four panels.
-    panels: dict[tuple[int, int], dict] = {}
+    mol_data: list[tuple[str, str, str, dict[str, object]]] = []
     vmax = 1
-    for r, (_mol_label, raw_smiles) in enumerate(MOLECULES):
-        smiles = _canon(raw_smiles)
-        for c, (_arm_label, adapter) in enumerate(arms):
-            pieces = _surface(adapter, smiles)
-            atom_piece = assign_atoms_to_pieces(smiles, pieces)
-            size_by_pid = Counter(atom_piece)
-            vmax = max(vmax, *size_by_pid.values())
-            panels[(r, c)] = {
-                "smiles": smiles,
-                "pieces": pieces,
-                "atom_piece": atom_piece,
-                "size_by_pid": size_by_pid,
-            }
+    for mol_label, raw_smiles, bpe_diff, ul_diff in MOLECULES:
+        info = _analyze_molecule(_canon(raw_smiles), bpe, ul)
+        sizes: Counter[int] = info["bpe_sizes"]  # type: ignore[assignment]
+        vmax = max(vmax, *sizes.values())
+        mol_data.append((mol_label, bpe_diff, ul_diff, info))
 
-    # One ramp per arm hue, sharing a single size norm so intensity means the
-    # same piece size in both columns; hue alone distinguishes the arms.
-    arm_hue = (_BPE_HUE, _UL_HUE)
-    cmaps = [_size_cmap(hue) for hue in arm_hue]
+    shared, bpe_only, ul_only = _load_vocab_sets()
+    _verify_examples(shared, bpe_only, ul_only)
+    n_shared, n_bpe_only, n_ul_only = len(shared), len(bpe_only), len(ul_only)
+    union = n_shared + n_bpe_only + n_ul_only
+    jaccard_type = n_shared / union
+    bpe_frac = n_bpe_only / union
+    ul_frac = n_ul_only / union
+
+    j_data = json.loads(JACCARD_JSON.read_text())
+    n_data = json.loads(NESTEDNESS_JSON.read_text())
+    j_w = float(j_data["weighted_jaccard"])
+    j_partial = float(n_data["boundary_jaccard"])
+    nested_frac = float(n_data["nested_molecule_fraction"])
+
+    slate_cmap = _slate_cmap()
     norm = mpl.colors.Normalize(vmin=1, vmax=vmax)
 
-    def color_for(size: int, col: int) -> tuple[float, float, float]:
-        return cmaps[col](norm(size))[:3]
+    fig = plt.figure(figsize=(style.PAGE_WIDTH, 3.22))
+    outer = gridspec.GridSpec(1, 2, figure=fig, width_ratios=[0.46, 0.54], wspace=0.14)
+    gs_left = gridspec.GridSpecFromSubplotSpec(2, 1, subplot_spec=outer[0], hspace=0.38)
+    gs_right = gridspec.GridSpecFromSubplotSpec(
+        2, 1, subplot_spec=outer[1], height_ratios=[1.42, 1.0], hspace=0.34
+    )
 
-    # Molecules are rows, algorithms are columns: BPE and Unigram-LM sit
-    # side-by-side per molecule for direct comparison, and two rows keep the
-    # figure compact enough to float beside the abstract.
-    nrows, ncols = len(MOLECULES), len(arms)
-    fig, axes = plt.subplots(
-        nrows, ncols, figsize=(3.1 * ncols, 2.2 * nrows), squeeze=False
-    )
-    fig.subplots_adjust(
-        left=0.055, right=0.985, top=0.955, bottom=0.13, wspace=0.02, hspace=0.05
-    )
-    for r, (mol_label, _raw) in enumerate(MOLECULES):
-        for c, (arm_label, _adapter) in enumerate(arms):
-            panel = panels[(r, c)]
-            piece_color = {
-                pid: color_for(sz, c) for pid, sz in panel["size_by_pid"].items()
-            }
-            png = _panel_png(panel["smiles"], panel["atom_piece"], piece_color)
-            ax = axes[r][c]
-            ax.imshow(plt.imread(io.BytesIO(png), format="png"))
-            ax.set_axis_off()
-            if r == 0:
-                # Colour the column title in its arm hue so hue=arm is legible
-                # before the reader reaches the key.
-                ax.set_title(
-                    arm_label,
-                    fontsize=11,
-                    fontweight="bold",
-                    pad=6,
-                    color=_tint(arm_hue[c], 0.95),
-                )
-            n_tok = len(panel["pieces"])
-            if c == 0:
-                count_label = f"{n_tok} tokens"
-            else:  # Unigram column: show the fertility gap vs the BPE baseline.
-                delta = n_tok - len(panels[(r, 0)]["pieces"])
-                count_label = f"{n_tok} tokens (+{delta})"
-            ax.text(
-                0.5,
-                -0.02,
-                count_label,
-                transform=ax.transAxes,
-                ha="center",
-                va="top",
-                fontsize=11,
-                fontweight="bold",
-                color="#222222",
+    fig.subplots_adjust(left=0.015, right=0.985, top=0.835, bottom=0.105)
+
+    for r, (mol_label, bpe_diff, ul_diff, info) in enumerate(mol_data):
+        bpe_pieces: list[str] = info["bpe_pieces"]  # type: ignore[assignment]
+        ul_pieces: list[str] = info["ul_pieces"]  # type: ignore[assignment]
+        png, ticks = _render_mol_panel(
+            smiles=str(info["smiles"]),
+            bpe_ap=info["bpe_ap"],  # type: ignore[arg-type]
+            ul_ap=info["ul_ap"],  # type: ignore[arg-type]
+            shared_atoms=info["shared_atoms"],  # type: ignore[arg-type]
+            bpe_sizes=info["bpe_sizes"],  # type: ignore[arg-type]
+            norm=norm,
+            slate_cmap=slate_cmap,
+        )
+        ax = fig.add_subplot(gs_left[r, 0])
+        ax.imshow(plt.imread(io.BytesIO(png), format="png"))
+        ax.set_axis_off()
+        for x1, y1, x2, y2 in ticks:
+            ax.plot(
+                [x1, x2],
+                [y1, y2],
+                color="white",
+                lw=3.4,
+                solid_capstyle="round",
+                zorder=4,
             )
-        axes[r][0].text(
-            -0.05,
-            0.5,
+            ax.plot(
+                [x1, x2],
+                [y1, y2],
+                color=style.UNIGRAM_COLOR,
+                lw=1.9,
+                solid_capstyle="round",
+                zorder=5,
+            )
+
+        delta = len(ul_pieces) - len(bpe_pieces)
+        ax.text(
+            0.0,
+            1.02,
             mol_label,
-            transform=axes[r][0].transAxes,
-            ha="right",
-            va="center",
-            rotation=90,
-            fontsize=11,
+            transform=ax.transAxes,
+            fontsize=7.6,
             fontweight="bold",
+            color=style.INK,
+            va="bottom",
+            ha="left",
+        )
+        ax.text(
+            0.225 if r == 0 else 0.245,
+            1.02,
+            f"{len(bpe_pieces)} vs. {len(ul_pieces)} ({delta:+d})",
+            transform=ax.transAxes,
+            fontsize=6.8,
+            color=style.MUTED_INK,
+            va="bottom",
+            ha="left",
+        )
+        ax.text(
+            0.99,
+            1.02,
+            f"{bpe_diff} vs. {ul_diff}",
+            transform=ax.transAxes,
+            fontsize=6.35,
+            family="monospace",
+            color=style.REF_GRAY,
+            va="bottom",
+            ha="right",
+            parse_math=False,
         )
 
-    # Shared size key (qualitative): two slim horizontal gradients stacked, one
-    # per arm hue, smaller to larger, centred under the panels. Stacking the two
-    # ramps shows the size scale applies within each arm; the arm-coloured column
-    # titles already carry which hue is which, so the key needs no arm labels. No
-    # numeric ticks: the message is the gradient, and the exact max is incidental
-    # to these two molecules.
-    key_x, key_w = 0.40, 0.24
-    for i, hue in enumerate(arm_hue):  # i=0 (BPE) on top, i=1 (Unigram) below
-        cax = fig.add_axes((key_x, 0.072 - i * 0.022, key_w, 0.015))
-        sm = mpl.cm.ScalarMappable(norm=norm, cmap=_size_cmap(hue))
-        cbar = fig.colorbar(sm, cax=cax, orientation="horizontal")
-        cbar.set_ticks([])
-        cbar.outline.set_visible(False)
-        if i == 0:
-            cax.set_title("piece size", fontsize=8, pad=2)
-    end_kw = {"y": 0.064, "va": "center", "fontsize": 8, "color": "#444444"}
-    fig.text(key_x - 0.01, s="smaller", ha="right", **end_kw)
-    fig.text(key_x + key_w + 0.01, s="larger", ha="left", **end_kw)
+    fig.text(
+        0.018,
+        0.955,
+        "(a) On molecules: backbone converges",
+        fontsize=8.6,
+        fontweight="bold",
+        color=style.INK,
+        va="top",
+        ha="left",
+    )
 
-    fig.savefig(OUT, metadata=_SAVE_METADATA, dpi=_SAVE_DPI)
+    legend_handles = [
+        Patch(facecolor=_tint(style.REF_GRAY, 0.50), label="Shared piece"),
+        Patch(facecolor=_tint(style.BPE_COLOR, 0.54), label="BPE-only merge"),
+        Line2D(
+            [0],
+            [0],
+            color=style.UNIGRAM_COLOR,
+            lw=2.0,
+            solid_capstyle="round",
+            label="UL cut",
+        ),
+    ]
+    fig.legend(
+        handles=legend_handles,
+        loc="lower center",
+        bbox_to_anchor=(0.24, 0.015),
+        ncol=3,
+        fontsize=6.8,
+        handlelength=1.25,
+        handletextpad=0.45,
+        columnspacing=1.15,
+        frameon=False,
+    )
+
+    fig.add_artist(
+        Line2D(
+            [0.478, 0.478],
+            [0.03, 0.95],
+            transform=fig.transFigure,
+            color=style.GRID_GRAY,
+            lw=0.8,
+        )
+    )
+
+    fig.text(
+        0.502,
+        0.955,
+        "(b) In vocabulary: tail diverges, usage converges",
+        fontsize=8.6,
+        fontweight="bold",
+        color=style.INK,
+        va="top",
+        ha="left",
+    )
+
+    ax_bar = fig.add_subplot(gs_right[0, 0])
+    pos = ax_bar.get_position()
+    ax_bar.set_position(
+        (pos.x0 + 0.095, pos.y0 + 0.01, pos.width - 0.10, pos.height - 0.04)
+    )
+
+    bar_h = 0.56
+    ys = (2, 1, 0)
+
+    ax_bar.barh(
+        ys[0], jaccard_type, height=bar_h, color=style.REF_GRAY, edgecolor="none"
+    )
+    ax_bar.barh(
+        ys[0],
+        bpe_frac,
+        left=jaccard_type,
+        height=bar_h,
+        color=_tint(style.BPE_COLOR, 0.28),
+        edgecolor="white",
+        linewidth=0.6,
+    )
+    ax_bar.barh(
+        ys[0],
+        ul_frac,
+        left=jaccard_type + bpe_frac,
+        height=bar_h,
+        color=_tint(style.UNIGRAM_COLOR, 0.28),
+        edgecolor="white",
+        linewidth=0.6,
+    )
+    ax_bar.text(
+        jaccard_type / 2,
+        ys[0],
+        f"{jaccard_type:.3f}",
+        ha="center",
+        va="center",
+        fontsize=7.0,
+        fontweight="bold",
+        color="white",
+    )
+    ax_bar.text(
+        jaccard_type + bpe_frac / 2,
+        ys[0],
+        f"BPE {bpe_frac * 100:.0f}%",
+        ha="center",
+        va="center",
+        fontsize=6.4,
+        fontweight="bold",
+        color=style.BPE_COLOR,
+    )
+    ax_bar.text(
+        jaccard_type + bpe_frac + ul_frac / 2,
+        ys[0],
+        f"UL {ul_frac * 100:.0f}%",
+        ha="center",
+        va="center",
+        fontsize=6.4,
+        fontweight="bold",
+        color=style.UNIGRAM_COLOR,
+    )
+
+    ax_bar.barh(ys[1], j_w, height=bar_h, color=style.OVERLAP_COLOR, edgecolor="none")
+    ax_bar.text(
+        j_w - 0.025,
+        ys[1],
+        f"{j_w:.3f}",
+        ha="right",
+        va="center",
+        fontsize=7.0,
+        fontweight="bold",
+        color="white",
+    )
+    ax_bar.text(
+        j_w + 0.022,
+        ys[1],
+        f"{j_w / jaccard_type:.1f}\u00d7 type $J$",
+        ha="left",
+        va="center",
+        fontsize=6.4,
+        color=style.MUTED_INK,
+    )
+
+    ax_bar.barh(ys[2], j_partial, height=bar_h, color=_NAVY, edgecolor="none")
+    ax_bar.text(
+        j_partial - 0.025,
+        ys[2],
+        f"{j_partial:.3f}  ({nested_frac * 100:.1f}% nested)",
+        ha="right",
+        va="center",
+        fontsize=6.8,
+        fontweight="bold",
+        color="white",
+    )
+
+    ax_bar.set_yticks(ys)
+    ax_bar.set_yticklabels(
+        [
+            "Type overlap\n$J$",
+            "Token usage\n$J_{\\mathrm{w}}$",
+            "Cut alignment\n$J_{\\partial}$",
+        ],
+        fontsize=7.0,
+        color=style.INK,
+    )
+    ax_bar.set_xlim(0, 1.02)
+    ax_bar.set_ylim(-0.52, 2.52)
+    ax_bar.set_xticks([0.0, 0.25, 0.5, 0.75, 1.0])
+    ax_bar.set_xticklabels(["0", "0.25", "0.50", "0.75", "1.0"], fontsize=6.8)
+    ax_bar.xaxis.grid(visible=True, color=style.GRID_GRAY, linewidth=0.55)
+    ax_bar.set_axisbelow(True)
+    ax_bar.tick_params(axis="y", length=0, pad=5)
+    ax_bar.tick_params(axis="x", length=2.5, width=0.55, pad=2.5)
+    style.despine(ax_bar, top=True, right=True, left=False, bottom=False)
+    ax_bar.set_title(
+        "PubChem $V{=}1024$ (MB)",
+        loc="right",
+        fontsize=6.7,
+        color=style.REF_GRAY,
+        pad=5,
+    )
+
+    ax_ex = fig.add_subplot(gs_right[1, 0])
+    ex_pos = ax_ex.get_position()
+    ax_ex.set_position(
+        (
+            ex_pos.x0 - 0.005,
+            ex_pos.y0 - 0.055,
+            ex_pos.width + 0.01,
+            ex_pos.height + 0.025,
+        )
+    )
+    _draw_examples(ax_ex, n_shared, n_bpe_only, n_ul_only)
+
+    fig.savefig(
+        OUT,
+        bbox_inches="tight",
+        pad_inches=0.04,
+        metadata=_SAVE_METADATA,
+        dpi=_SAVE_DPI,
+    )
     plt.close(fig)
     print(f"[abstract] wrote {OUT}")
     return 0

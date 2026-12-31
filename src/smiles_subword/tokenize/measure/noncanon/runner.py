@@ -10,15 +10,17 @@ arm-independent — built once per pair, reused for both arms.
 The ``obcanon`` axis needs OpenBabel (the optional ``crosstoolkit`` extra): it is
 imported lazily and, when absent, the axis is skipped.
 
-The pass runs over the first ``MOLECULE_LIMIT`` molecules of the held-out split
-(order fixed, tied to ``eval_split_sha``) — a seeded subsample large enough for
-tight molecule-resampled CIs. RDKit's randomizer is the restricted,
-augmentation-realistic distribution (Arus-Pous et al. 2019).
+The pass draws a deterministic reservoir sample of ``MOLECULE_LIMIT`` molecules
+across the full held-out split (order fixed, tied to ``eval_split_sha`` and
+``SAMPLE_SEED``) large enough for tight molecule-resampled CIs. RDKit's
+randomizer is the restricted, augmentation-realistic distribution (Arus-Pous
+et al. 2019).
 """
 
 from __future__ import annotations
 
 import logging
+import random
 from collections import Counter
 from functools import cache
 from typing import TYPE_CHECKING, Any
@@ -47,12 +49,14 @@ RDLogger.DisableLog("rdApp.*")  # type: ignore[attr-defined]
 logger = logging.getLogger(__name__)
 
 MOLECULE_LIMIT = 10000
+SAMPLE_SEED = 20260524
 K_RANDOM = 4
 SINGLE_AXES = ("ringperm", "kekule", "explicitH", "obcanon")
 
 __all__ = [
     "K_RANDOM",
     "MOLECULE_LIMIT",
+    "SAMPLE_SEED",
     "build_variant_orbit",
     "openbabel_available",
     "openbabel_canon",
@@ -177,10 +181,32 @@ def _multiset_jaccard(a: list[int], b: list[int]) -> float:
     return inter / union if union else 1.0
 
 
+def _sample_test_split(
+    corpus: str, *, limit: int, seed: int = SAMPLE_SEED
+) -> list[str]:
+    """Deterministically reservoir-sample up to ``limit`` rows from the full split."""
+    if limit <= 0:
+        return []
+    rng = random.Random(seed)
+    sample: list[str] = []
+    for i, smi in enumerate(iter_test_split(corpus)):
+        if i < limit:
+            sample.append(smi)
+        else:
+            j = rng.randint(0, i)
+            if j < limit:
+                sample[j] = smi
+    return sample
+
+
 def build_variant_orbit(
-    corpus: str, *, limit: int = MOLECULE_LIMIT, k_random: int = K_RANDOM
+    corpus: str,
+    *,
+    limit: int = MOLECULE_LIMIT,
+    k_random: int = K_RANDOM,
+    seed: int = SAMPLE_SEED,
 ) -> tuple[list[str], list[tuple[int, str]]]:
-    """Build the flat (string, key) orbit over the first ``limit`` held-out molecules.
+    """Build the flat (string, key) orbit over a seeded sample of held-out molecules.
 
     ``key`` is ``(molecule_index, axis)`` with ``axis`` one of ``canonical`` /
     ``random`` (x ``k_random``) / ``ringperm`` / ``kekule`` / ``explicitH`` /
@@ -189,8 +215,8 @@ def build_variant_orbit(
     """
     flat: list[str] = []
     keys: list[tuple[int, str]] = []
-    stream = iter_test_split(corpus, limit_molecules=limit)
-    for i, smi in enumerate(stream):
+    sample = _sample_test_split(corpus, limit=limit, seed=seed)
+    for i, smi in enumerate(sample):
         mol = Chem.MolFromSmiles(smi)
         if mol is None:
             continue

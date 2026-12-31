@@ -1,6 +1,6 @@
 [project]
 name = "smiles-subword-vocabularies"
-version = "0.0.0"
+version = "2.0.0"
 description = "Controlled comparison of subword tokenizer vocabularies (BPE vs Unigram-LM) over OpenSMILES"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -13,6 +13,9 @@ dependencies = [
     # rdkit pinned exactly: canonical-SMILES output is version-dependent and the
     # corpus must reproduce. Bump deliberately; record in data/MANIFEST.yaml.
     "rdkit==2026.03.1",
+    # sentencepiece pinned exactly: Unigram-LM EM/pruning output is
+    # version-dependent and the reference arm must reproduce.
+    "sentencepiece==0.2.3",
     "pydantic>=2.6,<3",
     "pyyaml>=6.0,<7",
     "duckdb>=0.10,<2",
@@ -41,9 +44,11 @@ dev = [
 ]
 
 [tool.uv.sources]
-# smirk resolves to the study fork at vtc-2026-05-24 (commit c2ee070): the
-# Unigram-LM arm delegates to HuggingFace tokenizers' UnigramTrainer. Fork
-# provenance in data/MANIFEST.yaml (software) and paper/SMIRK-FORK.md.
+# smirk resolves to the study fork at vtc-2026-05-24 (commit c2ee070), which
+# provides BPE (GpeTrainer), shared pre-tokenization, and native UnigramModel
+# Viterbi inference (HF tokenizers' UnigramTrainer is retained behind
+# backend="hf_fork" for v1 erratum reproduction). v2 Unigram-LM training runs on
+# sentencepiece==0.2.3. Provenance in data/MANIFEST.yaml and paper/SMIRK-FORK.md.
 smirk = { git = "https://github.com/hunter-heidenreich/smirk", tag = "vtc-2026-05-24" }
 
 [tool.ruff]

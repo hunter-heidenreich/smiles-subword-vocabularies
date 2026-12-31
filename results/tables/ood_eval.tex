@@ -1,16 +1,23 @@
 \begin{table}[htbp]
   \centering
-  \caption{Out-of-distribution generalization: the PubChem diverse-corpus generalist ($V{=}1024$, NMB) read on adversarial in-spec chemistry it was not fit to. Fertility is mean tokens per molecule; bootstrap CIs negligible at these $n$. rel$|\Delta f|$ is the cross-arm relative fertility gap (Eq.~\ref{eq:fertility}). The BPE-coarser / Unigram-finer divergence persists off-distribution, and atom-level OOV stays negligible (shared $165$-token base), so the contrast is genuine granularity, not coverage.}
+  \begin{threeparttable}
+  \caption{Out-of-distribution generalization of the PubChem generalist ($V{=}1024$, NMB).}
   \label{tab:ood-eval}
-  \small
+  \footnotesize
+  \renewcommand{\arraystretch}{1.12}
   \begin{tabular}{@{}l r rr r rr@{}}
     \toprule
-    & & \multicolumn{2}{c}{fertility} & & \multicolumn{2}{c}{atom OOV}\\
+    & & \multicolumn{2}{c}{Fertility} & & \multicolumn{2}{c}{Atom OOV}\\
     \cmidrule(lr){3-4}\cmidrule(lr){6-7}
-    corpus & $n$ & BPE & Unigram-LM & rel$|\Delta f|$ & BPE & Unigram-LM \\
+    Corpus & $n$ & BPE & Unigram-LM & rel$|\Delta f|$ & BPE & Unigram-LM \\
     \midrule
-    tmQM (metals) & 97,379 & 65.5 & 82.9 & 23.5\% & 0.002\% & 0.002\% \\
-    CycPeptMPDB (macrocycles) & 7,988 & 111.3 & 149.7 & 29.5\% & 0.000\% & 0.000\% \\
+    tmQM (metals) & 97,379 & 65.5 & 67.6 & 3.2\% & 0.002\% & 0.002\% \\
+    CycPeptMPDB (macrocycles) & 7,988 & 111.3 & 117.6 & 5.5\% & 0.000\% & 0.000\% \\
     \bottomrule
   \end{tabular}
+  \begin{tablenotes}[flushleft]
+    \scriptsize\color{tblnote}\setlength{\itemsep}{1pt}
+    \item \emph{Notes.} Mean tokens/molecule (95\% bootstrap CIs in deposit) and cross-arm gap $\mathrm{rel}|\Delta f|$ (Eq.~\ref{eq:fertility}). Negligible atom OOV reflects the shared $165$-token base.
+  \end{tablenotes}
+  \end{threeparttable}
 \end{table}

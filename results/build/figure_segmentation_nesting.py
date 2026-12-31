@@ -49,13 +49,14 @@ CORPUS = "pubchem"
 BPE_NAME = cell_artifact_name("bpe", 1024, "mb")
 UL_NAME = cell_artifact_name("unigram", 1024, "mb")
 
-# The three chemotypes from tables/segmentation_example, so the merged figure is
-# a direct drop-in: drug-like, natural product (stereocentre + strong nesting),
-# and a salt (coverage / charged brackets).
+_CONFLICT_COLOR = "#C0392B"
+
+# Three held-out PubChem chemotypes: drug-like and natural-product nesting plus
+# a tail-divergence example with arm-exclusive pieces and one crossing conflict.
 MOLECULES = [
     ("Drug-like (aspirin)", "CC(=O)Oc1ccccc1C(=O)O"),
     ("Natural product", "CC(=O)CCC[C@@H]1CC=CC(=O)O1"),
-    ("Salt (sodium acetate)", "CC(=O)[O-].[Na+]"),
+    ("Tail divergence & conflict", "CSC(=NC#N)SCCOc1ccccc1Cl"),
 ]
 
 
@@ -129,9 +130,21 @@ def _draw_panel(
     bpe_cuts = {e for _, e in bpe_spans[:-1]}
     ul_cuts = {e for _, e in ul_spans[:-1]}
 
-    for k in sorted(bpe_cuts):
+    for k in sorted(bpe_cuts & ul_cuts):
         ax.axvline(
-            k - 0.5, color="#999999", linewidth=0.6, linestyle=(0, (2, 2)), zorder=0
+            k - 0.5,
+            color=style.CONNECTOR_GRAY,
+            linewidth=0.6,
+            linestyle=(0, (2, 2)),
+            zorder=0,
+        )
+    for k in sorted(bpe_cuts - ul_cuts):
+        ax.axvline(
+            k - 0.5,
+            color=_CONFLICT_COLOR,
+            linewidth=1.05,
+            linestyle=(0, (2.5, 1.5)),
+            zorder=1,
         )
 
     _draw_boxes(ax, ul_spans, 0.55, 1.35, _UL_COLOR)
@@ -147,7 +160,7 @@ def _draw_panel(
         f"UL  {n_ul}\n{comp_ul:.2f}×",
         ha="right",
         va="center",
-        fontsize=7.5,
+        fontsize=8.5,
         color=_UL_COLOR,
         fontweight="bold",
     )
@@ -157,7 +170,7 @@ def _draw_panel(
         f"BPE {n_bpe}\n{comp_bpe:.2f}×",
         ha="right",
         va="center",
-        fontsize=7.5,
+        fontsize=8.5,
         color=_BPE_COLOR,
         fontweight="bold",
     )
@@ -168,7 +181,7 @@ def _draw_panel(
     ax.set_title(
         f"{label}:  {mol}    "
         f"(base {n}; agree-cut {agree}, nest {nest}, conflict {conflict})",
-        fontsize=8.5,
+        fontsize=10.0,
         loc="left",
     )
     ax.set_xlim(-4.2, n - 0.3)

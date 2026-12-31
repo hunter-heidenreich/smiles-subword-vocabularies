@@ -1,9 +1,11 @@
 \begin{table}[htbp]
   \centering
-  \caption{The complete Smirk base: the 165-token OpenSMILES glyph alphabet (158 chemistry-grammatical glyphs and 7 special tokens), grouped by OpenSMILES role. Any OpenSMILES-conformant string decomposes into these glyphs with no \texttt{[UNK]}. Inside a bracket atom \texttt{+} and \texttt{-} also denote charge, and \texttt{-} doubles as the single bond.}
+  \begin{threeparttable}
+  \caption{Complete Smirk base: 165-token OpenSMILES alphabet (158 glyphs, 7 specials) by role.}
   \label{tab:base-glyphs}
-  \small
-  \begin{tabular}{@{}p{0.27\linewidth} p{0.66\linewidth}@{}}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.10}
+  \begin{tabular}{@{}p{0.27\linewidth} p{0.68\linewidth}@{}}
     \toprule
     Group & Glyphs \\
     \midrule
@@ -24,4 +26,9 @@
     Special tokens (7) & \texttt{[UNK]}, \texttt{[BOS]}, \texttt{[EOS]}, \texttt{[SEP]}, \texttt{[PAD]}, \texttt{[CLS]}, \texttt{[MASK]} \\
     \bottomrule
   \end{tabular}
+  \begin{tablenotes}[flushleft]
+    \scriptsize\color{tblnote}\setlength{\itemsep}{1pt}
+    \item \emph{Notes.} Any OpenSMILES-conformant string decomposes with no \texttt{[UNK]}; inside brackets \texttt{+}/\texttt{-} mark charge, and \texttt{-} is also single bond.
+  \end{tablenotes}
+  \end{threeparttable}
 \end{table}
