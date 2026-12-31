@@ -32,6 +32,7 @@
   .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
   .field.wide { grid-column: 1 / -1; }
   label { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .ex-note { font-size: 13px; color: var(--muted); line-height: 1.4; margin-top: 2px; min-height: 1.2em; }
   select, input {
     font: inherit; padding: 8px 10px; border-radius: 8px;
     border: 1px solid var(--border); background: var(--bg); color: var(--fg);
@@ -72,6 +73,7 @@
     <div class="field wide">
       <label for="example">Example molecule</label>
       <select id="example"></select>
+      <div id="example-note" class="ex-note"></div>
     </div>
     <div class="field wide">
       <label for="smiles">SMILES</label>
@@ -111,7 +113,7 @@ const BOUNDARY_LABELS = {
 };
 const DEFAULT_V = 1024, DEFAULT_BOUNDARY = "mb";
 
-let pyodide, manifest, examples, loadedCells = new Set(), ready = false;
+let pyodide, manifest, examples, exampleNotes = {}, loadedCells = new Set(), ready = false;
 const $ = (id) => document.getElementById(id);
 
 function status(msg, spinning = true) {
@@ -135,6 +137,7 @@ async function boot() {
   pyodide.FS.writeFile("/work/tokenizers/manifest.json", JSON.stringify(manifest));
   pyodide.runPython("import analysis");
   examples = JSON.parse(pyodide.runPython("import json; json.dumps(analysis.EXAMPLES)"));
+  exampleNotes = JSON.parse(pyodide.runPython("import json; json.dumps(analysis.EXAMPLE_NOTES)"));
 
   buildControls();
   ready = true;
@@ -146,6 +149,12 @@ function opt(value, label) {
   o.value = value; o.textContent = label; return o;
 }
 
+function updateExampleNote() {
+  const ex = $("example").value;
+  const smi = $("smiles").value.trim();
+  $("example-note").textContent = smi === examples[ex] ? (exampleNotes[ex] || "") : "";
+}
+
 function buildControls() {
   const ex = $("example");
   for (const name of Object.keys(examples)) ex.append(opt(name, name));
@@ -153,12 +162,17 @@ function buildControls() {
   for (const c of Object.keys(manifest)) corp.append(opt(c, CORPUS_LABELS[c] || c));
   syncCorpus();
   $("smiles").value = examples[ex.value];
+  updateExampleNote();
 
-  ex.onchange = () => { $("smiles").value = examples[ex.value]; render(); };
+  ex.onchange = () => {
+    $("smiles").value = examples[ex.value];
+    updateExampleNote();
+    render();
+  };
   corp.onchange = () => { syncCorpus(); render(); };
   $("vocab").onchange = render;
   $("boundary").onchange = render;
-  $("smiles").oninput = debounce(render, 250);
+  $("smiles").oninput = debounce(() => { updateExampleNote(); render(); }, 250);
 }
 
 function syncCorpus() {

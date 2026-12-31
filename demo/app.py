@@ -52,10 +52,9 @@ picture on the molecule.
 def _overlays_html(corpus: str, vocab_size: int, boundary: str, smiles: str) -> str:
     """Two stacked structure panels: the molecule painted by each arm's pieces.
 
-    A multi-glyph piece paints one contiguous region, so BPE shows a few large
-    blobs and Unigram-LM many small ones (usually near-atomic): the granularity
-    gap, made visible. The token counts under each panel explain why one looks
-    busy and the other plain.
+    A multi-glyph piece paints one contiguous region, so BPE shows a few larger
+    blobs and Unigram-LM slightly finer ones: the granularity gap, made visible.
+    The token counts under each panel summarize the difference.
     """
     if not _RDKIT:
         return ""
@@ -130,6 +129,9 @@ def build() -> gr.Blocks:
                     choices=list(A.EXAMPLES),
                     value=DEFAULT_EXAMPLE,
                 )
+                example_note = gr.Markdown(
+                    value=f"*{A.EXAMPLE_NOTES[DEFAULT_EXAMPLE]}*"
+                )
                 smiles = gr.Textbox(
                     label="SMILES",
                     value=A.EXAMPLES[DEFAULT_EXAMPLE],
@@ -160,7 +162,11 @@ def build() -> gr.Blocks:
 
         inputs = [smiles, corpus, vocab_size, boundary]
 
-        example.change(lambda name: A.EXAMPLES[name], example, smiles)
+        example.change(
+            lambda name: (A.EXAMPLES[name], f"*{A.EXAMPLE_NOTES.get(name, '')}*"),
+            example,
+            [smiles, example_note],
+        )
         corpus.change(_on_corpus_change, corpus, [vocab_size, boundary])
         for comp in inputs:
             comp.change(run, inputs, [out, structure])
